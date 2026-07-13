@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Xcode
+DerivedData/
+build/
+
+# User-specific files
+**/xcuserdata/
+*.xcuserstate
+**/*.xcuserstate
