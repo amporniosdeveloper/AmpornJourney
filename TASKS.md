@@ -3,7 +3,7 @@
 This document tracks the incremental development progress of AmpornJourney following strict Agile/Scrum vertical execution slices.
 
 ## 🟦 Epic 1: Database Architecture & Infrastructure (Current Sprint)
-- [ ] **Task 1.1:** Build Core Relational SwiftData Models (`User`, `Trip`, `DiaryEntry`) with explicit cascade rules.
+- [X] **Task 1.1:** Build Core Relational SwiftData Models (`User`, `Trip`, `DiaryEntry`) with explicit cascade rules.
 - [ ] **Task 1.2:** Configure global shared `ModelContainer` context hooks inside the App Entry file.
 - [ ] **Task 1.3:** Setup Unit Testing suite with an isolated in-memory storage configurations (`isStoredInMemoryOnly: true`).
 Github:

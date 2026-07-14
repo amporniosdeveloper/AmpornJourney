@@ -175,3 +175,8 @@ iOS 17+
 
 GitHub:
 https://github.com/amporniosdeveloper
+
+LinkIn: 
+
+Mail: 
+amporn.ios.developer@gmail.com
