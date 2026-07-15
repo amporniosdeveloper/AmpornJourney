@@ -12,11 +12,22 @@
 		326DCB5A3004D20400E0B684 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 326DCB593004D1FF00E0B684 /* README.md */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		3278A002300665C100EF0A8B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 32447C742FFFBB5C00D48A31 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 32447C7B2FFFBB5C00D48A31;
+			remoteInfo = "Amporn Journey";
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		321C867F300386D100B18681 /* PROJECT_BRIEF.md */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PROJECT_BRIEF.md; sourceTree = "<group>"; };
 		321C86813003878100B18681 /* TASKS.md */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TASKS.md; sourceTree = "<group>"; };
 		32447C7C2FFFBB5C00D48A31 /* Amporn Journey.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Amporn Journey.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		326DCB593004D1FF00E0B684 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		32789FFE300665C100EF0A8B /* Amporn JourneyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Amporn JourneyTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -25,10 +36,22 @@
 			path = "Amporn Journey";
 			sourceTree = "<group>";
 		};
+		32789FFF300665C100EF0A8B /* Amporn JourneyTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "Amporn JourneyTests";
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		32447C792FFFBB5C00D48A31 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		32789FFB300665C100EF0A8B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -45,6 +68,7 @@
 				321C86813003878100B18681 /* TASKS.md */,
 				321C867F300386D100B18681 /* PROJECT_BRIEF.md */,
 				32447C7E2FFFBB5C00D48A31 /* Amporn Journey */,
+				32789FFF300665C100EF0A8B /* Amporn JourneyTests */,
 				32447C7D2FFFBB5C00D48A31 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -53,6 +77,7 @@
 			isa = PBXGroup;
 			children = (
 				32447C7C2FFFBB5C00D48A31 /* Amporn Journey.app */,
+				32789FFE300665C100EF0A8B /* Amporn JourneyTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -82,6 +107,29 @@
 			productReference = 32447C7C2FFFBB5C00D48A31 /* Amporn Journey.app */;
 			productType = "com.apple.product-type.application";
 		};
+		32789FFD300665C100EF0A8B /* Amporn JourneyTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3278A004300665C100EF0A8B /* Build configuration list for PBXNativeTarget "Amporn JourneyTests" */;
+			buildPhases = (
+				32789FFA300665C100EF0A8B /* Sources */,
+				32789FFB300665C100EF0A8B /* Frameworks */,
+				32789FFC300665C100EF0A8B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3278A003300665C100EF0A8B /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				32789FFF300665C100EF0A8B /* Amporn JourneyTests */,
+			);
+			name = "Amporn JourneyTests";
+			packageProductDependencies = (
+			);
+			productName = "Amporn JourneyTests";
+			productReference = 32789FFE300665C100EF0A8B /* Amporn JourneyTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -94,6 +142,11 @@
 				TargetAttributes = {
 					32447C7B2FFFBB5C00D48A31 = {
 						CreatedOnToolsVersion = 26.4;
+					};
+					32789FFD300665C100EF0A8B = {
+						CreatedOnToolsVersion = 26.4;
+						LastSwiftMigration = 2640;
+						TestTargetID = 32447C7B2FFFBB5C00D48A31;
 					};
 				};
 			};
@@ -112,6 +165,7 @@
 			projectRoot = "";
 			targets = (
 				32447C7B2FFFBB5C00D48A31 /* Amporn Journey */,
+				32789FFD300665C100EF0A8B /* Amporn JourneyTests */,
 			);
 		};
 /* End PBXProject section */
@@ -122,6 +176,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				326DCB5A3004D20400E0B684 /* README.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		32789FFC300665C100EF0A8B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -137,7 +198,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		32789FFA300665C100EF0A8B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3278A003300665C100EF0A8B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 32447C7B2FFFBB5C00D48A31 /* Amporn Journey */;
+			targetProxy = 3278A002300665C100EF0A8B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		32447C872FFFBB5E00D48A31 /* Debug */ = {
@@ -271,6 +347,7 @@
 				DEVELOPMENT_TEAM = A2LFBLE7A4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Amporn-Journey-Info.plist";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -303,6 +380,7 @@
 				DEVELOPMENT_TEAM = A2LFBLE7A4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Amporn-Journey-Info.plist";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -325,6 +403,53 @@
 			};
 			name = Release;
 		};
+		3278A005300665C100EF0A8B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A2LFBLE7A4;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "amporn.Amporn-JourneyTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "Amporn JourneyTests/Amporn JourneyTests-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Amporn Journey.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Amporn Journey";
+			};
+			name = Debug;
+		};
+		3278A006300665C100EF0A8B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A2LFBLE7A4;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "amporn.Amporn-JourneyTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "Amporn JourneyTests/Amporn JourneyTests-Bridging-Header.h";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Amporn Journey.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Amporn Journey";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -342,6 +467,15 @@
 			buildConfigurations = (
 				32447C8A2FFFBB5E00D48A31 /* Debug */,
 				32447C8B2FFFBB5E00D48A31 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3278A004300665C100EF0A8B /* Build configuration list for PBXNativeTarget "Amporn JourneyTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3278A005300665C100EF0A8B /* Debug */,
+				3278A006300665C100EF0A8B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

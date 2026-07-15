@@ -118,6 +118,7 @@ AmpornJourney/
 │   ├── RootView.swift
 │   └── MainTabView.swift
 ├── Resources/
+        ├──Amporn_JourneyApp.swift
 ---
 
 # 💡 Why this project?

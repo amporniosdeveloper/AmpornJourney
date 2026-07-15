@@ -20,8 +20,9 @@ final class Trip {
     var longitude: Double
     var user: User?
     
-    @Relationship(deleteRule: .nullify, inverse: \DiaryEntry.trip)
-    var diaryEntries: [DiaryEntry] = []
+    /* ถ้าใช้ .cascade (แบบที่ออกแบบไว้ใน Document): เมื่อหนูสั่งลบ "ทริปไปเที่ยวสิงคโปร์" SwiftData จะรู้หน้าที่ทันทีว่า "อ๋อ ทริปนี้พังทลายแล้ว ไดอารี่ทุกวันที่ผูกอยู่ใต้ทริปนี้ต้องถูกลบเคลียร์ออกจาก Memory และ Disk ไปพร้อมกันด้วย" 💡 สรุปฝั่งเทคนิค: ข้อมูลในเอกสารออกแบบมา "ถูกแล้ว" แต่ตัวเลือกในโค้ดปัจจุบันยังปรับได้ดีกว่านี้ครับ ดังนั้น ทางเลือกที่ดีที่สุดคือเปลี่ยนโค้ดให้เป็น .cascade ครับ */
+    @Relationship(deleteRule: .cascade, inverse: \DiaryEntry.trip)
+    var diaryEntries: [DiaryEntry]?
     
     init(
         title: String,
@@ -32,7 +33,8 @@ final class Trip {
         isFavorite: Bool = false,
         photoData: [Data] = [],
         latitude: Double,
-        longitude: Double
+        longitude: Double,
+        diaryEntries: [DiaryEntry] = []
     ){
         self.title = title
         self.country = country
@@ -43,5 +45,6 @@ final class Trip {
         self.photoData = photoData
         self.latitude = latitude
         self.longitude = longitude
+        self.diaryEntries = diaryEntries
     }
 }
