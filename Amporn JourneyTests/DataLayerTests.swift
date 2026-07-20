@@ -14,7 +14,7 @@ struct DataLayerTests {
     
     // 💡 Helper function เพื่อทำหน้าที่เป็น "Factory" ในการสร้าง Context จำลองบน RAM
     // แยกการทำงานออกมาให้ชัดเจน ปลอดภัย และนำกลับมาใช้ซ้ำ (Reusable) ได้ง่าย
-    private func makeMockContent() throws -> ModelContext {
+    private func makeMockContext() throws -> ModelContext {
         let schema = Schema([User.self, Trip.self, DiaryEntry.self])
         let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
         let container = try ModelContainer(for: schema, configurations: [configuration])
@@ -43,13 +43,13 @@ struct DataLayerTests {
         try mockContext.save()
         
         // THEN: คิวรีเรียกดูผลลัพธ์
-//        4. THEN: ดึงข้อมูลไดอารี่ขึ้นมาตรวจสอบว่าโดนลบตามกฎ .cascade ไหม
-                let descriptor = FetchDescriptor<DiaryEntry>()
-                let remainingDiaries = try mockContext.fetch(descriptor)
+        //        4. THEN: ดึงข้อมูลไดอารี่ขึ้นมาตรวจสอบว่าโดนลบตามกฎ .cascade ไหม
+        let descriptor = FetchDescriptor<DiaryEntry>()
+        let remainingDiaries = try mockContext.fetch(descriptor)
         
         // 💡 Swift Testing Syntax: ใช้ #expect แทน XCTAssert แบบเก่า
-                // เช็คว่าอาร์เรย์ต้องว่างเปล่า (isEmpty เป็น true)
-                #expect(remainingDiaries.isEmpty == true, "Diaries database graph must be perfectly isolated and empty after parent deletion.")
-            
+        // เช็คว่าอาร์เรย์ต้องว่างเปล่า (isEmpty เป็น true)
+        #expect(remainingDiaries.isEmpty == true, "Diaries database graph must be perfectly isolated and empty after parent deletion.")
+        
     }
 }

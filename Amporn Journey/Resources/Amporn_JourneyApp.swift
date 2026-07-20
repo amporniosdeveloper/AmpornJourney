@@ -12,7 +12,7 @@ struct AmpornJourneyApp: App {
     // 💡 Senior Logic: เราประกาศ ModelContainer เป็น property ตัวแปรภายใน class/struct
     // เพื่อให้เราสามารถเข้าควบคุมจังหวะการทำ Initialization (Runtime Configuration) ได้ดีกว่าการแปะ Macro โดด ๆ
     let sharedModelContainer: ModelContainer
-
+    
     init() {
         // 💡 Defensive Architecture: การโหลดฐานข้อมูลจาก Disk มีความเสี่ยงที่จะเกิดข้อผิดพลาดได้ (เช่น พื้นที่เต็ม หรือไฟล์พัง)
         // Senior Dev จะใช้ do-catch ครอบไว้เสมอเพื่อป้องกันแอป Crash ตั้งแต่วินาทีแรกที่ผู้ใช้งานเปิดแอป
@@ -37,7 +37,7 @@ struct AmpornJourneyApp: App {
             fatalError("Could not initialize SwiftData ModelContainer: \(error.localizedDescription)")
         }
     }
-
+    
     var body: some Scene {
         WindowGroup {
             // 💡 Context Injection: ทำการฉีด Container เข้าสู่ระบบหน้าต่างแอปส่วนกลาง

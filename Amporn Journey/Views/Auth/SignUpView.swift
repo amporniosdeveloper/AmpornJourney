@@ -1,0 +1,121 @@
+//
+//  SignUpView..swift
+//  Amporn Journey
+//
+//  Created by Amporn Sonthi on 14/7/2569 BE.
+//
+import SwiftUI
+
+struct SignUpView: View {
+    
+    // ViewModel ตัวเดียวกับ Login / Root — Single Source of Truth
+    @Bindable var authViewModel: AuthViewModel
+    
+    // ปิดหน้านี้แล้วกลับ Login (อยู่ใน NavigationStack ของ Login)
+    @Environment(\.dismiss) private var dismiss
+    
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: AppTheme.Spacing.section) {
+                
+                // MARK: - Header (ตรง UI: Create Account + Join Amporn Journey)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Create Account")
+                        .font(AppTheme.Typography.title)
+                        .foregroundStyle(AppTheme.Colors.textPrimary)
+                    
+                    Text("Join Amporn Journey")
+                        .font(AppTheme.Typography.subtitle)
+                        .foregroundStyle(AppTheme.Colors.textSecondary)
+                }
+                .padding(.top, 40)
+                
+                // MARK: - Error
+                if let error = authViewModel.errorMessage {
+                    Text(error)
+                        .font(.footnote)
+                        .foregroundStyle(.red)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                }
+                
+                // MARK: - Fields (Name → Email → Password → Confirm)
+                VStack(spacing: AppTheme.Spacing.field) {
+                    AuthTextField(
+                        placeholder: "Name",
+                        text: $authViewModel.name
+                    )
+                    
+                    AuthTextField(
+                        placeholder: "Email",
+                        text: $authViewModel.email,
+                        keyboardType: .emailAddress
+                    )
+                    
+                    AuthTextField(
+                        placeholder: "Password",
+                        text: $authViewModel.password,
+                        isSecure: true
+                    )
+                    
+                    AuthTextField(
+                        placeholder: "Confirm Password",
+                        text: $authViewModel.confirmPassword,
+                        isSecure: true
+                    )
+                }
+                
+                // MARK: - Terms checkbox
+                TermsCheckbox(
+                    isAgreed: $authViewModel.agreedToTerms,
+                    onTermsTapped: {
+                        // MVP: ยังไม่เปิดหน้าเว็บ — ทีหลังเปิด URL จริง
+                        // เช่น UIApplication.shared.open(termsURL)
+                    },
+                    onPrivacyTapped: {
+                        // MVP placeholder
+                    }
+                )
+                
+                // MARK: - Sign Up button
+                PrimaryButton(
+                    title: "Sign Up",
+                    action: { authViewModel.signUp() },
+                    isEnabled: authViewModel.canSubmitSignUp
+                )
+                .padding(.top, 8)
+                
+                // MARK: - Footer → กลับ Login
+                HStack(spacing: 4) {
+                    Spacer()
+                    Text("Already have an account?")
+                        .font(AppTheme.Typography.link)
+                        .foregroundStyle(AppTheme.Colors.textSecondary)
+                    
+                    Button("Login") {
+                        // เคลียร์ error ก่อนกลับ ไม่ให้ข้อความค้างบน Login
+                        authViewModel.errorMessage = nil
+                        dismiss()
+                    }
+                    .font(AppTheme.Typography.link)
+                    .foregroundStyle(AppTheme.Colors.accent)
+                    Spacer()
+                }
+                .padding(.top, 8)
+            }
+            .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
+            .padding(.bottom, 32)
+        }
+        .background(AppTheme.Colors.background.ignoresSafeArea())
+        .navigationBarHidden(true)
+        // เคลียร์ error ตอนเข้าหน้า — ไม่ให้ error จาก Login ค้างมา
+        .onAppear {
+            authViewModel.errorMessage = nil
+        }
+    }
+}
+
+#Preview {
+    NavigationStack {
+        SignUpView(authViewModel: AuthViewModel())
+    }
+}

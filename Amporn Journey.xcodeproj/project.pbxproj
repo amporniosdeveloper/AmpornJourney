@@ -6,12 +6,6 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		321C8680300386FC00B18681 /* PROJECT_BRIEF.md in Sources */ = {isa = PBXBuildFile; fileRef = 321C867F300386D100B18681 /* PROJECT_BRIEF.md */; };
-		321C86823003879400B18681 /* TASKS.md in Sources */ = {isa = PBXBuildFile; fileRef = 321C86813003878100B18681 /* TASKS.md */; };
-		326DCB5A3004D20400E0B684 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 326DCB593004D1FF00E0B684 /* README.md */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXContainerItemProxy section */
 		3278A002300665C100EF0A8B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -23,16 +17,29 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		321C867F300386D100B18681 /* PROJECT_BRIEF.md */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PROJECT_BRIEF.md; sourceTree = "<group>"; };
-		321C86813003878100B18681 /* TASKS.md */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TASKS.md; sourceTree = "<group>"; };
 		32447C7C2FFFBB5C00D48A31 /* Amporn Journey.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Amporn Journey.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		326DCB593004D1FF00E0B684 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		32789FFE300665C100EF0A8B /* Amporn JourneyTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Amporn JourneyTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		323912E9300D1F2200FAA561 /* Exceptions for "Amporn Journey" folder in "Amporn Journey" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				docs/LEARNING_TRACK.md,
+				docs/NAVIGATION.md,
+				docs/PROJECT_BRIEF.md,
+				docs/README.md,
+			);
+			target = 32447C7B2FFFBB5C00D48A31 /* Amporn Journey */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		32447C7E2FFFBB5C00D48A31 /* Amporn Journey */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				323912E9300D1F2200FAA561 /* Exceptions for "Amporn Journey" folder in "Amporn Journey" target */,
+			);
 			path = "Amporn Journey";
 			sourceTree = "<group>";
 		};
@@ -64,9 +71,6 @@
 		32447C732FFFBB5C00D48A31 = {
 			isa = PBXGroup;
 			children = (
-				326DCB593004D1FF00E0B684 /* README.md */,
-				321C86813003878100B18681 /* TASKS.md */,
-				321C867F300386D100B18681 /* PROJECT_BRIEF.md */,
 				32447C7E2FFFBB5C00D48A31 /* Amporn Journey */,
 				32789FFF300665C100EF0A8B /* Amporn JourneyTests */,
 				32447C7D2FFFBB5C00D48A31 /* Products */,
@@ -175,7 +179,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				326DCB5A3004D20400E0B684 /* README.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -193,8 +196,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				321C8680300386FC00B18681 /* PROJECT_BRIEF.md in Sources */,
-				321C86823003879400B18681 /* TASKS.md in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -269,6 +270,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
@@ -327,6 +329,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.4;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
@@ -347,7 +350,6 @@
 				DEVELOPMENT_TEAM = A2LFBLE7A4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Amporn-Journey-Info.plist";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -380,7 +382,6 @@
 				DEVELOPMENT_TEAM = A2LFBLE7A4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = "Amporn-Journey-Info.plist";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

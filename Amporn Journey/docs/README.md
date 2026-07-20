@@ -103,6 +103,12 @@ AmpornJourney/
 │   ├── Auth/
 │   │   ├── LoginView.swift
 │   │   └── SignUpView.swift
+│   │   └── ForgotPasswordView.swift
+│   ├── Components/
+│   │   ├── AuthTextField.swift
+│   │   ├── PrimaryButton.swift
+│   │   ├── SocialLoginButton.swift
+│   │   └── DividerWithText.swift
 │   ├── Trips/
 │   │   ├── TripsListView.swift
 │   │   ├── TripsMapView.swift
@@ -118,6 +124,8 @@ AmpornJourney/
 │   ├── RootView.swift
 │   └── MainTabView.swift
 ├── Resources/
+        ├── Theme/
+                      └── AppTheme.swift
         ├──Amporn_JourneyApp.swift
 ---
 
