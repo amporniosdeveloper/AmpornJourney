@@ -12,22 +12,9 @@ struct RootView: View {
     var body: some View {
         Group {
             if authViewModel.isAuthenticated {
-                VStack(spacing: 20) {
-                    Text("Welcome to Amporn Journey! 🌏")
-                        .font(.title)
-                        .fontWeight(.bold)
-
-                    Text("You have successfully logged in.")
-                        .foregroundStyle(.secondary)
-
-                    Button("Log Out") {
-                        authViewModel.logout()  // ใช้ logout() แทน set false ตรง ๆ
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .tint(.red)
-                }
+                // หลัง auth → เข้า main shell (default tab = Trips)
+                MainTabView(authViewModel: authViewModel)
             } else {
-                // ส่ง ViewModel ลงไป — ไม่ให้ LoginView สร้างของตัวเอง
                 LoginView(authViewModel: authViewModel)
             }
         }

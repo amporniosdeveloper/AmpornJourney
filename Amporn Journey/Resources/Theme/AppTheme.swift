@@ -16,6 +16,9 @@ enum AppTheme {
         // #FAF9F6 → cream background ตาม design
         static let background = Color(red: 250/255, green: 249/255, blue: 246/255)
 
+        // สี tab ไม่ active — ตรง design (เทาเข้ม ไม่ดำสนิท)
+        static let tabInactive = Color(red: 110/255, green: 110/255, blue: 110/255)
+
         // #D96B77 → rose accent สำหรับปุ่มและลิงก์
         static let accent = Color(red: 217/255, green: 107/255, blue: 119/255)
 
