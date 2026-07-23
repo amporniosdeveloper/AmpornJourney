@@ -107,11 +107,11 @@ Acceptance Criteria
 
 Checklist - Trello
 
-[] Task 4.1: Wizard state machine / draft model (step index, per-step validation, cancel/save)
-[] Task 4.2: Step 1 UI — photo selection grid
-[] Task 4.3: Step 2 UI — title, country, date, notes, memories
-[] Task 4.4: Step 3 UI — MapKit pick location + place name
-[] Task 4.5: Step 4 UI — review + commit to SwiftData
+[X] Task 4.1: Wizard state machine / draft model (step index, per-step validation, cancel/save)
+[X] Task 4.2: Step 1 UI — photo selection grid
+[X] Task 4.3: Step 2 UI — title, country, date, notes, memories
+[X] Task 4.4: Step 3 UI — MapKit pick location + place name
+[X] Task 4.5: Step 4 UI — review + commit to SwiftData
 
 ******************************************************************************
 

@@ -7,33 +7,11 @@
 
 import Foundation
 import Observation
-import CoreLocation
-
-/// แถวสำหรับ UI list — แยกจาก SwiftData `@Model Trip`
-/// ทีหลัง map จาก Trip จริงได้โดยไม่ผูก View กับ persistence โดยตรง
-struct TripListItem: Identifiable, Hashable {
-    let id: UUID
-    var title: String
-    var country: String
-    var date: Date
-    var isFavorite: Bool
-    var thumbnailSystemName: String // MVP: ชื่อ SF Symbol / ทีหลังเป็น photo Data หรือ URL
-    var latitude: Double
-    var longitude: Double
-    // ↓ ใหม่สำหรับ Detail
-    var locationName: String      // เช่น Fujikawaguchiko, Yamanashi
-    var notes: String
-    var memories: String
-    var photoCount: Int           // UI "Photos (32)"
-    
-    var coordinate: CLLocationCoordinate2D {
-        CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
-    }
-}
+import SwiftData
 
 @Observable
 final class TripsViewModel {
-    var trips: [TripListItem] = TripListItem.mocks
+    var trips: [TripListItem] = []
     var searchText = ""
     var showFavoritesOnly = false
     var isSearchVisible = false
@@ -73,12 +51,40 @@ final class TripsViewModel {
         }
     }
     
-    func deleteTrip(id: UUID) {
-        trips.removeAll { $0.id == id }
-    }
-
     func trip(id: UUID) -> TripListItem? {
         trips.first { $0.id == id }
+    }
+    
+    func reload(from context: ModelContext) {
+        let descriptor = FetchDescriptor<Trip>(
+            sortBy: [SortDescriptor(\.date, order: .reverse)]
+        )
+        do {
+            let stored = try context.fetch(descriptor)
+            trips = stored.map { $0.toListItem() }
+        } catch {
+            trips = []
+            print("Failed to fetch trips:", error)
+        }
+    }
+
+    func addTrip(_ item: TripListItem) {
+        trips.insert(item, at: 0)
+    }
+
+    func deleteTrip(id: UUID, context: ModelContext) {
+        trips.removeAll { $0.id == id }
+
+        let targetID = id
+        var descriptor = FetchDescriptor<Trip>(
+            predicate: #Predicate { $0.id == targetID }
+        )
+        descriptor.fetchLimit = 1
+
+        if let trip = try? context.fetch(descriptor).first {
+            context.delete(trip)
+            try? context.save()
+        }
     }
 }
 

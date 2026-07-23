@@ -7,12 +7,14 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct TripsHomeView: View {
     @State private var canvasMode: TripsCanvasMode = .list
     @State private var showNewTripStub = false
     @State private var tripsViewModel = TripsViewModel()
     @State private var selectedTrip: TripListItem?
+    @Environment(\.modelContext) private var modelContext
 
     private enum TripsCanvasMode: String, CaseIterable {
         case list = "List"
@@ -100,18 +102,13 @@ struct TripsHomeView: View {
                 }
             }
             .sheet(isPresented: $showNewTripStub) {
-                VStack(spacing: 16) {
-                    Text("New Trip Wizard")
-                        .font(AppTheme.Typography.title)
-                    Text("Coming in Epic 4")
-                        .font(AppTheme.Typography.subtitle)
-                        .foregroundStyle(AppTheme.Colors.textSecondary)
-                    Button("Close") { showNewTripStub = false }
-                        .font(AppTheme.Typography.link)
-                        .foregroundStyle(AppTheme.Colors.accent)
-                }
+                NewTripWizardView(tripsViewModel: tripsViewModel)
                 .padding()
                 .presentationDetents([.medium])
+            }
+            
+            .onAppear {
+                tripsViewModel.reload(from: modelContext)
             }
             // ⬇⬇ Task 3.4: push Trip Detail เมื่อ selectedTrip มีค่า
             .navigationDestination(item: $selectedTrip) { trip in
