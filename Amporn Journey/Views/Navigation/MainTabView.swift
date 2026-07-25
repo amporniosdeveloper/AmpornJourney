@@ -1,62 +1,49 @@
-//
-//  MainTabView.swift
-//  Amporn Journey
-//
-//  Created by Amporn Sonthi on 14/7/2569 BE.
-//
 import SwiftUI
 import UIKit
 
-// MARK: - AppTab
 enum AppTab: Hashable {
-    case trips
-    case diary
-    case profile
-    case setting
+    case trips, diary, profile, setting
 }
 
-// MARK: - MainTabView
 struct MainTabView: View {
-    // รับจาก RootView — ใช้ logout ที่ Settings ไม่สร้าง ViewModel ใหม่
     @Bindable var authViewModel: AuthViewModel
-    
+
+    // สำคัญ: อ่าน ThemeStore ใน View → เปลี่ยนธีมแล้ว body รีรัน
+    @State private var themeStore = ThemeStore.shared
     @State private var selectedTab: AppTab = .trips
-    
+
     var body: some View {
         TabView(selection: $selectedTab) {
-            
             TripsHomeView()
-                .tabItem {
-                    Label("Trips", systemImage: "suitcase.fill")
-                }
+                .tabItem { Label("Trips", systemImage: "suitcase.fill") }
                 .tag(AppTab.trips)
-            
+
             DiaryTimelineView()
-                .tabItem {
-                    Label("Diary", systemImage: "book.closed.fill")
-                }
+                .tabItem { Label("Diary", systemImage: "book.closed.fill") }
                 .tag(AppTab.diary)
-            
+
             ProfileView()
-                .tabItem {
-                    Label("Profile", systemImage: "person.fill")
-                }
+                .tabItem { Label("Profile", systemImage: "person.fill") }
                 .tag(AppTab.profile)
-            
+
             SettingsView(authViewModel: authViewModel)
-                .tabItem {
-                    Label("Setting", systemImage: "gearshape.fill")
-                }
+                .tabItem { Label("Setting", systemImage: "gearshape.fill") }
                 .tag(AppTab.setting)
         }
-        // สีแท็บที่เลือก = accent ตาม AppTheme (ห้าม Color.pink เดี่ยว ๆ)
+        // บังคับสร้าง TabView ใหม่เมื่อธีมเปลี่ยน (appearance ถึงติด)
+        .id(themeStore.selectedThemeID)
+        .tint(themeStore.palette.accent)
         .onAppear {
-            AppTabBarAppearance.apply()
+            AppTabBarAppearance.apply(
+                accent: themeStore.palette.accent,
+                inactive: themeStore.palette.tabInactive
+            )
         }
-        .tint(AppTheme.Colors.accent)
+        .onChange(of: themeStore.selectedThemeID) { _, _ in
+            AppTabBarAppearance.apply(
+                accent: themeStore.palette.accent,
+                inactive: themeStore.palette.tabInactive
+            )
+        }
     }
-}
-
-#Preview {
-    MainTabView(authViewModel: AuthViewModel())
 }

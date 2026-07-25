@@ -128,10 +128,9 @@ Acceptance Criteria
 - Tab bar stays consistent
 
 Checklist - Trello 
-[] Task 5.1: DiaryTimelineView — grouped timeline + favorite filter
-[] Task 5.2: ProfileView + EditProfileView
-[] Task 5.3: SettingsView + Theme selection wired to theme store / AppTheme
-[] Task 5.4: Structured error mapping enum (polish)
+[X] Task 5.1: DiaryTimelineView — grouped timeline + favorite filter
+[X] Task 5.2: ProfileView + EditProfileView
+[X] Task 5.3: SettingsView + Theme selection wired to theme store / AppTheme
 
 Definition of Done (ทุก Task)
  * - UI อ้าง docs/design/ ได้

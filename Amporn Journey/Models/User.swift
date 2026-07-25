@@ -16,16 +16,28 @@ final class User {
     var passwordHash: String
     var dateOfBirth: Date
     var memberSince: Date
+    var bio: String
+    var avatarData: Data?
     
     @Relationship(deleteRule: .cascade, inverse: \Trip.user)
     var trips: [Trip]?
     
-    init(name: String, email: String, password: String, dateOfBirth: Date, memberSince: Date = .now) {
+    init(
+        name: String,
+        email: String,
+        password: String,
+        dateOfBirth: Date,
+        memberSince: Date = .now,
+        bio: String = "Let's travel the world",
+        avatarData: Data? = nil
+    ) {
         self.name = name
         self.email = email.lowercased()
         self.passwordHash = User.hash(password)
         self.dateOfBirth = dateOfBirth
         self.memberSince = memberSince
+        self.bio = bio
+        self.avatarData = avatarData
         self.trips = []
     }
     

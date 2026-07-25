@@ -8,6 +8,14 @@
 import Foundation
 
 enum AppDateFormat {
+    
+    static let dayMonthYear: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "d MMM yyyy" // 12 May 1987
+        return f
+    }()
+    
     /// "Jan 2025" — Trips list, Diary group label แบบเดือนปี
     static let monthYear: DateFormatter = {
         let dateFormat = DateFormatter()
@@ -27,5 +35,9 @@ enum AppDateFormat {
 
     static func monthYear(_ date: Date) -> String {
         monthYear.string(from: date)
+    }
+    
+    static func dayMonthYear(_ date: Date) -> String {
+        dayMonthYear.string(from: date)
     }
 }

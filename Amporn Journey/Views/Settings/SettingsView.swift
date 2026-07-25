@@ -4,39 +4,72 @@
 //
 //  Created by Amporn Sonthi on 14/7/2569 BE.
 //
-
 import SwiftUI
 
 struct SettingsView: View {
     @Bindable var authViewModel: AuthViewModel
+    @State private var viewModel = SettingsViewModel()
+    @State private var themeStore = ThemeStore.shared
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: AppTheme.Spacing.section) {
-                Text("Setting")
-                    .font(AppTheme.Typography.title)
+            ScrollView {
+                VStack(spacing: AppTheme.Spacing.section) {
+                    SettingsSectionCard(title: "ABOUT APP") {
+                        SettingsRow(
+                            systemImage: "globe",
+                            title: "Language",
+                            value: viewModel.languageLabel
+                        ) {
+                            viewModel.cycleLanguage()
+                        }
+                        Divider().padding(.leading, 50)
+                        SettingsRow(
+                            systemImage: "paintpalette",
+                            title: "Theme",
+                            value: viewModel.themeLabel
+                        ) {
+                            viewModel.showThemePicker = true
+                        }
+                    }
 
-                Text("Task 5.3 will add Language + Theme here.")
-                    .font(AppTheme.Typography.subtitle)
-                    .foregroundStyle(AppTheme.Colors.textSecondary)
-                    .multilineTextAlignment(.center)
+                    SettingsSectionCard(title: "APP INFO") {
+                        SettingsRow(
+                            systemImage: "info.circle",
+                            title: "Version App",
+                            value: viewModel.appVersion,
+                            showsChevron: false
+                        ) {}
+                    }
 
-                // ชั่วคราวเพื่อเทสต์กลับ Auth — Epic 5 จะย้ายไปเมนูจริง
-                Button("Log Out") {
-                    authViewModel.logout()
+                    SettingsSectionCard(title: "ACCOUNT") {
+                        SettingsRow(
+                            systemImage: "rectangle.portrait.and.arrow.right",
+                            title: "Logout",
+                            showsChevron: false,
+                            isDestructive: true
+                        ) {
+                            authViewModel.logout()
+                        }
+                    }
                 }
-                .font(AppTheme.Typography.button)
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)
-                .frame(height: AppTheme.Spacing.buttonHeight)
-                .background(AppTheme.Colors.accent)
-                .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.button))
                 .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
+                .padding(.vertical, 20)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(AppTheme.Colors.background.ignoresSafeArea())
             .navigationTitle("Setting")
             .navigationBarTitleDisplayMode(.inline)
+        
+            .sheet(isPresented: $viewModel.showThemePicker) {
+                ThemePickerView(viewModel: viewModel)
+                    .presentationDetents([.medium, .large])
+            }
+            .onChange(of: themeStore.selectedThemeID) { _, _ in
+                AppTabBarAppearance.apply(
+                    accent: themeStore.palette.accent,
+                    inactive: themeStore.palette.tabInactive
+                )
+            }
         }
     }
 }
@@ -44,4 +77,3 @@ struct SettingsView: View {
 #Preview {
     SettingsView(authViewModel: AuthViewModel())
 }
-
