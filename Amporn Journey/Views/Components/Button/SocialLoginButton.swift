@@ -9,14 +9,14 @@ import SwiftUI
 enum SocialProvider {
     case google
     case apple
-
+    
     var title: String {
         switch self {
         case .google: return "Continue with Google"
         case .apple:  return "Continue with Apple"
         }
     }
-
+    
     var iconName: String {
         switch self {
         case .google: return "g.circle.fill"   // SF Symbol ชั่วคราว (ทีหลังใส่ asset จริง)
@@ -28,10 +28,10 @@ enum SocialProvider {
 struct SocialLoginButton: View {
     let provider: SocialProvider
     let action: () -> Void
-
+    
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 12) {
+            HStack(spacing: 8) {
                 Image(systemName: provider.iconName)
                     .font(.system(size: 20))
                     .foregroundStyle(AppTheme.Colors.textPrimary)
@@ -39,10 +39,8 @@ struct SocialLoginButton: View {
                 Text(provider.title)
                     .font(AppTheme.Typography.body)
                     .foregroundStyle(AppTheme.Colors.textPrimary)
-
-                Spacer()  // ดัน content ไปซ้าย
             }
-            .padding(.horizontal, 16)
+            .frame(maxWidth: .infinity)
             .frame(height: AppTheme.Spacing.buttonHeight)
             .background(AppTheme.Colors.fieldBackground)
             .overlay(

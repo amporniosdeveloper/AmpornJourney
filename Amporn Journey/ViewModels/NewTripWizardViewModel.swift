@@ -120,10 +120,10 @@ final class NewTripWizardViewModel {
     func commit(to context: ModelContext) throws -> TripListItem {
         stepErrorMessage = nil
         guard currentStep == .review else {
-            throw NewTripSaveError.wrongStep
+            throw tripUpdateError.wrongStep
         }
         guard canSave else {
-            throw NewTripSaveError.incomplete
+            throw tripUpdateError.incomplete
         }
         let trip = try draft.makeTrip()
         let repository = TripRepository(context: context)

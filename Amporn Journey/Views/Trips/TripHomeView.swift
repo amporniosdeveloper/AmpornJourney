@@ -104,7 +104,7 @@ struct TripsHomeView: View {
             .sheet(isPresented: $showNewTripStub) {
                 NewTripWizardView(tripsViewModel: tripsViewModel)
                 .padding()
-                .presentationDetents([.medium])
+                .presentationDetents([.large])
             }
             
             .onAppear {

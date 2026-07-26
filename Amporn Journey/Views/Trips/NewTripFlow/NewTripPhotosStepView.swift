@@ -4,12 +4,6 @@
 //
 //  Created by Amporn Sonthi on 22/7/2569 BE.
 //
-//
-//  NewTripPhotosStepView.swift
-//  Amporn Journey
-//
-//  Created by Amporn Sonthi on 22/7/2569 BE.
-//
 
 import SwiftUI
 import PhotosUI
@@ -17,78 +11,88 @@ import UIKit
 
 struct NewTripPhotosStepView: View {
     @Bindable var wizard: NewTripWizardViewModel
-
+    
     @State private var pickerItems: [PhotosPickerItem] = []
     @State private var isLoading = false
-
+    
+    private let maxPhotoCount = 20
+    
     private let columns = Array(
         repeating: GridItem(.flexible(), spacing: 10),
         count: 3
     )
-
+    
+    private var hasPhotos: Bool {
+        !wizard.draft.photoData.isEmpty
+    }
+    
+    private var remainingSlots: Int {
+        max(0, maxPhotoCount - wizard.draft.photoData.count)
+    }
+    
+    private var canAddMore: Bool {
+        remainingSlots > 0
+    }
+    
     var body: some View {
-        ScrollView {
-            VStack(spacing: AppTheme.Spacing.section) {
-
-                // MARK: - Add Photos hero
-                PhotosPicker(
-                    selection: $pickerItems,
-                    maxSelectionCount: 20,
-                    matching: .images
-                ) {
-                    VStack(spacing: 12) {
-                        Image(systemName: "camera.fill")
-                            .font(.system(size: 36))
-                            .foregroundStyle(AppTheme.Colors.accent)
-
-                        Text("Add Photos")
-                            .font(AppTheme.Typography.button)
-                            .foregroundStyle(AppTheme.Colors.textPrimary)
+        VStack(spacing: 0) {
+            ScrollView {
+                VStack(spacing: AppTheme.Spacing.section) {
+                    
+                    if !hasPhotos {
+                        PhotosPicker(
+                            selection: $pickerItems,
+                            maxSelectionCount: remainingSlots,
+                            matching: .images
+                        ) {
+                            addPhotosHeroLabel
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(isLoading)
+                        .opacity(isLoading ? 0.6 : 1)
+                    } else {
+                        LazyVGrid(columns: columns, spacing: 10) {
+                            ForEach(Array(wizard.draft.photoData.enumerated()), id: \.offset) { index, data in
+                                photoCell(data: data, index: index)
+                            }
+                        }
+                        
+                        if canAddMore {
+                            PhotosPicker(
+                                selection: $pickerItems,
+                                maxSelectionCount: remainingSlots,
+                                matching: .images
+                            ) {
+                                Text("Add more")
+                                    .font(AppTheme.Typography.button)
+                                    .foregroundStyle(AppTheme.Colors.accent)
+                                    .frame(maxWidth: .infinity)
+                                    .frame(height: AppTheme.Spacing.buttonHeight)
+                                    .background(AppTheme.Colors.fieldBackground)
+                                    .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.button))
+                                    .overlay(
+                                        RoundedRectangle(cornerRadius: AppTheme.Radius.button)
+                                            .stroke(AppTheme.Colors.fieldBorder, lineWidth: 1)
+                                    )
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(isLoading)
+                            .opacity(isLoading ? 0.6 : 1)
+                        }
                     }
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 140)
-                    .background(AppTheme.Colors.fieldBackground)
-                    .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.button))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: AppTheme.Radius.button)
-                            .stroke(AppTheme.Colors.fieldBorder, lineWidth: 1)
-                    )
-                }
-                .buttonStyle(.plain)
-
-                if isLoading {
-                    ProgressView("Loading photos...")
-                        .tint(AppTheme.Colors.accent)
-                }
-
-                // MARK: - Grid 3 columns
-                LazyVGrid(columns: columns, spacing: 10) {
-                    ForEach(Array(wizard.draft.photoData.enumerated()), id: \.offset) { index, data in
-                        photoCell(data: data, index: index)
+                    
+                    if isLoading {
+                        ProgressView("Loading photos...")
+                            .tint(AppTheme.Colors.accent)
                     }
-
-                    PhotosPicker(
-                        selection: $pickerItems,
-                        maxSelectionCount: 20,
-                        matching: .images
-                    ) {
-                        Image(systemName: "plus")
-                            .font(.system(size: 28, weight: .medium))
-                            .foregroundStyle(AppTheme.Colors.accent)
-                            .frame(maxWidth: .infinity)
-                            .aspectRatio(1, contentMode: .fit)
-                            .background(AppTheme.Colors.fieldBackground)
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
-                            .overlay(
-                                RoundedRectangle(cornerRadius: 12)
-                                    .stroke(AppTheme.Colors.fieldBorder, lineWidth: 1)
-                            )
-                    }
-                    .buttonStyle(.plain)
                 }
+                .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
+                .padding(.bottom, 16)
             }
-            .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
-            .padding(.bottom, 16)
+            
+            if hasPhotos {
+                photoSelectionTray
+            }
         }
         .onChange(of: pickerItems) { _, newItems in
             Task {
@@ -96,8 +100,50 @@ struct NewTripPhotosStepView: View {
             }
         }
     }
-
-    private func photoCell(data: Data, index: Int) -> some View {
+    
+    private var addPhotosHeroLabel: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "camera.fill")
+                .font(.system(size: 36))
+                .foregroundStyle(AppTheme.Colors.accent)
+            
+            Text("Add Photos")
+                .font(AppTheme.Typography.button)
+                .foregroundStyle(AppTheme.Colors.textPrimary)
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 140)
+        .background(AppTheme.Colors.fieldBackground)
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.button))
+        .overlay(
+            RoundedRectangle(cornerRadius: AppTheme.Radius.button)
+                .stroke(AppTheme.Colors.fieldBorder, lineWidth: 1)
+        )
+    }
+    
+    private var photoSelectionTray: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("\(wizard.draft.photoData.count)/\(maxPhotoCount)")
+                .font(AppTheme.Typography.link)
+                .foregroundStyle(AppTheme.Colors.textSecondary)
+            
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(Array(wizard.draft.photoData.enumerated()), id: \.offset) { index, data in
+                        trayThumb(data: data, index: index)
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
+        .padding(.vertical, 12)
+        .background(AppTheme.Colors.fieldBackground)
+        .overlay(alignment: .top) {
+            Divider()
+        }
+    }
+    
+    private func trayThumb(data: Data, index: Int) -> some View {
         ZStack(alignment: .topTrailing) {
             Group {
                 if let image = UIImage(data: data) {
@@ -105,13 +151,55 @@ struct NewTripPhotosStepView: View {
                         .resizable()
                         .scaledToFill()
                 } else {
-                    AppTheme.Colors.fieldBackground
+                    AppTheme.Colors.background
                 }
             }
-            .frame(maxWidth: .infinity)
-            .aspectRatio(1, contentMode: .fit)
-            .clipShape(RoundedRectangle(cornerRadius: 12))
-
+            .frame(width: 56, height: 56)
+            .clipped()
+            .clipShape(RoundedRectangle(cornerRadius: 8))
+            
+            Button {
+                wizard.removePhotoData(at: index)
+            } label: {
+                Image(systemName: "xmark.circle.fill")
+                    .font(.system(size: 16))
+                    .symbolRenderingMode(.palette)
+                    .foregroundStyle(.white, .black.opacity(0.6))
+            }
+            .buttonStyle(.plain)
+            .offset(x: 4, y: -4)
+            .accessibilityLabel("Remove photo")
+        }
+    }
+    
+    private func photoCell(data: Data, index: Int) -> some View {
+        ZStack(alignment: .topLeading) {
+            // บังคับช่องให้เป็นสี่เหลี่ยมจัตุรัสก่อน แล้วค่อยใส่รูป
+            Color.clear
+                .aspectRatio(1, contentMode: .fit)
+                .overlay {
+                    Group {
+                        if let image = UIImage(data: data) {
+                            Image(uiImage: image)
+                                .resizable()
+                                .scaledToFill()
+                        } else {
+                            AppTheme.Colors.fieldBackground
+                        }
+                    }
+                }
+                .clipped()
+                .clipShape(RoundedRectangle(cornerRadius: 12))
+            
+            // เลขลำดับ
+            Text("\(index + 1)")
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(.black)
+                .frame(width: 22, height: 22)
+                .background(Circle().fill(.white))
+                .padding(6)
+            
+            // ปุ่มลบ
             Button {
                 wizard.removePhotoData(at: index)
             } label: {
@@ -122,11 +210,11 @@ struct NewTripPhotosStepView: View {
                     .padding(4)
             }
             .buttonStyle(.plain)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
             .accessibilityLabel("Remove photo")
         }
     }
-
-    // MARK: - Load จาก PhotosPicker (จุดที่แก้)
+    
     @MainActor
     private func loadPhotos(from items: [PhotosPickerItem]) async {
         guard !items.isEmpty else { return }
@@ -135,17 +223,8 @@ struct NewTripPhotosStepView: View {
             isLoading = false
             pickerItems = []
         }
-
+        
         var loaded: [Data] = []
-//        for item in items {
-//            // ใช้ TransferableImageData — Data.self มักได้ nil
-//            if let photo = try? await item.loadTransferable(type: TransferableImageData.self) {
-//                loaded.append(photo.data)
-//            } else if let data = try? await item.loadTransferable(type: Data.self) {
-//                // fallback
-//                loaded.append(data)
-//            }
-//        }
         
         for item in items {
             if let photo = try? await item.loadTransferable(type: TransferableImageData.self) {
@@ -165,11 +244,9 @@ struct NewTripPhotosStepView: View {
             }
         }
         
-        print("items:", items.count, "loaded:", loaded.count)
-
-        if !loaded.isEmpty {
-            wizard.addPhotoDataList(loaded)
-        }
+        let slots = remainingSlots
+        guard slots > 0, !loaded.isEmpty else { return }
+        wizard.addPhotoDataList(Array(loaded.prefix(slots)))
     }
 }
 

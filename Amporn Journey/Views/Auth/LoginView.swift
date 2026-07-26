@@ -14,18 +14,15 @@ struct LoginView: View {
     // @State สำหรับ UI-only state (ไม่ใช่ business logic)
     @State private var showForgotPassword = false
     @State private var showSignUp = false
-
-    // ชื่อผู้ใช้สำหรับ "Welcome [Name]" — MVP ใช้ค่าคงที่, ทีหลังดึงจาก UserDefaults/SwiftData
-    private let welcomeName = "Amporn"
-
+    
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: AppTheme.Spacing.section) {
+                VStack(alignment: .center, spacing: AppTheme.Spacing.section) {
 
                     // MARK: - Header
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Welcome \(welcomeName)")
+                    VStack(alignment: .center, spacing: 8) {
+                        Text("🛫 Welcome to Travel 🌍")
                             .font(AppTheme.Typography.title)
                             .foregroundStyle(AppTheme.Colors.textPrimary)
 
@@ -44,9 +41,8 @@ struct LoginView: View {
                     }
 
                     // MARK: - Social Login
-                    VStack(spacing: AppTheme.Spacing.field) {
+                    VStack(alignment: .center, spacing:  AppTheme.Spacing.field) {
                         SocialLoginButton(provider: .google) {
-                            // MVP: mock — ทีหลังต่อ Sign in with Google SDK
                             authViewModel.loginWithGoogle()
                         }
 
@@ -114,11 +110,12 @@ struct LoginView: View {
             // ซ่อน navigation bar ให้ clean ตาม design
             .navigationBarHidden(true)
 
-            // Sheet: Forgot Password Modal
+            // Sheet: Forgot Password popup ตาม docs/design/01-auth-login.png
             .sheet(isPresented: $showForgotPassword) {
                 ForgotPasswordView()
-                    .presentationDetents([.medium])       // modal สูงประมาณครึ่งจอ
-                    .presentationDragIndicator(.visible)  // แถบลากปิด
+                    .presentationDetents([.height(420)])
+                    .presentationDragIndicator(.hidden)
+                    .presentationCornerRadius(20)
             }
 
             // Navigation: ไป Sign Up

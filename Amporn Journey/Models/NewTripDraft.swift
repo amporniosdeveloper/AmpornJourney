@@ -38,12 +38,12 @@ struct NewTripDraft: Equatable {
         guard hasLocation,
               let latitude,
               let longitude else {
-            throw NewTripSaveError.incomplete
+            throw tripUpdateError.incomplete
         }
         let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedCountry = country.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedTitle.isEmpty, !trimmedCountry.isEmpty, !photoData.isEmpty else {
-            throw NewTripSaveError.incomplete
+            throw tripUpdateError.incomplete
         }
         return Trip(
             title: trimmedTitle,

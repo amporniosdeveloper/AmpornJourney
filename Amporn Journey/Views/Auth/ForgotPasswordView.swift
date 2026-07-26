@@ -8,44 +8,26 @@
 import SwiftUI
 
 struct ForgotPasswordView: View {
-    @Environment(\.dismiss) private var dismiss  // ปิด sheet/modal
+    @Environment(\.dismiss) private var dismiss
 
-    @State private var email = ""                // state ภายใน modal เอง (ไม่ปนกับ login form)
+    @State private var email = ""
     @State private var errorMessage: String?
-    @State private var didSendLink = false         // แสดง success state
+    @State private var didSendLink = false
 
     var body: some View {
-        VStack(spacing: AppTheme.Spacing.section) {
+        VStack(spacing: 20) {
+            header
 
-            // Header: title + ปุ่ม X
-            HStack {
-                Spacer()
-                Text("Forgot Password")
-                    .font(AppTheme.Typography.title)
-                    .foregroundStyle(AppTheme.Colors.textPrimary)
-                Spacer()
-            }
-            .overlay(alignment: .trailing) {
-                Button {
-                    dismiss()
-                } label: {
-                    Image(systemName: "xmark")
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundStyle(AppTheme.Colors.textSecondary)
-                        .frame(width: 32, height: 32)
-                }
-            }
-            .padding(.top, 8)
+            Image(systemName: "envelope")
+                .font(.system(size: 56, weight: .light))
+                .foregroundStyle(AppTheme.Colors.textPrimary)
+                .padding(.top, 4)
 
-            // พื้นที่ illustration (ทีหลังใส่รูปจาก Assets)
-            RoundedRectangle(cornerRadius: 16)
-                .fill(AppTheme.Colors.fieldBackground)
-                .frame(height: 160)
-                .overlay {
-                    Image(systemName: "envelope.badge")
-                        .font(.system(size: 48))
-                        .foregroundStyle(AppTheme.Colors.accent.opacity(0.6))
-                }
+            Text("Enter your email and we'll send you a link to reset your password.")
+                .font(AppTheme.Typography.subtitle)
+                .foregroundStyle(AppTheme.Colors.textSecondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 4)
 
             if let errorMessage {
                 Text(errorMessage)
@@ -76,15 +58,36 @@ struct ForgotPasswordView: View {
             }
             .font(AppTheme.Typography.link)
             .foregroundStyle(AppTheme.Colors.accent)
-
-            Spacer()
+            .padding(.top, 4)
         }
-        .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
-        .background(AppTheme.Colors.background)
+        .padding(.horizontal, 24)
+        .padding(.top, 20)
+        .padding(.bottom, 28)
+        .frame(maxWidth: .infinity)
+        .background(AppTheme.Colors.fieldBackground)
+    }
+
+    private var header: some View {
+        ZStack(alignment: .topTrailing) {
+            Text("Forgot Password")
+                .font(.system(size: 22, weight: .bold, design: .rounded))
+                .foregroundStyle(AppTheme.Colors.textPrimary)
+                .frame(maxWidth: .infinity)
+
+            Button {
+                dismiss()
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(AppTheme.Colors.textSecondary)
+                    .frame(width: 28, height: 28)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Close")
+        }
     }
 
     private func sendResetLink() {
-        // validation แบบเดียวกับ ViewModel — MVP ใช้ mock
         let emailRegex = "[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,64}"
         let predicate = NSPredicate(format: "SELF MATCHES %@", emailRegex)
 
@@ -98,6 +101,10 @@ struct ForgotPasswordView: View {
         }
 
         errorMessage = nil
-        didSendLink = true  // MVP: mock success
+        didSendLink = true
     }
+}
+
+#Preview {
+    ForgotPasswordView()
 }
