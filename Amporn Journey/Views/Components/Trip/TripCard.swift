@@ -13,19 +13,14 @@ struct TripCard: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            // Thumbnail — MVP ใช้ SF Symbol ในกรอบ; ทีหลัง Image(uiImage:)
-            RoundedRectangle(cornerRadius: 12)
-                .fill(AppTheme.Colors.fieldBackground)
-                .frame(width: 72, height: 72)
-                .overlay {
-                    Image(systemName: item.thumbnailSystemName)
-                        .font(.system(size: 28))
-                        .foregroundStyle(AppTheme.Colors.accent)
-                }
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(AppTheme.Colors.fieldBorder, lineWidth: 1)
-                )
+          
+            TripThumbnailView(
+                photosData: item.photosData,
+                fallbackSystemName: item.thumbnailSystemName,
+                width: 72,
+                height: 72,
+                cornerRadius: 12
+            )
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(item.title)

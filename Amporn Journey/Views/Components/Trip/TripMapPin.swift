@@ -14,13 +14,14 @@ struct TripMapPin: View {
         VStack(spacing: 6) {
             VStack(spacing: 6) {
                 
-                RoundedRectangle(cornerRadius: 8)
-                    .fill(AppTheme.Colors.background)
-                    .frame(width: 72, height: 48)
-                    .overlay {
-                        Image(systemName: item.thumbnailSystemName)
-                            .foregroundStyle(AppTheme.Colors.accent)
-                    }
+                TripThumbnailView(
+                    photosData: item.photosData,
+                    fallbackSystemName: item.thumbnailSystemName,
+                    width: 72,
+                    height: 48,
+                    cornerRadius: 8,
+                    showsBorder: false
+                )
 
                 Text(item.country)
                     .font(.system(size: 11, weight: .semibold, design: .rounded))

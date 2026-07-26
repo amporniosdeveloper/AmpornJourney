@@ -1,20 +1,5 @@
 Learning Track — Amporn Journey
 
-Mirror ลง Trello ได้ทีละ Epic (Goal + Acceptance Criteria + Checklist)
-
-Task 3.1 scope
-- RootView หลัง login → MainTabView
-- Tab bar 4 แท็บ: Trips / Diary / Profile / Setting
-- เนื้อแท็บเป็น placeholder ได้
-- แท็บ Trips มี ที่ว่าง สำหรับ ListMap + FAB +
-
-ยังไม่ทำจริง (= ยังไม่ทำฟีเจอร์เต็มตาม design)
-- การ์ดทริป / search / favorite → 3.2
-- MapKit pins → 3.3
-- Trip Detail → 3.4
-- New Trip wizard → Epic 4
-- Diary / Profile / Theme จริง → Epic 5
-
 Teaching rules
 1. อ่าน docs/README.md, docs/PROJECT_BRIEF.md, docs/LEARNING_TRACK.md, docs/NAVIGATION.md ก่อนสอน
 2. อ้าง UI จาก docs/design/
@@ -34,18 +19,15 @@ Teaching rules
 Epics (mirror Trello)
 
 [Epic 1]: Database Architecture & Infrastructure
-
-Status: Done
-
 Goal: Create core SwiftData models with relationships for the application data layer.
 
 Acceptance Criteria
 - Implement User, Trip, and DiaryEntry as SwiftData @Model
--  One-to-Many: User → Trips, Trip → DiaryEntries
+- One-to-Many: User → Trips, Trip → DiaryEntries
 -  Shared ModelContainer in app entry
 - Unit tests use in-memory configuration
 
-Checklist
+Checklist - Trello 
 [X] Task 1.1: Build Core Relational SwiftData Models (User, Trip, DiaryEntry) with explicit cascade rules
 [X] Task 1.2: Configure global shared ModelContainer in App Entry
 [X] Task 1.3: Unit testing suite with isStoredInMemoryOnly: true
@@ -53,8 +35,6 @@ Checklist
 ******************************************************************************
 
 [Epic 2]: Entry Gate & Session Management
-
-Status: Done
 Goal: Mock local auth UI + session routing so unauthenticated users cannot reach the main app.
 
 Acceptance Criteria
@@ -64,7 +44,7 @@ Acceptance Criteria
 - Auth success leaves auth stack; logout returns to Login
 - SignUp validates fields + Terms gate
 
-Checklist
+Checklist - Trello 
 [X] Task 2.1: AuthViewModel — mock validation + session (login, signUp, logout, social mocks)
 [X] Task 2.2: LoginView + SignUpView + Forgot Password + Terms (UI per design)
 [X] Task 2.3: RootView bridges isAuthenticated → main vs auth
@@ -72,9 +52,6 @@ Checklist
 ******************************************************************************
 
 [Epic 3]: Core Travel Engine (Trips Matrix)
-
-Status: In Progress — 0/4
-
 Goal: After login, user lands on main shell with 4 tabs. Trips supports List/Map entry points; create-trip flow is Epic 4.
 
 Acceptance Criteria
@@ -93,9 +70,6 @@ Checklist - Trello
 ******************************************************************************
 
 [Epic 4]: The 4-Step Guided Creation Flow (Wizard)
-
-Status: Backlog — 0/5
-
 Goal: Create a Trip in 4 steps with a draft state machine that does not write SwiftData until final confirm.
 
 Acceptance Criteria
@@ -106,7 +80,6 @@ Acceptance Criteria
 - After save → dismiss → Trips updates
 
 Checklist - Trello
-
 [X] Task 4.1: Wizard state machine / draft model (step index, per-step validation, cancel/save)
 [X] Task 4.2: Step 1 UI — photo selection grid
 [X] Task 4.3: Step 2 UI — title, country, date, notes, memories
@@ -116,9 +89,6 @@ Checklist - Trello
 ******************************************************************************
 
 [Epic 5]: Diary, Profile & Settings
-
-Status: Backlog — 0/4
-
 Goal: Finish remaining tabs — diary timeline, profile edit, settings with theme selection.
 
 Acceptance Criteria
@@ -132,15 +102,9 @@ Checklist - Trello
 [X] Task 5.2: ProfileView + EditProfileView
 [X] Task 5.3: SettingsView + Theme selection wired to theme store / AppTheme
 
-Definition of Done (ทุก Task)
- * - UI อ้าง docs/design/ ได้
- * - MVVM ชัด — View ไม่ถือ business validation หลัก
- * - ไม่มี duplicate source-of-truth state
- * - Build ผ่านบน Simulator
- * - ติ๊ก checklist ในไฟล์นี้ + Trello
+******************************************************************************
+[Epic 6]: EditTrip draft VM, photos/fields, save via TripRepository, wire จาก Detail 
 
-PR boundaries (ทีมหลายคน)
- * - 1 Task ≈ 1 branch ≈ 1 PR เมื่อเป็นไปได้
- * - ห้ามผสม Wizard เข้า PR ของ MainTab shell
-
-
+[X] Task 6.1: Create UI from design: docs/design/07-edit-trip.png 
+[X] Task 6.2: Wire Detail → EditTrip -> bind form/photos
+[X] Task 6.3: TripRepository.update + save + reload

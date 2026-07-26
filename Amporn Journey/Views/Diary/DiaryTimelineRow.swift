@@ -4,11 +4,15 @@
 //
 //  Created by Amporn Sonthi on 23/7/2569 BE.
 //
+
 import SwiftUI
-import UIKit
 
 struct DiaryTimelineRow: View {
     let item: TripListItem
+
+    private let thumbSize: CGFloat = 56
+    private let thumbCorner: CGFloat = 8
+    private let maxVisiblePhotos = 4
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -23,20 +27,27 @@ struct DiaryTimelineRow: View {
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    ForEach(Array(item.photosData.prefix(4).enumerated()), id: \.offset) { _, data in
-                        thumb(data)
-                    }
-
-                    // ถ้ายังไม่มีรูป — โชว์ placeholder ตามจำนวนเล็กน้อย
                     if item.photosData.isEmpty {
-                        ForEach(0..<min(4, max(item.photoCount, 1)), id: \.self) { _ in
-                            RoundedRectangle(cornerRadius: 8)
-                                .fill(AppTheme.Colors.background)
-                                .frame(width: 56, height: 56)
-                                .overlay {
-                                    Image(systemName: item.thumbnailSystemName)
-                                        .foregroundStyle(AppTheme.Colors.accent.opacity(0.5))
-                                }
+                        ForEach(0..<min(maxVisiblePhotos, max(item.photoCount, 1)), id: \.self) { _ in
+                            TripThumbnailView(
+                                photosData: [],
+                                fallbackSystemName: item.thumbnailSystemName,
+                                width: thumbSize,
+                                height: thumbSize,
+                                cornerRadius: thumbCorner,
+                                showsBorder: false
+                            )
+                        }
+                    } else {
+                        ForEach(Array(item.photosData.prefix(maxVisiblePhotos).enumerated()), id: \.offset) { _, data in
+                            TripThumbnailView(
+                                photosData: [data],
+                                fallbackSystemName: item.thumbnailSystemName,
+                                width: thumbSize,
+                                height: thumbSize,
+                                cornerRadius: thumbCorner,
+                                showsBorder: false
+                            )
                         }
                     }
                 }
@@ -50,19 +61,5 @@ struct DiaryTimelineRow: View {
         let memories = item.memories.trimmingCharacters(in: .whitespacesAndNewlines)
         if !memories.isEmpty { return memories }
         return item.country
-    }
-
-    private func thumb(_ data: Data) -> some View {
-        Group {
-            if let image = UIImage(data: data) {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-            } else {
-                AppTheme.Colors.background
-            }
-        }
-        .frame(width: 56, height: 56)
-        .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }
