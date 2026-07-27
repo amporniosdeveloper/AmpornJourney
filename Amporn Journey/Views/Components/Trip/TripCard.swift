@@ -4,16 +4,14 @@
 //
 //  Created by Amporn Sonthi on 20/7/2569 BE.
 //
-
 import SwiftUI
 
 struct TripCard: View {
     let item: TripListItem
     var onFavoriteTap: () -> Void
-
+    
     var body: some View {
         HStack(spacing: 14) {
-          
             TripThumbnailView(
                 photosData: item.photosData,
                 fallbackSystemName: item.thumbnailSystemName,
@@ -21,18 +19,15 @@ struct TripCard: View {
                 height: 72,
                 cornerRadius: 12
             )
-
             VStack(alignment: .leading, spacing: 4) {
                 Text(item.title)
                     .font(AppTheme.Typography.button)
                     .foregroundStyle(AppTheme.Colors.textPrimary)
                     .lineLimit(1)
-
                 Text(item.country)
                     .font(AppTheme.Typography.subtitle)
                     .foregroundStyle(AppTheme.Colors.textSecondary)
                     .lineLimit(1)
-
                 HStack(spacing: 4) {
                     Image(systemName: "calendar")
                         .font(.system(size: 12))
@@ -41,16 +36,14 @@ struct TripCard: View {
                 }
                 .foregroundStyle(AppTheme.Colors.textSecondary)
             }
-
             Spacer(minLength: 8)
-
             Button(action: onFavoriteTap) {
                 Image(systemName: item.isFavorite ? "heart.fill" : "heart")
                     .font(.system(size: 20))
                     .foregroundStyle(
                         item.isFavorite
-                            ? AppTheme.Colors.accent
-                            : AppTheme.Colors.textSecondary
+                        ? AppTheme.Colors.accent
+                        : AppTheme.Colors.textSecondary
                     )
             }
             .buttonStyle(.plain)

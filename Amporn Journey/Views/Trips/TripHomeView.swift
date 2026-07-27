@@ -4,8 +4,6 @@
 //
 //  Created by Amporn Sonthi on 21/7/2569 BE.
 //
-//
-
 import SwiftUI
 import SwiftData
 
@@ -25,7 +23,6 @@ struct TripsHomeView: View {
         NavigationStack {
             ZStack(alignment: .bottomTrailing) {
                 VStack(spacing: AppTheme.Spacing.section) {
-
                     Picker("Canvas", selection: $canvasMode) {
                         ForEach(TripsCanvasMode.allCases, id: \.self) { mode in
                             Text(mode.rawValue).tag(mode)
@@ -46,7 +43,6 @@ struct TripsHomeView: View {
                             )
                             .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
                     }
-
                     Group {
                         switch canvasMode {
                         case .list:
@@ -61,7 +57,6 @@ struct TripsHomeView: View {
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
-
                 // FAB ซ่อนตอนอยู่หน้า Detail (selectedTrip ไม่ nil)
                 if selectedTrip == nil {
                     Button {
@@ -106,11 +101,9 @@ struct TripsHomeView: View {
                 .padding()
                 .presentationDetents([.large])
             }
-            
             .onAppear {
                 tripsViewModel.reload(from: modelContext)
             }
-            // ⬇⬇ Task 3.4: push Trip Detail เมื่อ selectedTrip มีค่า
             .navigationDestination(item: $selectedTrip) { trip in
                 TripDetailView(item: trip, viewModel: tripsViewModel) {
                     selectedTrip = nil

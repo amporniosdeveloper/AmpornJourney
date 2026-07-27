@@ -4,17 +4,14 @@
 //
 //  Created by Amporn Sonthi on 22/7/2569 BE.
 //
-
 import SwiftUI
 import PhotosUI
 import UIKit
 
 struct NewTripPhotosStepView: View {
     @Bindable var wizard: NewTripWizardViewModel
-    
     @State private var pickerItems: [PhotosPickerItem] = []
     @State private var isLoading = false
-    
     private let maxPhotoCount = 20
     
     private let columns = Array(
@@ -38,7 +35,6 @@ struct NewTripPhotosStepView: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(spacing: AppTheme.Spacing.section) {
-                    
                     if !hasPhotos {
                         PhotosPicker(
                             selection: $pickerItems,
@@ -56,7 +52,6 @@ struct NewTripPhotosStepView: View {
                                 photoCell(data: data, index: index)
                             }
                         }
-                        
                         if canAddMore {
                             PhotosPicker(
                                 selection: $pickerItems,
@@ -80,7 +75,6 @@ struct NewTripPhotosStepView: View {
                             .opacity(isLoading ? 0.6 : 1)
                         }
                     }
-                    
                     if isLoading {
                         ProgressView("Loading photos...")
                             .tint(AppTheme.Colors.accent)
@@ -89,7 +83,6 @@ struct NewTripPhotosStepView: View {
                 .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
                 .padding(.bottom, 16)
             }
-            
             if hasPhotos {
                 photoSelectionTray
             }
@@ -106,7 +99,6 @@ struct NewTripPhotosStepView: View {
             Image(systemName: "camera.fill")
                 .font(.system(size: 36))
                 .foregroundStyle(AppTheme.Colors.accent)
-            
             Text("Add Photos")
                 .font(AppTheme.Typography.button)
                 .foregroundStyle(AppTheme.Colors.textPrimary)
@@ -126,7 +118,6 @@ struct NewTripPhotosStepView: View {
             Text("\(wizard.draft.photoData.count)/\(maxPhotoCount)")
                 .font(AppTheme.Typography.link)
                 .foregroundStyle(AppTheme.Colors.textSecondary)
-            
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
                     ForEach(Array(wizard.draft.photoData.enumerated()), id: \.offset) { index, data in
@@ -157,7 +148,6 @@ struct NewTripPhotosStepView: View {
             .frame(width: 56, height: 56)
             .clipped()
             .clipShape(RoundedRectangle(cornerRadius: 8))
-            
             Button {
                 wizard.removePhotoData(at: index)
             } label: {
@@ -190,7 +180,6 @@ struct NewTripPhotosStepView: View {
                 }
                 .clipped()
                 .clipShape(RoundedRectangle(cornerRadius: 12))
-            
             // เลขลำดับ
             Text("\(index + 1)")
                 .font(.system(size: 12, weight: .bold))
@@ -198,7 +187,6 @@ struct NewTripPhotosStepView: View {
                 .frame(width: 22, height: 22)
                 .background(Circle().fill(.white))
                 .padding(6)
-            
             // ปุ่มลบ
             Button {
                 wizard.removePhotoData(at: index)
@@ -223,7 +211,6 @@ struct NewTripPhotosStepView: View {
             isLoading = false
             pickerItems = []
         }
-        
         var loaded: [Data] = []
         
         for item in items {
@@ -243,7 +230,6 @@ struct NewTripPhotosStepView: View {
                 }
             }
         }
-        
         let slots = remainingSlots
         guard slots > 0, !loaded.isEmpty else { return }
         wizard.addPhotoDataList(Array(loaded.prefix(slots)))

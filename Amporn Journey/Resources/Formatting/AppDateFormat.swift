@@ -4,16 +4,15 @@
 //
 //  Created by Amporn Sonthi on 20/7/2569 BE.
 //
-
 import Foundation
 
 enum AppDateFormat {
     
     static let dayMonthYear: DateFormatter = {
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.dateFormat = "d MMM yyyy" // 12 May 1987
-        return f
+        let dateFormat = DateFormatter()
+        dateFormat.locale = Locale(identifier: "en_US_POSIX")
+        dateFormat.dateFormat = "d MMM yyyy" // 12 May 1987
+        return dateFormat
     }()
     
     /// "Jan 2025" — Trips list, Diary group label แบบเดือนปี

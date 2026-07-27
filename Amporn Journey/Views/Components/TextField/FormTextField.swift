@@ -9,8 +9,7 @@ import SwiftUI
 struct FormTextField: View {
     let placeholder: String
     @Binding var text: String
-    var trailingSystemImage: String? = nil
-
+    var trailingSystemImage: String?
     var body: some View {
         HStack(spacing: 10) {
             TextField("", text: $text, prompt: prompt)

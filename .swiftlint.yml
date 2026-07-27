@@ -1,0 +1,29 @@
+# 1. Disabled Rules (Silence specific warnings)
+disabled_rules:
+  - trailing_whitespace # Allow trailing whitespace at the end of lines
+
+# 2. Opt-in Rules (Enforce stricter safety checks)
+opt_in_rules:
+  - empty_count       # Prefer .isEmpty over checking .count == 0 (Senior practice)
+  - force_unwrapping  # Strictly forbid the use of ! (Prevents runtime crashes)
+
+# 3. Length Limit Configurations
+line_length:
+  warning: 120 # Trigger a yellow warning if a line exceeds 120 characters
+  error: 200   # Trigger a red error if a line exceeds 200 characters
+
+type_body_length:
+  warning: 300 # Trigger a yellow warning if a class/struct exceeds 300 lines
+
+custom_rules:
+  no_multiple_spaces_before_equals:
+    name: "Multiple Spaces Before Equals"
+    regex: '\S {2,}='
+    message: "Use exactly one space before '='"
+    severity: warning
+
+  no_multiple_spaces_after_equals:
+    name: "Multiple Spaces After Equals"
+    regex: '= {2,}\S'
+    message: "Use exactly one space after '='"
+    severity: warning

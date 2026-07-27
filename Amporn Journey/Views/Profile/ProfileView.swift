@@ -4,11 +4,6 @@
 //
 //  Created by Amporn Sonthi on 14/7/2569 BE.
 //
-//
-//  ProfileView.swift
-//  Amporn Journey
-//
-
 import SwiftUI
 import SwiftData
 
@@ -26,7 +21,6 @@ struct ProfileView: View {
                             .font(.footnote)
                             .foregroundStyle(.red)
                     }
-
                     ProfileCardView(
                         name: viewModel.name,
                         bio: viewModel.bio,

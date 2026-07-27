@@ -12,15 +12,14 @@ struct ProfileAvatarView: View {
     let data: Data?
     var size: CGFloat = 110
     var showsCameraBadge: Bool = false
-    var onCameraTap: (() -> Void)? = nil
-
+    var onCameraTap: (() -> Void)? 
+    
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
             avatarImage
                 .frame(width: size, height: size)
                 .clipShape(Circle())
                 .overlay(Circle().stroke(Color.white, lineWidth: 3))
-
             if showsCameraBadge {
                 Button {
                     onCameraTap?()
@@ -37,7 +36,7 @@ struct ProfileAvatarView: View {
             }
         }
     }
-
+    
     @ViewBuilder
     private var avatarImage: some View {
         if let data, let image = UIImage(data: data) {

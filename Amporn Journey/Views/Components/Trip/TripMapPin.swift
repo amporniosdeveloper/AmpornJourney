@@ -9,11 +9,10 @@ import SwiftUI
 struct TripMapPin: View {
     let item: TripListItem
     var onFavoriteTap: () -> Void
-
+    
     var body: some View {
         VStack(spacing: 6) {
             VStack(spacing: 6) {
-                
                 TripThumbnailView(
                     photosData: item.photosData,
                     fallbackSystemName: item.thumbnailSystemName,
@@ -22,12 +21,11 @@ struct TripMapPin: View {
                     cornerRadius: 8,
                     showsBorder: false
                 )
-
                 Text(item.country)
                     .font(.system(size: 11, weight: .semibold, design: .rounded))
                     .foregroundStyle(AppTheme.Colors.textPrimary)
                     .lineLimit(1)
-
+                
                 Button(action: onFavoriteTap) {
                     Image(systemName: item.isFavorite ? "heart.fill" : "heart")
                         .font(.system(size: 12))
@@ -39,9 +37,7 @@ struct TripMapPin: View {
             .background(AppTheme.Colors.fieldBackground)
             .clipShape(RoundedRectangle(cornerRadius: 12))
             .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
-
-            // จุดปักลงแผนที่
-            Circle()
+            Circle()  // จุดปักลงแผนที่
                 .fill(AppTheme.Colors.accent)
                 .frame(width: 8, height: 8)
         }

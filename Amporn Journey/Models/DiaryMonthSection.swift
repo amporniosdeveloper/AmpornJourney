@@ -7,11 +7,8 @@
 import Foundation
 
 struct DiaryMonthSection: Identifiable, Hashable {
- 
     let id: String
     let title: String
     let items: [TripListItem]
-
-    /// สำหรับเรียง section ใหม่ → เก่า
     let sortDate: Date
 }

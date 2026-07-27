@@ -10,8 +10,6 @@ import Observation
 final class EditTripViewModel {
     var draft: EditTripDraft
     var errorMessage: String?
-
-    /// สำเนาตอนเปิดหน้า — ใช้เทียบ / คืนค่าตอน Back
     private let baselineDraft: EditTripDraft
 
     init(item: TripListItem) {

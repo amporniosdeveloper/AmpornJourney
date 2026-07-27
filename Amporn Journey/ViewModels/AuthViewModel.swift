@@ -14,11 +14,9 @@ final class AuthViewModel {
     var confirmPassword = ""
     var name = ""
     var agreedToTerms = false
-
-    var errorMessage: String? = nil
+    var errorMessage: String?
     var isAuthenticated = false
 
-    // MARK: - Computed (UI อ่านได้ แต่ set ไม่ได้ — validation logic อยู่ที่นี่)
     var canSubmitLogin: Bool {
         !email.isEmpty && !password.isEmpty
     }
@@ -55,13 +53,11 @@ final class AuthViewModel {
 
     func loginWithGoogle() {
         errorMessage = nil
-        // MVP mock — production จะใช้ GoogleSignIn SDK + backend verify
         isAuthenticated = true
     }
 
     func loginWithApple() {
         errorMessage = nil
-        // MVP mock — production จะใช้ AuthenticationServices
         isAuthenticated = true
     }
 
@@ -86,16 +82,14 @@ final class AuthViewModel {
             errorMessage = "Passwords do not match."
             return
         }
-        // Legal gate — production จริงมักบังคับก่อนสร้างบัญชี
+        
         guard agreedToTerms else {
             errorMessage = "Please agree to the Terms and Privacy Policy."
             return
         }
-        // MVP mock success — ทีหลัง: สร้าง User ใน SwiftData แล้วค่อย set isAuthenticated
         isAuthenticated = true
     }
 
-    // เรียกตอน logout — clear form ด้วย
     func logout() {
         isAuthenticated = false
         email = ""

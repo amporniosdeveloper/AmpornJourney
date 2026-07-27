@@ -4,13 +4,11 @@
 //
 //  Created by Amporn Sonthi on 16/7/2569 BE.
 //
-
 import SwiftUI
 
 struct TermsCheckbox: View {
     // Binding = ติ๊กแล้วค่าไปที่ ViewModel ทันที
     @Binding var isAgreed: Bool
-
     // แยก action ออกจาก UI — ทีหลังเปิด Safari / in-app WebView ได้
     var onTermsTapped: () -> Void = {}
     var onPrivacyTapped: () -> Void = {}
@@ -30,7 +28,6 @@ struct TermsCheckbox: View {
                     )
             }
             .buttonStyle(.plain) // ไม่ให้มีเอฟเฟกต์ปุ่มระบบ
-
             // ข้อความ + ลิงก์สี accent ตาม design
             // Text + Button ผสมใน flow เดียวกันด้วย + และ Attributed / หรือแยกเป็น Text+Button
             termsText
@@ -54,7 +51,6 @@ struct TermsCheckbox: View {
                 .foregroundStyle(AppTheme.Colors.accent)
                 .buttonStyle(.plain)
             }
-
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text("and")
                     .font(AppTheme.Typography.link)

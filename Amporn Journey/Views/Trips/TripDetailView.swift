@@ -3,46 +3,41 @@
 //  Amporn Journey
 //
 //  Created by Amporn Sonthi on 14/7/2569 BE.
-
+//
 import SwiftUI
 import UIKit
 import SwiftData
 
 struct TripDetailView: View {
     let item: TripListItem
-    @Bindable var viewModel: TripsViewModel
-    var onDeleted: () -> Void = {}
-
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelContext) private var modelContext
-    @State private var showDeleteConfirm = false
-    @State private var showEditTrip = false
-
     private let heroHeight: CGFloat = 260
     private let sheetOverlap: CGFloat = 28
     private let sheetTopRadius: CGFloat = 24
     private let thumbSize: CGFloat = 72
+    @Bindable var viewModel: TripsViewModel
+    var onDeleted: () -> Void = {}
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
+    @State private var showDeleteConfirm = false
+    @State private var showEditTrip = false
     
     /// หลัง Edit + reload อ่านค่าใหม่จาก list VM
     private var displayedItem: TripListItem {
         viewModel.trip(id: item.id) ?? item
     }
-
+    
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-
                 ZStack(alignment: .top) {
                     heroBackground
                         .frame(maxWidth: .infinity)
                         .frame(height: heroHeight)
                         .clipped()
-
                     heroChrome
                         .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
                         .padding(.top, 12)
                 }
-
                 contentSheet
                     .offset(y: -sheetOverlap)
                     .padding(.bottom, -sheetOverlap)
@@ -67,9 +62,8 @@ struct TripDetailView: View {
             EditTripView(item: displayedItem, tripsViewModel: viewModel)
         }
     }
-
+    
     // MARK: - Chrome
-
     private var heroChrome: some View {
         HStack {
             Button {
@@ -83,22 +77,18 @@ struct TripDetailView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Back")
-
             Spacer()
-
             Menu {
                 Button {
                     showEditTrip = true
                 } label: {
                     Label("Edit Trip", systemImage: "pencil")
                 }
-
                 Button(role: .destructive) {
                     showDeleteConfirm = true
                 } label: {
                     Label("Delete Trip", systemImage: "trash")
                 }
-
                 Button("Cancel", role: .cancel) { }
             } label: {
                 Image(systemName: "ellipsis")
@@ -111,16 +101,14 @@ struct TripDetailView: View {
             .accessibilityLabel("More")
         }
     }
-
+    
     // MARK: - Content sheet
-
     private var contentSheet: some View {
         VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 14) {
                 Text(displayedItem.title)
                     .font(.system(size: 28, weight: .bold, design: .serif))
                     .foregroundStyle(AppTheme.Colors.textPrimary)
-
                 VStack(alignment: .leading, spacing: 10) {
                     metaRow(icon: "mappin.and.ellipse", text: displayedItem.country)
                     metaRow(icon: "calendar", text: AppDateFormat.monthYear(displayedItem.date))
@@ -130,7 +118,7 @@ struct TripDetailView: View {
             .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
             .padding(.top, 28)
             .padding(.bottom, 12)
-
+            
             section(title: "Notes", body: displayedItem.notes)
             divider
             section(title: "Memories", body: displayedItem.memories)
@@ -149,15 +137,12 @@ struct TripDetailView: View {
             )
         )
     }
-
-    // MARK: - Photos (Issue 4 — แนว A โชว์ครบ)
-
+    
     private var photosSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Photos (\(displayedItem.photoCount))")
                 .font(AppTheme.Typography.button)
                 .foregroundStyle(AppTheme.Colors.textPrimary)
-
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
                     if displayedItem.photosData.isEmpty {
@@ -176,9 +161,7 @@ struct TripDetailView: View {
         .padding(.top, 20)
         .padding(.bottom, 36)
     }
-
-    // MARK: - Hero
-
+    
     @ViewBuilder
     private var heroBackground: some View {
         if let first = displayedItem.photosData.first, let image = UIImage(data: first) {
@@ -207,7 +190,7 @@ struct TripDetailView: View {
                 }
         }
     }
-
+    
     private var placeholderThumb: some View {
         RoundedRectangle(cornerRadius: 10)
             .fill(AppTheme.Colors.background)
@@ -217,7 +200,7 @@ struct TripDetailView: View {
                     .foregroundStyle(AppTheme.Colors.accent.opacity(0.6))
             }
     }
-
+    
     private func photoThumb(data: Data) -> some View {
         Color.clear
             .frame(width: thumbSize, height: thumbSize)
@@ -235,7 +218,7 @@ struct TripDetailView: View {
             .clipped()
             .clipShape(RoundedRectangle(cornerRadius: 10))
     }
-
+    
     private func metaRow(icon: String, text: String) -> some View {
         HStack(spacing: 8) {
             Image(systemName: icon)
@@ -245,7 +228,7 @@ struct TripDetailView: View {
         }
         .foregroundStyle(AppTheme.Colors.textSecondary)
     }
-
+    
     private func section(title: String, body: String) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
@@ -259,7 +242,7 @@ struct TripDetailView: View {
         .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
         .padding(.vertical, 20)
     }
-
+    
     private var divider: some View {
         Rectangle()
             .fill(AppTheme.Colors.fieldBorder.opacity(0.85))

@@ -4,28 +4,23 @@
 //
 //  Created by Amporn Sonthi on 23/7/2569 BE.
 //
-//
 import SwiftUI
 
 struct NewTripInfoStepView: View {
     @Bindable var wizard: NewTripWizardViewModel
-
+    
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppTheme.Spacing.field) {
-
                 FormTextField(
                     placeholder: "Title",
                     text: titleBinding
                 )
-
                 FormTextField(
                     placeholder: "Country",
                     text: countryBinding
                 )
-
-                // design ไอคอนปฏิทิน
-                DatePicker(
+                DatePicker(    // design ไอคอนปฏิทิน
                     "",
                     selection: dateBinding,
                     displayedComponents: [.date]
@@ -41,13 +36,11 @@ struct NewTripInfoStepView: View {
                         .stroke(AppTheme.Colors.fieldBorder, lineWidth: 1)
                 )
                 .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.field))
-
                 FormTextEditor(
                     placeholder: "Notes",
                     text: notesBinding,
                     minHeight: 110
                 )
-
                 FormTextEditor(
                     placeholder: "Memories",
                     text: memoriesBinding,
@@ -58,9 +51,9 @@ struct NewTripInfoStepView: View {
             .padding(.bottom, 16)
         }
     }
-
+    
     // MARK: - Bindings
-    // draft เป็น struct ใน @Observable — set แล้ว assign ทั้งก้อนให้ UI รีเฟรชชัวร์
+    // draft เป็น struct ใน @Observable — set แล้ว assign ทั้งก้อนให้ UI รีเฟรช
     private var titleBinding: Binding<String> {
         Binding(
             get: { wizard.draft.title },
@@ -71,7 +64,7 @@ struct NewTripInfoStepView: View {
             }
         )
     }
-
+    
     private var countryBinding: Binding<String> {
         Binding(
             get: { wizard.draft.country },
@@ -82,7 +75,7 @@ struct NewTripInfoStepView: View {
             }
         )
     }
-
+    
     private var dateBinding: Binding<Date> {
         Binding(
             get: { wizard.draft.date },
@@ -93,7 +86,7 @@ struct NewTripInfoStepView: View {
             }
         )
     }
-
+    
     private var notesBinding: Binding<String> {
         Binding(
             get: { wizard.draft.notes },
@@ -104,7 +97,7 @@ struct NewTripInfoStepView: View {
             }
         )
     }
-
+    
     private var memoriesBinding: Binding<String> {
         Binding(
             get: { wizard.draft.memories },

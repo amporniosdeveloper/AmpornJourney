@@ -11,13 +11,10 @@ import SwiftData
 
 @Observable
 final class NewTripWizardViewModel {
-    
     // MARK: - State
     var currentStep: NewTripStep = .photos
     var draft = NewTripDraft()
     var stepErrorMessage: String?
-    
-    /// ตั้ง true หลัง save สำเร็จ — View อ่านแล้ว dismiss
     var didFinishSave = false
     
     // MARK: - Progress (สำหรับ UI progress ทีหลัง)
@@ -36,7 +33,6 @@ final class NewTripWizardViewModel {
         case .location:
             return draft.hasLocation
         case .review:
-            // ขั้นสุดท้ายใช้ canSave แทน
             return canSave
         }
     }
@@ -120,10 +116,10 @@ final class NewTripWizardViewModel {
     func commit(to context: ModelContext) throws -> TripListItem {
         stepErrorMessage = nil
         guard currentStep == .review else {
-            throw tripUpdateError.wrongStep
+            throw TripUpdateError.wrongStep
         }
         guard canSave else {
-            throw tripUpdateError.incomplete
+            throw TripUpdateError.incomplete
         }
         let trip = try draft.makeTrip()
         let repository = TripRepository(context: context)
@@ -131,6 +127,7 @@ final class NewTripWizardViewModel {
         didFinishSave = true
         return trip.toListItem()
     }
+    
     /// สำหรับโชว์ข้อความบน UI
     func presentCommitError(_ error: Error) {
         stepErrorMessage = error.localizedDescription

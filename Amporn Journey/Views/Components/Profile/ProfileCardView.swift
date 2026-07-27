@@ -4,7 +4,6 @@
 //
 //  Created by Amporn Sonthi on 24/7/2569 BE.
 //
-
 import SwiftUI
 
 struct ProfileCardView: View {
@@ -29,18 +28,14 @@ struct ProfileCardView: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel("Edit Profile")
             }
-
             ProfileAvatarView(data: avatarData, size: 120)
-
             Text(name)
                 .font(.system(size: 28, weight: .bold, design: .serif))
                 .foregroundStyle(AppTheme.Colors.textPrimary)
-
             Text(bio)
                 .font(AppTheme.Typography.subtitle)
                 .foregroundStyle(AppTheme.Colors.textSecondary)
                 .multilineTextAlignment(.center)
-
             VStack(spacing: 0) {
                 ProfileInfoRow(title: "Email", value: email)
                 ProfileInfoRow(

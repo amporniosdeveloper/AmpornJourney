@@ -16,7 +16,6 @@ struct SettingsSectionCard<Content: View>: View {
                 .font(AppTheme.Typography.link)
                 .foregroundStyle(AppTheme.Colors.textSecondary)
                 .padding(.horizontal, 4)
-
             VStack(spacing: 0) {
                 content
             }

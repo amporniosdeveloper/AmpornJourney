@@ -7,7 +7,6 @@
 //  DiaryTimelineView.swift
 //  Amporn Journey
 //
-
 import SwiftUI
 import SwiftData
 
@@ -23,7 +22,6 @@ struct DiaryTimelineView: View {
                 filterPicker
                     .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
                     .padding(.top, 8)
-
                 if diaryViewModel.isEmpty {
                     ContentUnavailableView(
                         "No Diary Entries",
@@ -111,7 +109,6 @@ struct DiaryTimelineView: View {
                         isLastInSection: index == section.items.count - 1,
                         isLastSection: section.id == diaryViewModel.sections.last?.id
                     )
-
                     DiaryTimelineRow(item: item)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .contentShape(Rectangle())
@@ -144,7 +141,6 @@ struct DiaryTimelineView: View {
                     .opacity(isLastInSection && isLastSection ? 0 : 1)
             }
             .frame(width: 10)
-
             if showTitle {
                 Text(title)
                     .font(AppTheme.Typography.link)

@@ -10,24 +10,20 @@ import UIKit
 
 struct EditTripPhotosStrip: View {
     @Binding var photosData: [Data]
-
     @State private var pickerItems: [PhotosPickerItem] = []
     @State private var isLoading = false
-
     private let maxPhotoCount = 20
     private let thumbSize: CGFloat = 72
-
     private var remainingSlots: Int {
         max(0, maxPhotoCount - photosData.count)
     }
-
+    
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 10) {
                 ForEach(Array(photosData.enumerated()), id: \.offset) { index, data in
                     thumb(data: data, index: index)
                 }
-
                 if remainingSlots > 0 {
                     PhotosPicker(
                         selection: $pickerItems,
@@ -54,7 +50,7 @@ struct EditTripPhotosStrip: View {
             Task { await loadPhotos(from: items) }
         }
     }
-
+    
     private func thumb(data: Data, index: Int) -> some View {
         Color.clear
             .frame(width: thumbSize, height: thumbSize)
@@ -82,7 +78,7 @@ struct EditTripPhotosStrip: View {
                 .offset(x: 4, y: -4)
             }
     }
-
+    
     @MainActor
     private func loadPhotos(from items: [PhotosPickerItem]) async {
         guard !items.isEmpty, remainingSlots > 0 else { return }
@@ -91,7 +87,7 @@ struct EditTripPhotosStrip: View {
             isLoading = false
             pickerItems = []
         }
-
+        
         var loaded: [Data] = []
         for item in items {
             if let photo = try? await item.loadTransferable(type: TransferableImageData.self),
@@ -100,7 +96,6 @@ struct EditTripPhotosStrip: View {
                 loaded.append(jpeg)
             }
         }
-
         let slots = remainingSlots
         guard slots > 0, !loaded.isEmpty else { return }
         photosData.append(contentsOf: loaded.prefix(slots))

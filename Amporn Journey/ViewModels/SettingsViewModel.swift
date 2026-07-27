@@ -10,7 +10,6 @@ import Observation
 @Observable
 final class SettingsViewModel {
     private let themeStore: ThemeStore
-
     var showThemePicker = false
     let appVersion = "1.0.0"
 

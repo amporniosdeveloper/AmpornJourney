@@ -20,9 +20,7 @@ struct EditProfileView: View {
                         .font(.footnote)
                         .foregroundStyle(.red)
                 }
-
                 EditProfileForm(viewModel: viewModel)
-
                 PrimaryButton(
                     title: "Save",
                     action: save,

@@ -4,7 +4,6 @@
 //
 //  Created by Amporn Sonthi on 9/7/2569 BE.
 //
-
 import Foundation
 import Observation
 import SwiftData
@@ -88,7 +87,6 @@ final class TripsViewModel {
     }
 }
 
-// MARK: - Mock seed (ลบทีหลังเมื่อต่อ SwiftData)
 extension TripListItem {
     static let mocks: [TripListItem] = [
         .init(
@@ -135,7 +133,7 @@ extension TripListItem {
         ),
     ]
     
-    private static func date(_ y: Int, _ m: Int, _ d: Int) -> Date {
-        Calendar.current.date(from: DateComponents(year: y, month: m, day: d)) ?? .now
+    private static func date(_ year: Int, _ month: Int, _ day: Int) -> Date {
+        Calendar.current.date(from: DateComponents(year: year, month: month, day: day)) ?? .now
     }
 }

@@ -21,7 +21,6 @@ struct FormTextEditor: View {
                     .padding(.vertical, 16)
                     .allowsHitTesting(false)
             }
-
             TextEditor(text: $text)
                 .font(AppTheme.Typography.body)
                 .foregroundStyle(AppTheme.Colors.textPrimary)

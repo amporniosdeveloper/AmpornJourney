@@ -30,7 +30,7 @@ struct TripRepository {
         descriptor.fetchLimit = 1
 
         guard let storedTrip = try context.fetch(descriptor).first else {
-            throw tripUpdateError.notFound
+            throw TripUpdateError.notFound
         }
 
         storedTrip.title = editDraft.title.trimmingCharacters(in: .whitespacesAndNewlines)

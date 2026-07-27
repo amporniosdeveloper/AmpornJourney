@@ -4,12 +4,10 @@
 //
 //  Created by Amporn Sonthi on 23/7/2569 BE.
 //
-
 import SwiftUI
 
 struct DiaryTimelineRow: View {
     let item: TripListItem
-
     private let thumbSize: CGFloat = 56
     private let thumbCorner: CGFloat = 8
     private let maxVisiblePhotos = 4
@@ -19,12 +17,10 @@ struct DiaryTimelineRow: View {
             Text(item.title)
                 .font(AppTheme.Typography.button)
                 .foregroundStyle(AppTheme.Colors.textPrimary)
-
             Text(snippet)
                 .font(AppTheme.Typography.subtitle)
                 .foregroundStyle(AppTheme.Colors.textSecondary)
                 .lineLimit(2)
-
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     if item.photosData.isEmpty {

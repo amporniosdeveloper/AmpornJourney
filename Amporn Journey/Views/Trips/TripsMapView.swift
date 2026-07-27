@@ -10,7 +10,6 @@ import MapKit
 struct TripsMapView: View {
     @Bindable var viewModel: TripsViewModel
     var onSelectTrip: (TripListItem) -> Void = { _ in }
-
     // กล้องแผนที่ — เริ่มแบบอัตโนมัติรอบพินที่มี
     @State private var position: MapCameraPosition = .automatic
 
@@ -24,7 +23,6 @@ struct TripsMapView: View {
                 )
             } else {
                 Map(position: $position) {
-                    // พินแต่ละทริป
                     ForEach(viewModel.filteredTrips) { item in
                         Annotation(item.title, coordinate: item.coordinate) {
                             TripMapPin(item: item) {
@@ -45,9 +43,8 @@ struct TripsMapView: View {
                             )
                     }
                 }
-                .mapStyle(.standard) // MVP; ทีหลังปรับตาม theme ได้
+                .mapStyle(.standard)
                 .onChange(of: viewModel.filteredTrips) { _, _ in
-                    // กรองใหม่แล้วให้กล้องปรับรอบพินที่เหลือ
                     position = .automatic
                 }
             }

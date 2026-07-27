@@ -11,7 +11,6 @@ import SwiftUI
 @Observable
 final class ThemeStore {
     static let shared = ThemeStore()
-
     private let themeKey = "app.theme.id"
     private let languageKey = "app.language.id"
 

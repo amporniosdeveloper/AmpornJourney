@@ -14,7 +14,7 @@ struct TripThumbnailView: View {
     var height: CGFloat = 72
     var cornerRadius: CGFloat = 12
     var showsBorder: Bool = true
-
+    
     var body: some View {
         Color.clear
             .frame(width: width, height: height)
@@ -30,7 +30,7 @@ struct TripThumbnailView: View {
                 }
             }
     }
-
+    
     @ViewBuilder
     private var thumbnailContent: some View {
         if let photoData = photosData.first,

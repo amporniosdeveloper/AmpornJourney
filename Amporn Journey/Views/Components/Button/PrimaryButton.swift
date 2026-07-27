@@ -17,12 +17,12 @@ struct PrimaryButton: View {
             Text(title)
                 .font(AppTheme.Typography.button)
                 .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)           // เต็มความกว้าง
+                .frame(maxWidth: .infinity)
                 .frame(height: AppTheme.Spacing.buttonHeight)
                 .background(
                     isEnabled
                         ? AppTheme.Colors.accent
-                        : AppTheme.Colors.accent.opacity(0.4)  // disabled = จางลง
+                        : AppTheme.Colors.accent.opacity(0.4)
                 )
                 .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.button))
         }

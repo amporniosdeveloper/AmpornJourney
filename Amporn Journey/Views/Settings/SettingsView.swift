@@ -10,7 +10,7 @@ struct SettingsView: View {
     @Bindable var authViewModel: AuthViewModel
     @State private var viewModel = SettingsViewModel()
     @State private var themeStore = ThemeStore.shared
-
+    
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -32,7 +32,6 @@ struct SettingsView: View {
                             viewModel.showThemePicker = true
                         }
                     }
-
                     SettingsSectionCard(title: "APP INFO") {
                         SettingsRow(
                             systemImage: "info.circle",
@@ -41,7 +40,6 @@ struct SettingsView: View {
                             showsChevron: false
                         ) {}
                     }
-
                     SettingsSectionCard(title: "ACCOUNT") {
                         SettingsRow(
                             systemImage: "rectangle.portrait.and.arrow.right",
@@ -59,7 +57,7 @@ struct SettingsView: View {
             .background(AppTheme.Colors.background.ignoresSafeArea())
             .navigationTitle("Setting")
             .navigationBarTitleDisplayMode(.inline)
-        
+            
             .sheet(isPresented: $viewModel.showThemePicker) {
                 ThemePickerView(viewModel: viewModel)
                     .presentationDetents([.medium, .large])

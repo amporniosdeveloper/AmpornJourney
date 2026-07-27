@@ -40,4 +40,3 @@ enum NewTripStep: Int, CaseIterable, Identifiable {
         NewTripStep(rawValue: rawValue - 1)
     }
 }
-

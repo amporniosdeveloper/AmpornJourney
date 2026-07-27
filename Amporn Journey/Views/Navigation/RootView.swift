@@ -5,6 +5,7 @@
 //  Created by Amporn Sonthi on 14/7/2569 BE.
 //
 import SwiftUI
+
 struct RootView: View {
     @State private var authViewModel = AuthViewModel()
     @State private var themeStore = ThemeStore.shared
@@ -17,7 +18,7 @@ struct RootView: View {
                 LoginView(authViewModel: authViewModel)
             }
         }
-        .id(themeStore.selectedThemeID) // login/main รีสีตามธีม
+        .id(themeStore.selectedThemeID)
         .tint(themeStore.palette.accent)
         .animation(.easeInOut, value: authViewModel.isAuthenticated)
         .onChange(of: themeStore.selectedThemeID) { _, _ in

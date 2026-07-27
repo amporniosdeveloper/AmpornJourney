@@ -4,7 +4,6 @@
 //
 //  Created by Amporn Sonthi on 16/7/2569 BE.
 //
-
 import SwiftUI
 
 struct AuthTextField: View {
@@ -27,7 +26,7 @@ struct AuthTextField: View {
         }
         .font(AppTheme.Typography.body)
         .foregroundStyle(AppTheme.Colors.textPrimary)
-        .padding(.horizontal, 16)                         // padding ภายใน field
+        .padding(.horizontal, 16)
         .frame(height: AppTheme.Spacing.buttonHeight)
         .background(AppTheme.Colors.fieldBackground)
         .overlay(

@@ -8,12 +8,10 @@ import SwiftUI
 
 struct TripsListView: View {
     @Bindable var viewModel: TripsViewModel
-    /// ทีหลัง 3.4: แตะการ์ดแล้วส่ง id ออกไปให้ parent navigate
     var onSelectTrip: (TripListItem) -> Void = { _ in }
 
     var body: some View {
         VStack(spacing: 0) {
-         
             if viewModel.filteredTrips.isEmpty {
                 ContentUnavailableView(
                     "No Trips",

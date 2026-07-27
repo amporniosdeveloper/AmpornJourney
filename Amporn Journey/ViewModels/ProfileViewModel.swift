@@ -4,7 +4,6 @@
 //
 //  Created by Amporn Sonthi on 9/7/2569 BE.
 //
-
 import Foundation
 import Observation
 import SwiftData
@@ -18,8 +17,6 @@ final class ProfileViewModel {
     var memberSince: Date = .now
     var dateOfBirth: Date = .now
     var avatarData: Data?
-
-    // MARK: - Edit draft
     var draftName: String = ""
     var draftEmail: String = ""
     var draftBio: String = ""
@@ -89,4 +86,3 @@ final class ProfileViewModel {
         return NSPredicate(format: "SELF MATCHES %@", format).evaluate(with: value)
     }
 }
-

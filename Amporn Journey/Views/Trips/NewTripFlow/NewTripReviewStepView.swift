@@ -13,7 +13,6 @@ struct NewTripReviewStepView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: AppTheme.Spacing.section) {
-                
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
                         ForEach(Array(wizard.draft.photoData.enumerated()), id: \.offset) { _, data in
@@ -21,17 +20,14 @@ struct NewTripReviewStepView: View {
                         }
                     }
                 }
-                
                 VStack(alignment: .leading, spacing: 10) {
                     Text(wizard.draft.title)
                         .font(AppTheme.Typography.title)
                         .foregroundStyle(AppTheme.Colors.textPrimary)
-                    
                     labelRow(icon: "mappin.and.ellipse", text: wizard.draft.country)
                     labelRow(icon: "calendar", text: AppDateFormat.monthYear(wizard.draft.date))
                     labelRow(icon: "location", text: wizard.draft.locationName)
                 }
-                
                 reviewBlock(title: "Notes", body: wizard.draft.notes)
                 reviewBlock(title: "Memories", body: wizard.draft.memories)
             }

@@ -7,19 +7,13 @@
 import Foundation
 import CoreLocation
 
-// MARK: - Draft (ยังไม่ใช่ SwiftData Trip)
 struct NewTripDraft: Equatable {
-    
     var photoData: [Data] = []
-    
-    // Step 2
     var title: String = ""
     var country: String = ""
     var date: Date = .now
     var notes: String = ""
     var memories: String = ""
-    
-    // Step 3
     var latitude: Double?
     var longitude: Double?
     var locationName: String = ""
@@ -38,12 +32,12 @@ struct NewTripDraft: Equatable {
         guard hasLocation,
               let latitude,
               let longitude else {
-            throw tripUpdateError.incomplete
+            throw TripUpdateError.incomplete
         }
         let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedCountry = country.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmedTitle.isEmpty, !trimmedCountry.isEmpty, !photoData.isEmpty else {
-            throw tripUpdateError.incomplete
+            throw TripUpdateError.incomplete
         }
         return Trip(
             title: trimmedTitle,
@@ -59,4 +53,3 @@ struct NewTripDraft: Equatable {
         )
     }
 }
-

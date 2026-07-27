@@ -24,7 +24,6 @@ struct EditProfileForm: View {
             .onChange(of: pickerItem) { _, item in
                 Task { await loadAvatar(from: item) }
             }
-
             labeled("Name") {
                 FormTextField(placeholder: "Name", text: $viewModel.draftName)
             }

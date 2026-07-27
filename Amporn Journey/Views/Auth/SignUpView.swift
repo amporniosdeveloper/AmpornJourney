@@ -7,10 +7,8 @@
 import SwiftUI
 
 struct SignUpView: View {
-    
     // ViewModel ตัวเดียวกับ Login / Root — Single Source of Truth
     @Bindable var authViewModel: AuthViewModel
-    
     // ปิดหน้านี้แล้วกลับ Login (อยู่ใน NavigationStack ของ Login)
     @Environment(\.dismiss) private var dismiss
     
@@ -23,13 +21,11 @@ struct SignUpView: View {
                     Text("Create Account")
                         .font(AppTheme.Typography.title)
                         .foregroundStyle(AppTheme.Colors.textPrimary)
-                    
                     Text("Join Amporn Journey")
                         .font(AppTheme.Typography.subtitle)
                         .foregroundStyle(AppTheme.Colors.textSecondary)
                 }
                 .padding(.top, 40)
-                
                 // MARK: - Error
                 if let error = authViewModel.errorMessage {
                     Text(error)
@@ -37,33 +33,28 @@ struct SignUpView: View {
                         .foregroundStyle(.red)
                         .frame(maxWidth: .infinity, alignment: .center)
                 }
-                
                 // MARK: - Fields (Name → Email → Password → Confirm)
                 VStack(spacing: AppTheme.Spacing.field) {
                     AuthTextField(
                         placeholder: "Name",
                         text: $authViewModel.name
                     )
-                    
                     AuthTextField(
                         placeholder: "Email",
                         text: $authViewModel.email,
                         keyboardType: .emailAddress
                     )
-                    
                     AuthTextField(
                         placeholder: "Password",
                         text: $authViewModel.password,
                         isSecure: true
                     )
-                    
                     AuthTextField(
                         placeholder: "Confirm Password",
                         text: $authViewModel.confirmPassword,
                         isSecure: true
                     )
                 }
-                
                 // MARK: - Terms checkbox
                 TermsCheckbox(
                     isAgreed: $authViewModel.agreedToTerms,
@@ -75,7 +66,6 @@ struct SignUpView: View {
                         // MVP placeholder
                     }
                 )
-                
                 // MARK: - Sign Up button
                 PrimaryButton(
                     title: "Sign Up",
@@ -83,14 +73,12 @@ struct SignUpView: View {
                     isEnabled: authViewModel.canSubmitSignUp
                 )
                 .padding(.top, 8)
-                
                 // MARK: - Footer → กลับ Login
                 HStack(spacing: 4) {
                     Spacer()
                     Text("Already have an account?")
                         .font(AppTheme.Typography.link)
                         .foregroundStyle(AppTheme.Colors.textSecondary)
-                    
                     Button("Login") {
                         // เคลียร์ error ก่อนกลับ ไม่ให้ข้อความค้างบน Login
                         authViewModel.errorMessage = nil

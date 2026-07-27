@@ -6,7 +6,7 @@
 //
 import Foundation
 
-enum tripUpdateError: LocalizedError {
+enum TripUpdateError: LocalizedError {
     case incomplete
     case wrongStep
     case notFound

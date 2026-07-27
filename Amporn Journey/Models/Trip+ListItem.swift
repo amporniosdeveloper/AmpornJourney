@@ -25,7 +25,6 @@ struct TripListItem: Identifiable, Hashable {
     var memories: String
     var photoCount: Int
     var photosData: [Data] = []
-    
     var coordinate: CLLocationCoordinate2D {
         CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
     }

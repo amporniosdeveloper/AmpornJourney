@@ -25,7 +25,6 @@ struct ProfileInfoRow: View {
                     .multilineTextAlignment(.trailing)
             }
             .padding(.vertical, 12)
-
             if showsDivider {
                 Divider()
             }

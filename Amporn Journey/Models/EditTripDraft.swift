@@ -27,4 +27,3 @@ struct EditTripDraft: Equatable {
         photosData = item.photosData
     }
 }
-

@@ -3,11 +3,7 @@
 //  Amporn Journey
 //
 //  Created by Amporn Sonthi on 25/7/2569 BE.
-////
-//  EditTripForm.swift
-//  Amporn Journey
 //
-
 import SwiftUI
 
 struct EditTripForm: View {
@@ -22,7 +18,6 @@ struct EditTripForm: View {
             labeledField(title: "Title") {
                 FormTextField(placeholder: "Title", text: $title)
             }
-
             labeledField(title: "Country") {
                 FormTextField(
                     placeholder: "Country",
@@ -30,7 +25,6 @@ struct EditTripForm: View {
                     trailingSystemImage: "chevron.right"
                 )
             }
-
             labeledField(title: "Date") {
                 DatePicker(
                     "",
@@ -55,11 +49,9 @@ struct EditTripForm: View {
                         .allowsHitTesting(false)
                 }
             }
-
             labeledField(title: "Notes") {
                 FormTextEditor(placeholder: "Notes", text: $notes, minHeight: 110)
             }
-
             labeledField(title: "Memories") {
                 FormTextEditor(placeholder: "Memories", text: $memories, minHeight: 110)
             }

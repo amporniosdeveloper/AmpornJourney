@@ -20,7 +20,6 @@ final class Trip {
 
     /// รูป — SwiftData จัดการ storage; ทีหลังค่อยใส่ @Attribute(.externalStorage) ทีละใบถ้าไฟล์ใหญ่
     var photoData: [Data]
-
     var latitude: Double
     var longitude: Double
     var user: User?

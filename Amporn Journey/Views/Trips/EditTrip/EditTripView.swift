@@ -2,14 +2,12 @@
 //  EditTripView.swift
 //  Amporn Journey
 //
-
 import SwiftUI
 import SwiftData
 
 struct EditTripView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
-    
     @Bindable var tripsViewModel: TripsViewModel
     @State private var editTripViewModel: EditTripViewModel
     @State private var showDiscardConfirm = false
@@ -21,7 +19,6 @@ struct EditTripView: View {
     
     var body: some View {
         @Bindable var bindableEditTrip = editTripViewModel
-        
         ScrollView {
             VStack(spacing: AppTheme.Spacing.section) {
                 if let message = editTripViewModel.errorMessage {
@@ -29,9 +26,7 @@ struct EditTripView: View {
                         .font(.footnote)
                         .foregroundStyle(.red)
                 }
-                
                 EditTripPhotosStrip(photosData: $bindableEditTrip.draft.photosData)
-                
                 EditTripForm(
                     title: $bindableEditTrip.draft.title,
                     country: $bindableEditTrip.draft.country,
@@ -39,7 +34,6 @@ struct EditTripView: View {
                     notes: $bindableEditTrip.draft.notes,
                     memories: $bindableEditTrip.draft.memories
                 )
-                
                 PrimaryButton(
                     title: "Save Changes",
                     action: saveChanges,
@@ -64,7 +58,6 @@ struct EditTripView: View {
                         .foregroundStyle(AppTheme.Colors.textPrimary)
                 }
             }
-            
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     editTripViewModel.toggleFavorite()

@@ -86,48 +86,132 @@ AmpornJourney follows the **MVVM (Model–View–ViewModel)** architecture to se
 # 📁 Project Structure
 
 AmpornJourney/
-├── README.md
-├── TASKS.md
-├── PROJECT_BRIEF.md
-
-├── Models/
-│   ├── User.swift
-│   ├── Trip.swift
-│   └── DiaryEntry.swift
-├── ViewModels/
-│   ├── AuthViewModel.swift
-│   ├── TripsViewModel.swift
-│   ├── DiaryViewModel.swift
-│   └── ProfileViewModel.swift
-├── Views/
-│   ├── Auth/
-│   │   ├── LoginView.swift
-│   │   └── SignUpView.swift
-│   │   └── ForgotPasswordView.swift
-│   ├── Components/
-│   │   ├── AuthTextField.swift
-│   │   ├── PrimaryButton.swift
-│   │   ├── SocialLoginButton.swift
-│   │   └── DividerWithText.swift
-│   ├── Trips/
-│   │   ├── TripsListView.swift
-│   │   ├── TripsMapView.swift
-│   │   ├── NewTripFlow/
-│   │   └── TripDetailView.swift
-│   ├── Diary/
-│   │   └── DiaryTimelineView.swift
-│   ├── Profile/
-│   │   └── ProfileView.swift
-│   └── Settings/
-│       └── SettingsView.swift
-├── Navigation/
-│   ├── RootView.swift
-│   └── MainTabView.swift
-├── Resources/
-        ├── Theme/
-                      └── AppTheme.swift
-        ├──Amporn_JourneyApp.swift
----
+├── .swiftlint.yml
+├── LICENSE
+├── Amporn Journey.xcodeproj/
+├── Amporn JourneyTests/
+│   └── DataLayerTests.swift
+│
+└── Amporn Journey/
+    ├── Assets.xcassets/
+    │
+    ├── Models/
+    │   ├── User.swift
+    │   ├── Trip.swift
+    │   ├── Trip+ListItem.swift
+    │   ├── DiaryEntry.swift
+    │   ├── DiaryFilter.swift
+    │   ├── DiaryMonthSection.swift
+    │   ├── DiaryViewModel..swift
+    │   ├── EditTripDraft.swift
+    │   ├── NewTripDraft.swift
+    │   ├── NewTripStep.swift
+    │   └── Preferences/
+    │       ├── AppLanguage.swift
+    │       └── AppThemeID.swift
+    │
+    ├── ViewModels/
+    │   ├── AuthViewModel.swift
+    │   ├── TripsViewModel.swift
+    │   ├── NewTripWizardViewModel.swift
+    │   ├── EditTripViewModel.swift
+    │   ├── ProfileViewModel.swift
+    │   └── SettingsViewModel.swift
+    │
+    ├── Views/
+    │   ├── Auth/
+    │   │   ├── LoginView.swift
+    │   │   ├── SignUpView.swift
+    │   │   └── ForgotPasswordView.swift
+    │   ├── Components/
+    │   │   ├── TermsCheckbox.swift
+    │   │   ├── Button/
+    │   │   │   ├── PrimaryButton.swift
+    │   │   │   └── SocialLoginButton.swift
+    │   │   ├── TextField/
+    │   │   │   ├── AuthTextField.swift
+    │   │   │   ├── FormTextField.swift
+    │   │   │   ├── FormTextEditor.swift
+    │   │   │   └── DividerWithText.swift
+    │   │   ├── Trip/
+    │   │   │   ├── TripCard.swift
+    │   │   │   ├── TripMapPin.swift
+    │   │   │   └── TripThumbnailView.swift
+    │   │   ├── Profile/
+    │   │   │   ├── ProfileAvatarView.swift
+    │   │   │   ├── ProfileCardView.swift
+    │   │   │   ├── ProfileInfoRow.swift
+    │   │   │   └── EditProfileForm.swift
+    │   │   └── Setting/
+    │   │       ├── SettingsRow.swift
+    │   │       └── SettingsSectionCard.swift
+    │   ├── Trips/
+    │   │   ├── TripHomeView.swift
+    │   │   ├── TripsListView.swift
+    │   │   ├── TripsMapView.swift
+    │   │   ├── TripDetailView.swift
+    │   │   ├── NewTripFlow/
+    │   │   │   ├── NewTripWizardView.swift
+    │   │   │   ├── NewTripPhotosStepView.swift
+    │   │   │   ├── NewTripInfoStepView.swift
+    │   │   │   ├── NewTripLocationStepView.swift
+    │   │   │   └── NewTripReviewStepView.swift
+    │   │   └── EditTrip/
+    │   │       ├── EditTripView.swift
+    │   │       ├── EditTripForm.swift
+    │   │       └── EditTripPhotosStrip.swift
+    │   ├── Diary/
+    │   │   ├── DiaryTimelineView.swift
+    │   │   └── DiaryTimelineRow.swift
+    │   ├── Profile/
+    │   │   ├── ProfileView.swift
+    │   │   └── EditProfileView.swift
+    │   ├── Settings/
+    │   │   └── SettingsView.swift
+    │   └── Navigation/
+    │       ├── RootView.swift
+    │       └── MainTabView.swift
+    │
+    ├── Repository/
+    │   ├── TripRepository.swift
+    │   ├── UserRepository.swift
+    │   ├── ThemeStore.swift
+    │   └── Error/
+    │       └── TripUpdateError.swift
+    │
+    ├── Resources/
+    │   ├── Amporn_JourneyApp.swift
+    │   ├── Formatting/
+    │   │   └── AppDateFormat.swift
+    │   ├── Utilities/
+    │   │   └── TransferableImageData.swift
+    │   └── Theme/
+    │       ├── AppTheme.swift
+    │       ├── AppTabBarAppearance.swift
+    │       ├── ThemeCatalog.swift
+    │       ├── ThemeOptionCard.swift
+    │       ├── ThemePalette.swift
+    │       ├── ThemePaletteSwatches.swift
+    │       └── ThemePickerView.swift
+    │
+    └── docs/
+        ├── README.md
+        ├── PROJECT_BRIEF.md
+        ├── LEARNING_TRACK.md
+        ├── NAVIGATION.md
+        └── design/
+            ├── 00-full-board.png
+            ├── 01-auth-login.png
+            ├── 02-auth-signup.png
+            ├── 03-trips-list.png
+            ├── 04-trip-map.png
+            ├── 05-new-trip-wizard.png
+            ├── 06-trip-detail.png
+            ├── 07-edit-trip.png
+            ├── 08-diary.png
+            ├── 09-profile.png
+            ├── 10-edit-profile.png
+            └── 11-setting.png
 
 # 💡 Why this project?
 
@@ -184,8 +268,6 @@ iOS 17+
 
 GitHub:
 https://github.com/amporniosdeveloper
-
-LinkIn: 
 
 Mail: 
 amporn.ios.developer@gmail.com

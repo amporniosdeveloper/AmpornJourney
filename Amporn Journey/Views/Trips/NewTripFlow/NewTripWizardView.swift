@@ -4,7 +4,6 @@
 //
 //  Created by Amporn Sonthi on 22/7/2569 BE.
 //
-
 import SwiftUI
 import SwiftData
 
@@ -17,33 +16,26 @@ struct NewTripWizardView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: AppTheme.Spacing.section) {
-                
-                // Progress ง่าย ๆ
                 ProgressView(value: wizard.progress)
                     .tint(AppTheme.Colors.accent)
                     .padding(.horizontal)
-                
                 Text(wizard.currentStep.title)
                     .font(AppTheme.Typography.title)
                     .foregroundStyle(AppTheme.Colors.textPrimary)
-                
                 Text("Step \(wizard.currentStep.rawValue + 1) of 4")
                     .font(AppTheme.Typography.subtitle)
                     .foregroundStyle(AppTheme.Colors.textSecondary)
-                
                 if let error = wizard.stepErrorMessage {
                     Text(error)
                         .font(.footnote)
                         .foregroundStyle(.red)
                         .multilineTextAlignment(.center)
                 }
-                
                 stepContent
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 if wizard.currentStep != .location {
                     Spacer(minLength: 0)
                 }
-                
                 HStack(spacing: 12) {
                     if !wizard.currentStep.isFirst {
                         Button("Back") { wizard.goBack() }
@@ -56,7 +48,6 @@ struct NewTripWizardView: View {
                                     .stroke(AppTheme.Colors.accent, lineWidth: 1)
                             )
                     }
-                    
                     PrimaryButton(
                         title: wizard.currentStep.primaryButtonTitle,
                         action: primaryAction,
@@ -93,12 +84,12 @@ struct NewTripWizardView: View {
                 .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
         case .location:
             NewTripLocationStepView(wizard: wizard)
-                  .clipShape(RoundedRectangle(cornerRadius: 16))
-                  .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
         case .review:
             NewTripReviewStepView(wizard: wizard)
-            .font(AppTheme.Typography.subtitle)
-            .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
+                .font(AppTheme.Typography.subtitle)
+                .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
         }
     }
     

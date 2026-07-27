@@ -7,8 +7,6 @@
 import SwiftUI
 
 // MARK: - AppTheme
-// enum แบบ namespace — ไม่ต้องสร้าง instance, เรียก AppTheme.Colors.background ได้เลยimport SwiftUI
-
 enum AppTheme {
     enum Colors {
         static var background: Color { ThemeStore.shared.palette.background }
@@ -21,7 +19,6 @@ enum AppTheme {
         static var tabInactive: Color { ThemeStore.shared.palette.tabInactive }
     }
 
-    // Spacing / Radius / Typography — คงของเดิม
     enum Spacing {
         static let screenHorizontal: CGFloat = 24
         static let section: CGFloat = 24

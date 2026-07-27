@@ -4,12 +4,10 @@
 //
 //  Created by Amporn Sonthi on 16/7/2569 BE.
 //
-
 import SwiftUI
 
 struct ForgotPasswordView: View {
     @Environment(\.dismiss) private var dismiss
-
     @State private var email = ""
     @State private var errorMessage: String?
     @State private var didSendLink = false
@@ -47,7 +45,6 @@ struct ForgotPasswordView: View {
                     text: $email,
                     keyboardType: .emailAddress
                 )
-
                 PrimaryButton(title: "Send Reset Link") {
                     sendResetLink()
                 }
@@ -99,7 +96,6 @@ struct ForgotPasswordView: View {
             errorMessage = "Please enter a valid email address."
             return
         }
-
         errorMessage = nil
         didSendLink = true
     }
