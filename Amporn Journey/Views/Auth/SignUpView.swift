@@ -11,13 +11,14 @@ struct SignUpView: View {
     @Bindable var authViewModel: AuthViewModel
     // ปิดหน้านี้แล้วกลับ Login (อยู่ใน NavigationStack ของ Login)
     @Environment(\.dismiss) private var dismiss
+    @State private var showTermsPrivacy = false
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: AppTheme.Spacing.section) {
+            VStack(alignment: .center, spacing: AppTheme.Spacing.section) {
                 
                 // MARK: - Header (ตรง UI: Create Account + Join Amporn Journey)
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(spacing: 8) {
                     Text("Create Account")
                         .font(AppTheme.Typography.title)
                         .foregroundStyle(AppTheme.Colors.textPrimary)
@@ -59,13 +60,10 @@ struct SignUpView: View {
                 TermsCheckbox(
                     isAgreed: $authViewModel.agreedToTerms,
                     onTermsTapped: {
-                        // MVP: ยังไม่เปิดหน้าเว็บ — ทีหลังเปิด URL จริง
-                        // เช่น UIApplication.shared.open(termsURL)
-                    },
-                    onPrivacyTapped: {
-                        // MVP placeholder
+                        showTermsPrivacy = true
                     }
                 )
+                .frame(maxWidth: .infinity, alignment: .leading)
                 // MARK: - Sign Up button
                 PrimaryButton(
                     title: "Sign Up",
@@ -98,6 +96,11 @@ struct SignUpView: View {
         // เคลียร์ error ตอนเข้าหน้า — ไม่ให้ error จาก Login ค้างมา
         .onAppear {
             authViewModel.errorMessage = nil
+        }
+        .sheet(isPresented: $showTermsPrivacy) {
+            TermsPrivacyView()
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
         }
     }
 }

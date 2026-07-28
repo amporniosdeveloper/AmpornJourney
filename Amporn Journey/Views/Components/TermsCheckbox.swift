@@ -11,10 +11,9 @@ struct TermsCheckbox: View {
     @Binding var isAgreed: Bool
     // แยก action ออกจาก UI — ทีหลังเปิด Safari / in-app WebView ได้
     var onTermsTapped: () -> Void = {}
-    var onPrivacyTapped: () -> Void = {}
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .center, spacing: 6) {
             // ปุ่ม checkbox — ไม่ใช้ Toggle เพราะ design เป็นกล่องติ๊ก ไม่ใช่สวิตช์
             Button {
                 isAgreed.toggle()
@@ -39,25 +38,12 @@ struct TermsCheckbox: View {
         // วิธีที่อ่านง่ายและ production-friendly: Text + Button ติดกัน
         VStack(alignment: .leading, spacing: 0) {
             // บรรทัดเดียว: I agree to the [Terms] and [Privacy]
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
+            HStack(alignment: .center, spacing: 2) {
                 Text("I agree to the")
                     .font(AppTheme.Typography.link)
                     .foregroundStyle(AppTheme.Colors.textSecondary)
-
-                Button("Terms and Conditions") {
+                Button("Terms Conditions and Privacy Policy") {
                     onTermsTapped()
-                }
-                .font(AppTheme.Typography.link)
-                .foregroundStyle(AppTheme.Colors.accent)
-                .buttonStyle(.plain)
-            }
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text("and")
-                    .font(AppTheme.Typography.link)
-                    .foregroundStyle(AppTheme.Colors.textSecondary)
-
-                Button("Privacy Policy") {
-                    onPrivacyTapped()
                 }
                 .font(AppTheme.Typography.link)
                 .foregroundStyle(AppTheme.Colors.accent)
