@@ -11,9 +11,11 @@ struct EditTripView: View {
     @Bindable var tripsViewModel: TripsViewModel
     @State private var editTripViewModel: EditTripViewModel
     @State private var showDiscardConfirm = false
+    let sessionUserID: String?
     
-    init(item: TripListItem, tripsViewModel: TripsViewModel) {
+    init(item: TripListItem, tripsViewModel: TripsViewModel, sessionUserID: String?) {
         self.tripsViewModel = tripsViewModel
+        self.sessionUserID = sessionUserID
         _editTripViewModel = State(initialValue: EditTripViewModel(item: item))
     }
     
@@ -86,7 +88,7 @@ struct EditTripView: View {
         let tripRepository = TripRepository(context: modelContext)
         editTripViewModel.save(using: tripRepository)
         guard editTripViewModel.errorMessage == nil else { return }
-        tripsViewModel.reload(from: modelContext)
+        tripsViewModel.reload(from: modelContext, sessionUserID: sessionUserID)
         dismiss()
     }
     
@@ -105,7 +107,8 @@ struct EditTripView: View {
     NavigationStack {
         EditTripView(
             item: TripListItem.mocks[0],
-            tripsViewModel: TripsViewModel()
+            tripsViewModel: TripsViewModel(),
+            sessionUserID: nil
         )
     }
 }

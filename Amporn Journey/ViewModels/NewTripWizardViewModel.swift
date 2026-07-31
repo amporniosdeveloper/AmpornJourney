@@ -113,7 +113,7 @@ final class NewTripWizardViewModel {
     
     /// Orchestrator: validate step → map draft → persist → list item
     @discardableResult
-    func commit(to context: ModelContext) throws -> TripListItem {
+    func commit(to context: ModelContext, sessionUserID: String) throws -> TripListItem {
         stepErrorMessage = nil
         guard currentStep == .review else {
             throw TripUpdateError.wrongStep
@@ -121,9 +121,15 @@ final class NewTripWizardViewModel {
         guard canSave else {
             throw TripUpdateError.incomplete
         }
+
+        let userRepository = UserRepository(context: context)
+        guard let user = try userRepository.fetchBySessionID(sessionUserID) else {
+            throw TripUpdateError.incomplete // หรือ error ใหม่ later
+        }
+
         let trip = try draft.makeTrip()
         let repository = TripRepository(context: context)
-        try repository.save(trip)
+        try repository.save(trip, for: user)
         didFinishSave = true
         return trip.toListItem()
     }

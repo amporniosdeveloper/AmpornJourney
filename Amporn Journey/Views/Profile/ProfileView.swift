@@ -9,9 +9,10 @@ import SwiftData
 
 struct ProfileView: View {
     @Environment(\.modelContext) private var modelContext
+    @Bindable var authViewModel: AuthViewModel
     @State private var viewModel = ProfileViewModel()
     @State private var showEdit = false
-
+    
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -40,16 +41,23 @@ struct ProfileView: View {
             .navigationTitle("Profile")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(isPresented: $showEdit) {
-                EditProfileView(viewModel: viewModel)
-            }
+                EditProfileView(
+                    mode: .edit,
+                    sessionUserID: authViewModel.currentUserID,
+                    authViewModel: authViewModel,
+                    viewModel: viewModel
+                )            }
             .onAppear {
-                viewModel.load(using: UserRepository(context: modelContext))
+                viewModel.load(
+                    sessionUserID: authViewModel.currentUserID,
+                    using: UserRepository(context: modelContext)
+                )
             }
         }
     }
 }
 
 #Preview {
-    ProfileView()
+    ProfileView(authViewModel: AuthViewModel())
         .modelContainer(for: [User.self, Trip.self, DiaryEntry.self], inMemory: true)
 }

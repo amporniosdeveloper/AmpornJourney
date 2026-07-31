@@ -2,26 +2,39 @@
 //  AuthTextField.swift
 //  Amporn Journey
 //
-//  Created by Amporn Sonthi on 16/7/2569 BE.
-//
 import SwiftUI
 
 struct AuthTextField: View {
     let placeholder: String
     @Binding var text: String
-    var isSecure: Bool = false          // true = SecureField (password)
+    var isSecure: Bool = false
     var keyboardType: UIKeyboardType = .default
 
+    @State private var isPasswordVisible = false
+
     var body: some View {
-        Group {
-            // Group ครอบ if/else เพราะ SwiftUI ต้องการ return type เดียวกัน
+        HStack(spacing: 8) {
+            Group {
+                if isSecure && !isPasswordVisible {
+                    SecureField("", text: $text, prompt: placeholderPrompt)
+                } else {
+                    TextField("", text: $text, prompt: placeholderPrompt)
+                        .keyboardType(isSecure ? .default : keyboardType)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                }
+            }
+
             if isSecure {
-                SecureField("", text: $text, prompt: placeholderPrompt)
-            } else {
-                TextField("", text: $text, prompt: placeholderPrompt)
-                    .keyboardType(keyboardType)
-                    .textInputAutocapitalization(.never)  // email ไม่ auto-capitalize
-                    .autocorrectionDisabled()               // ปิด autocorrect
+                Button {
+                    isPasswordVisible.toggle()
+                } label: {
+                    Image(systemName: isPasswordVisible ? "eye.slash.fill" : "eye.fill")
+                        .font(.system(size: 16))
+                        .foregroundStyle(AppTheme.Colors.textSecondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(isPasswordVisible ? "Hide password" : "Show password")
             }
         }
         .font(AppTheme.Typography.body)
@@ -30,14 +43,12 @@ struct AuthTextField: View {
         .frame(height: AppTheme.Spacing.buttonHeight)
         .background(AppTheme.Colors.fieldBackground)
         .overlay(
-            // overlay วาดเส้นขอบทับ background (ไม่กินพื้นที่ layout)
             RoundedRectangle(cornerRadius: AppTheme.Radius.field)
                 .stroke(AppTheme.Colors.fieldBorder, lineWidth: 1)
         )
         .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.field))
     }
 
-    // TextField prompt = placeholder สีเทา (iOS 15+)
     private var placeholderPrompt: Text {
         Text(placeholder)
             .foregroundStyle(AppTheme.Colors.placeholder)

@@ -13,6 +13,7 @@ struct TripsHomeView: View {
     @State private var tripsViewModel = TripsViewModel()
     @State private var selectedTrip: TripListItem?
     @Environment(\.modelContext) private var modelContext
+    @Bindable var authViewModel: AuthViewModel
 
     private enum TripsCanvasMode: String, CaseIterable {
         case list = "List"
@@ -97,22 +98,31 @@ struct TripsHomeView: View {
                 }
             }
             .sheet(isPresented: $showNewTripStub) {
-                NewTripWizardView(tripsViewModel: tripsViewModel)
-                .padding()
-                .presentationDetents([.large])
+                NewTripWizardView(
+                    sessionUserID: authViewModel.currentUserID,
+                    tripsViewModel: tripsViewModel
+                )
             }
             .onAppear {
-                tripsViewModel.reload(from: modelContext)
+                tripsViewModel.reload(
+                    from: modelContext,
+                    sessionUserID: authViewModel.currentUserID
+                )
             }
             .navigationDestination(item: $selectedTrip) { trip in
-                TripDetailView(item: trip, viewModel: tripsViewModel) {
-                    selectedTrip = nil
-                }
+                TripDetailView(
+                      item: trip,
+                      viewModel: tripsViewModel,
+                      onDeleted: {
+                          selectedTrip = nil
+                      },
+                      sessionUserID: authViewModel.currentUserID
+                  )
             }
         }
     }
 }
 
 #Preview {
-    TripsHomeView()
+    TripsHomeView(authViewModel: AuthViewModel())
 }

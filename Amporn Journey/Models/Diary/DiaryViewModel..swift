@@ -43,12 +43,19 @@ final class DiaryViewModel {
         sections.isEmpty
     }
 
-    func reload(from context: ModelContext) {
-        let descriptor = FetchDescriptor<Trip>(
-            sortBy: [SortDescriptor(\.date, order: .reverse)]
-        )
+    func reload(from context: ModelContext, sessionUserID: String?) {
+        guard let sessionUserID, !sessionUserID.isEmpty else {
+            allItems = []
+            return
+        }
         do {
-            allItems = try context.fetch(descriptor).map { $0.toListItem() }
+            let userRepository = UserRepository(context: context)
+            guard let user = try userRepository.fetchBySessionID(sessionUserID) else {
+                allItems = []
+                return
+            }
+            let tripRepository = TripRepository(context: context)
+            allItems = tripRepository.fetchTrips(for: user).map { $0.toListItem() }
         } catch {
             allItems = []
             print("Diary reload failed:", error)

@@ -6,12 +6,14 @@
 //
 import SwiftUI
 import SwiftData
+import FirebaseCore
 
 @main
 struct AmpornJourneyApp: App {
     let sharedModelContainer: ModelContainer
     
     init() {
+        FirebaseApp.configure()
         // 💡 Defensive Architecture: การโหลดฐานข้อมูลจาก Disk มีความเสี่ยงที่จะเกิดข้อผิดพลาดได้ (เช่น พื้นที่เต็ม หรือไฟล์พัง)
         do {
             // 1. กำหนดรูปแบบ Storage Schema โดยระบุว่าคีย์เวิร์ดกลุ่มข้อมูลของเรามี 3 โมเดลนี้

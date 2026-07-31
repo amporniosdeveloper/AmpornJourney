@@ -5,12 +5,14 @@
 //  Created by Amporn Sonthi on 14/7/2569 BE.
 //
 import SwiftUI
+import SwiftData
 
 struct SignUpView: View {
     // ViewModel ตัวเดียวกับ Login / Root — Single Source of Truth
     @Bindable var authViewModel: AuthViewModel
     // ปิดหน้านี้แล้วกลับ Login (อยู่ใน NavigationStack ของ Login)
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
     @State private var showTermsPrivacy = false
     
     var body: some View {
@@ -67,7 +69,11 @@ struct SignUpView: View {
                 // MARK: - Sign Up button
                 PrimaryButton(
                     title: "Sign Up",
-                    action: { authViewModel.signUp() },
+                    action: {
+                        Task {
+                            await authViewModel.signUp(context: modelContext)
+                        }
+                    },
                     isEnabled: authViewModel.canSubmitSignUp
                 )
                 .padding(.top, 8)

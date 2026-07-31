@@ -20,6 +20,7 @@ struct TripDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var showDeleteConfirm = false
     @State private var showEditTrip = false
+    let sessionUserID: String?
     
     /// หลัง Edit + reload อ่านค่าใหม่จาก list VM
     private var displayedItem: TripListItem {
@@ -59,7 +60,11 @@ struct TripDetailView: View {
             Button("Cancel", role: .cancel) { }
         }
         .navigationDestination(isPresented: $showEditTrip) {
-            EditTripView(item: displayedItem, tripsViewModel: viewModel)
+            EditTripView(
+                item: displayedItem,
+                tripsViewModel: viewModel,
+                sessionUserID: sessionUserID
+            )
         }
     }
     
@@ -255,7 +260,8 @@ struct TripDetailView: View {
     NavigationStack {
         TripDetailView(
             item: TripListItem.mocks[0],
-            viewModel: TripsViewModel()
+            viewModel: TripsViewModel(),
+            sessionUserID: nil
         )
     }
 }

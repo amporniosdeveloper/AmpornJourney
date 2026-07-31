@@ -8,11 +8,12 @@ import SwiftUI
 import SwiftData
 
 struct NewTripWizardView: View {
+    let sessionUserID: String?
     @Bindable var tripsViewModel: TripsViewModel
     @State private var wizard = NewTripWizardViewModel()
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
-    
+
     var body: some View {
         NavigationStack {
             VStack(spacing: AppTheme.Spacing.section) {
@@ -52,8 +53,8 @@ struct NewTripWizardView: View {
                         title: wizard.currentStep.primaryButtonTitle,
                         action: primaryAction,
                         isEnabled: wizard.currentStep == .review
-                        ? wizard.canSave
-                        : wizard.canGoNext
+                            ? wizard.canSave
+                            : wizard.canGoNext
                     )
                 }
                 .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
@@ -73,7 +74,7 @@ struct NewTripWizardView: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private var stepContent: some View {
         switch wizard.currentStep {
@@ -92,12 +93,30 @@ struct NewTripWizardView: View {
                 .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
         }
     }
-    
+
     private func primaryAction() {
         if wizard.currentStep == .review {
+            guard let sessionUserID, !sessionUserID.isEmpty else {
+                wizard.presentCommitError(
+                    NSError(
+                        domain: "Auth",
+                        code: 1,
+                        userInfo: [
+                            NSLocalizedDescriptionKey: "No signed-in user."
+                        ]
+                    )
+                )
+                return
+            }
             do {
-                _ = try wizard.commit(to: modelContext)
-                tripsViewModel.reload(from: modelContext)
+                _ = try wizard.commit(
+                    to: modelContext,
+                    sessionUserID: sessionUserID
+                )
+                tripsViewModel.reload(
+                    from: modelContext,
+                    sessionUserID: sessionUserID
+                )
                 wizard.reset()
                 dismiss()
             } catch {

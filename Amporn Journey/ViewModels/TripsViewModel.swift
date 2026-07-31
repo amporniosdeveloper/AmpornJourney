@@ -54,13 +54,19 @@ final class TripsViewModel {
         trips.first { $0.id == id }
     }
     
-    func reload(from context: ModelContext) {
-        let descriptor = FetchDescriptor<Trip>(
-            sortBy: [SortDescriptor(\.date, order: .reverse)]
-        )
+    func reload(from context: ModelContext, sessionUserID: String?) {
+        guard let sessionUserID, !sessionUserID.isEmpty else {
+            trips = []
+            return
+        }
         do {
-            let stored = try context.fetch(descriptor)
-            trips = stored.map { $0.toListItem() }
+            let userRepository = UserRepository(context: context)
+            guard let user = try userRepository.fetchBySessionID(sessionUserID) else {
+                trips = []
+                return
+            }
+            let tripRepository = TripRepository(context: context)
+            trips = tripRepository.fetchTrips(for: user).map { $0.toListItem() }
         } catch {
             trips = []
             print("Failed to fetch trips:", error)

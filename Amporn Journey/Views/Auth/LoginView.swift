@@ -12,6 +12,7 @@ struct LoginView: View {
     // @State สำหรับ UI-only state (ไม่ใช่ business logic)
     @State private var showForgotPassword = false
     @State private var showSignUp = false
+    @Environment(\.modelContext) private var modelContext
     
     var body: some View {
         NavigationStack {
@@ -39,10 +40,12 @@ struct LoginView: View {
                         // MARK: - Social Login
                         VStack(alignment: .center, spacing: AppTheme.Spacing.field) {
                             SocialLoginButton(provider: .google) {
-                                authViewModel.loginWithGoogle()
+                                Task {
+                                    await authViewModel.loginWithGoogle(context: modelContext)
+                                }
                             }
                             SocialLoginButton(provider: .apple) {
-                                authViewModel.loginWithApple()
+                                authViewModel.loginWithApple(context: modelContext)
                             }
                         }
                         // MARK: - Divider
@@ -72,7 +75,11 @@ struct LoginView: View {
                         // MARK: - Login Button
                         PrimaryButton(
                             title: "Login",
-                            action: { authViewModel.login() },
+                            action: {
+                                Task {
+                                    await authViewModel.loginWithEmail(context: modelContext)
+                                }
+                            },
                             isEnabled: authViewModel.canSubmitLogin
                         )
                         .padding(.top, 8)
@@ -137,7 +144,7 @@ struct LoginView: View {
             }
         }
     }
-
+    
     // #region agent log
     private func agentDebugLog(
         hypothesisId: String,

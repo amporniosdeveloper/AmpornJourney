@@ -10,7 +10,6 @@ import SwiftData
 
 @Observable
 final class ProfileViewModel {
-    // MARK: - Display (จาก disk)
     var name: String = ""
     var email: String = ""
     var bio: String = ""
@@ -22,42 +21,65 @@ final class ProfileViewModel {
     var draftBio: String = ""
     var draftDateOfBirth: Date = .now
     var draftAvatarData: Data?
-
     var errorMessage: String?
     private var userID: PersistentIdentifier?
-
-    var canSave: Bool {
-        !draftName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            && isValidEmail(draftEmail)
+    
+    func canSave(mode: ProfileMode) -> Bool {
+        let nameOK = !draftName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let emailOK = isValidEmail(draftEmail)
+        let dobOK = draftDateOfBirth > User.incompleteDateOfBirth
+        switch mode {
+        case .edit:
+            return nameOK && emailOK
+        case .complete:
+            // Epic 9 rule: name + real DOB required
+            return nameOK && emailOK && dobOK
+        }
     }
-
-    func load(using repository: UserRepository) {
+    
+    func load(sessionUserID: String?, using repository: UserRepository) {
         errorMessage = nil
+        guard let sessionUserID, !sessionUserID.isEmpty else {
+            errorMessage = "No signed-in user."
+            return
+        }
         do {
-            let user = try repository.fetchOrCreateDefault()
+            guard let user = try repository.fetchBySessionID(sessionUserID) else {
+                errorMessage = "User profile not found."
+                return
+            }
             apply(from: user)
         } catch {
             errorMessage = error.localizedDescription
         }
     }
-
+    
     func beginEditing() {
         draftName = name
         draftEmail = email
         draftBio = bio
-        draftDateOfBirth = dateOfBirth
+        draftDateOfBirth = dateOfBirth == User.incompleteDateOfBirth ? Date() : dateOfBirth
         draftAvatarData = avatarData
         errorMessage = nil
     }
-
-    func save(using repository: UserRepository) {
+    
+    func save(sessionUserID: String?, mode: ProfileMode, using repository: UserRepository) {
         errorMessage = nil
-        guard canSave else {
-            errorMessage = "Please enter a valid name and email."
+        guard canSave(mode: mode) else {
+            errorMessage = mode == .complete
+            ? "Please enter name, email, and date of birth."
+            : "Please enter a valid name and email."
+            return
+        }
+        guard let sessionUserID, !sessionUserID.isEmpty else {
+            errorMessage = "No signed-in user."
             return
         }
         do {
-            let user = try repository.fetchOrCreateDefault()
+            guard let user = try repository.fetchBySessionID(sessionUserID) else {
+                errorMessage = "User profile not found."
+                return
+            }
             user.name = draftName.trimmingCharacters(in: .whitespacesAndNewlines)
             user.email = draftEmail.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
             user.bio = draftBio.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -69,7 +91,7 @@ final class ProfileViewModel {
             errorMessage = error.localizedDescription
         }
     }
-
+    
     private func apply(from user: User) {
         userID = user.persistentModelID
         name = user.name
@@ -79,7 +101,7 @@ final class ProfileViewModel {
         dateOfBirth = user.dateOfBirth
         avatarData = user.avatarData
     }
-
+    
     private func isValidEmail(_ email: String) -> Bool {
         let value = email.trimmingCharacters(in: .whitespacesAndNewlines)
         let format = "[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,64}"

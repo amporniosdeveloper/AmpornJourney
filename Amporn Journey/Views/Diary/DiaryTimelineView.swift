@@ -15,7 +15,8 @@ struct DiaryTimelineView: View {
     @State private var diaryViewModel = DiaryViewModel()
     @State private var tripsViewModel = TripsViewModel()
     @State private var selectedTrip: TripListItem?
-
+    @Bindable var authViewModel: AuthViewModel
+    
     var body: some View {
         NavigationStack {
             VStack(spacing: AppTheme.Spacing.field) {
@@ -45,17 +46,22 @@ struct DiaryTimelineView: View {
             .navigationTitle("Diary")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(item: $selectedTrip) { trip in
-                TripDetailView(item: trip, viewModel: tripsViewModel) {
-                    selectedTrip = nil
-                    reloadAll()
-                }
+                TripDetailView(
+                    item: trip,
+                    viewModel: tripsViewModel,
+                    onDeleted: {
+                        selectedTrip = nil
+                        reloadAll()
+                    },
+                    sessionUserID: authViewModel.currentUserID
+                )
             }
             .onAppear {
                 reloadAll()
             }
         }
     }
-
+    
     // MARK: - Filter (All / Favorites ตาม design)
     private var filterPicker: some View {
         HStack(spacing: 10) {
@@ -84,7 +90,7 @@ struct DiaryTimelineView: View {
             Spacer()
         }
     }
-
+    
     // MARK: - Timeline card
     private var timelineCard: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -98,7 +104,7 @@ struct DiaryTimelineView: View {
         .clipShape(RoundedRectangle(cornerRadius: 16))
         .shadow(color: .black.opacity(0.06), radius: 8, y: 2)
     }
-
+    
     private func sectionBlock(_ section: DiaryMonthSection) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             ForEach(Array(section.items.enumerated()), id: \.element.id) { index, item in
@@ -120,7 +126,7 @@ struct DiaryTimelineView: View {
             }
         }
     }
-
+    
     /// เส้น + จุด + หัวข้อเดือน (แถวแรกของ section)
     private func timelineRail(
         showTitle: Bool,
@@ -133,7 +139,7 @@ struct DiaryTimelineView: View {
                 Circle()
                     .stroke(AppTheme.Colors.accent, lineWidth: 2)
                     .frame(width: 10, height: 10)
-
+                
                 Rectangle()
                     .fill(AppTheme.Colors.accent.opacity(0.5))
                     .frame(width: 2)
@@ -151,14 +157,15 @@ struct DiaryTimelineView: View {
             }
         }
     }
-
+    
     private func reloadAll() {
-        diaryViewModel.reload(from: modelContext)
-        tripsViewModel.reload(from: modelContext)
+        let sessionID = authViewModel.currentUserID
+        diaryViewModel.reload(from: modelContext, sessionUserID: sessionID)
+        tripsViewModel.reload(from: modelContext, sessionUserID: sessionID)
     }
 }
 
 #Preview {
-    DiaryTimelineView()
+    DiaryTimelineView(authViewModel: AuthViewModel())
         .modelContainer(for: [User.self, Trip.self, DiaryEntry.self], inMemory: true)
 }

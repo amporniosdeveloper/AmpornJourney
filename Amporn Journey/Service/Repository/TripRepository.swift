@@ -11,17 +11,22 @@ import SwiftData
 struct TripRepository {
     let context: ModelContext
 
-    func save(_ trip: Trip) throws {
+    func save(_ trip: Trip, for user: User) throws {
+        trip.user = user
         context.insert(trip)
         try context.save()
     }
-
-    func fetchAll() throws -> [Trip] {
-        let descriptor = FetchDescriptor<Trip>(
-            sortBy: [SortDescriptor(\.date, order: .reverse)]
-        )
-        return try context.fetch(descriptor)
+    
+    func fetchTrips(for user: User) -> [Trip] {
+        (user.trips ?? []).sorted { $0.date > $1.date }
     }
+
+//    func fetchAll() throws -> [Trip] {
+//        let descriptor = FetchDescriptor<Trip>(
+//            sortBy: [SortDescriptor(\.date, order: .reverse)]
+//        )
+//        return try context.fetch(descriptor)
+//    }
     
     func update(id tripID: UUID, with editDraft: EditTripDraft) throws {
         var descriptor = FetchDescriptor<Trip>(

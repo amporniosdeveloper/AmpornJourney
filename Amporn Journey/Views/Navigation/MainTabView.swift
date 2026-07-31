@@ -12,13 +12,13 @@ struct MainTabView: View {
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            TripsHomeView()
+            TripsHomeView(authViewModel: authViewModel)
                 .tabItem { Label("Trips", systemImage: "suitcase.fill") }
                 .tag(AppTab.trips)
-            DiaryTimelineView()
+            DiaryTimelineView(authViewModel: authViewModel)
                 .tabItem { Label("Diary", systemImage: "book.closed.fill") }
                 .tag(AppTab.diary)
-            ProfileView()
+            ProfileView(authViewModel: authViewModel)
                 .tabItem { Label("Profile", systemImage: "person.fill") }
                 .tag(AppTab.profile)
             SettingsView(authViewModel: authViewModel)

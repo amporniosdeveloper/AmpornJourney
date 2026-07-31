@@ -165,34 +165,34 @@ Acceptance Criteria:
 
 Checklist - Trello:
 
-[ ] Task 9.1: Extend SwiftData User for auth session
+[X] Task 9.1: Extend SwiftData User for auth session
       - Add authUID (primary link to Firebase uid)
       - Stop relying on SwiftData as the source of truth for password (Firebase owns it)
       - Define “profile complete” rules (e.g. name + dateOfBirth required; bio/avatar optional)
 
-[ ] Task 9.2: Session model in AuthViewModel / app entry
+[X] Task 9.2: Session model in AuthViewModel / app entry
       - Keep isAuthenticated
       - Add currentUserID (or equivalent) after find-or-create User
       - Root routing: Login → (Complete Profile?) → MainTab
       - Logout clears session + stops showing previous user’s data
 
-[ ] Task 9.3: Shared post-auth pipeline (one flow for all providers)
+[X] Task 9.3: Shared post-auth pipeline (one flow for all providers)
       ① Firebase auth success → ② uid + email (+ name if any)
       → ③ find User by authUID / else create
       → ④ bind session → ⑤ profile complete? → Complete Profile or MainTab
       - Reuse this pipeline for Email, Google, and Apple
 
-[ ] Task 9.4: Profile screen — one UI, two modes
+[X] Task 9.4: Profile screen — one UI, two modes
       - Reuse Edit Profile UI (docs/design/10-edit-profile.png)
       - Mode Complete: required after signup / first social login if incomplete; then MainTab
       - Mode Edit: opened from Profile tab later (Cancel / Save as today)
       - Persist profile fields to SwiftData for the current user only
 
-[ ] Task 9.5: Scope Trips / Diary / Profile to current user
+[X] Task 9.5: Scope Trips / Diary / Profile to current user
       - Fetch/filter by current User / authUID
       - Verify switching accounts does not show the previous user’s trips
 
-[ ] Task 9.6: Firebase project setup + Email/Password Auth
+[X] Task 9.6: Firebase project setup + Email/Password Auth
       - Add Firebase to the iOS app
       - Login → signIn; Sign Up (+ Terms) → createUser
       - Wire both into Task 9.3 pipeline

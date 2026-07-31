@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		322AAA35301C609B0092AE45 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 322AAA34301C609B0092AE45 /* GoogleSignIn */; };
+		3269B425301BA39F00BAB764 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 3269B424301BA39F00BAB764 /* FirebaseAuth */; };
+		3269B427301BA39F00BAB764 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3269B426301BA39F00BAB764 /* FirebaseCore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		3278A002300665C100EF0A8B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -26,6 +32,7 @@
 		323912E9300D1F2200FAA561 /* Exceptions for "Amporn Journey" folder in "Amporn Journey" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				"Amporn-Journey-Info.plist",
 				docs/LEARNING_TRACK.md,
 				docs/NAVIGATION.md,
 				docs/PROJECT_BRIEF.md,
@@ -56,6 +63,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3269B427301BA39F00BAB764 /* FirebaseCore in Frameworks */,
+				3269B425301BA39F00BAB764 /* FirebaseAuth in Frameworks */,
+				322AAA35301C609B0092AE45 /* GoogleSignIn in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -109,6 +119,9 @@
 			);
 			name = "Amporn Journey";
 			packageProductDependencies = (
+				3269B424301BA39F00BAB764 /* FirebaseAuth */,
+				3269B426301BA39F00BAB764 /* FirebaseCore */,
+				322AAA34301C609B0092AE45 /* GoogleSignIn */,
 			);
 			productName = "Amporn Journey";
 			productReference = 32447C7C2FFFBB5C00D48A31 /* Amporn Journey.app */;
@@ -166,6 +179,10 @@
 			);
 			mainGroup = 32447C732FFFBB5C00D48A31;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3269B423301BA39F00BAB764 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				322AAA33301C609B0092AE45 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 32447C7D2FFFBB5C00D48A31 /* Products */;
 			projectDirPath = "";
@@ -377,6 +394,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Amporn Journey/Amporn-Journey-Info.plist";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Amporn Journey needs photo access to attach trip memories.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -413,6 +431,7 @@
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Amporn Journey/Amporn-Journey-Info.plist";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Amporn Journey needs photo access to attach trip memories.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -515,6 +534,43 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		322AAA33301C609B0092AE45 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 9.2.0;
+			};
+		};
+		3269B423301BA39F00BAB764 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.17.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		322AAA34301C609B0092AE45 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 322AAA33301C609B0092AE45 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+		3269B424301BA39F00BAB764 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3269B423301BA39F00BAB764 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		3269B426301BA39F00BAB764 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3269B423301BA39F00BAB764 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 32447C742FFFBB5C00D48A31 /* Project object */;
 }
