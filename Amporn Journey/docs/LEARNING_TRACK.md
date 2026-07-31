@@ -198,7 +198,7 @@ Checklist - Trello:
       - Wire both into Task 9.3 pipeline
       - Invalid email/password must show error (fix mock “always succeeds”)
 
-[ ] Task 9.7: Google Sign-In via Firebase Auth provider
+[X] Task 9.7: Google Sign-In via Firebase Auth provider
       - Enable Google provider
       - Continue with Google → Firebase success → Task 9.3 pipeline
       - Prefill name from Google when available
