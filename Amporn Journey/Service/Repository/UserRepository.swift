@@ -9,30 +9,7 @@ import SwiftData
 
 struct UserRepository {
     let context: ModelContext
-    
-    func fetchOrCreateDefault() throws -> User {
-        let descriptor = FetchDescriptor<User>()
-        if let existing = try context.fetch(descriptor).first {
-            return existing
-        }
-        let user = User(
-            authUID: nil,
-            name: "Amporn",
-            email: "amporn@email.com",
-            passwordHash: "changeme",
-            dateOfBirth: Calendar.current.date(
-                from: DateComponents(year: 1987, month: 5, day: 12)
-            ) ?? .now,
-            memberSince: Calendar.current.date(
-                from: DateComponents(year: 2025, month: 1, day: 1)
-            ) ?? .now,
-            bio: "Let's travel the world"
-        )
-        context.insert(user)
-        try context.save()
-        return user
-    }
-    
+        
     func findOrCreate(from identity: AuthIdentity) throws -> User {
         let uid = identity.uid
         var descriptor = FetchDescriptor<User>(
@@ -49,7 +26,6 @@ struct UserRepository {
             authUID: identity.uid,
             name: initialName,
             email: identity.email,
-            passwordHash: nil,
             dateOfBirth: User.incompleteDateOfBirth,
             bio: ""
         )

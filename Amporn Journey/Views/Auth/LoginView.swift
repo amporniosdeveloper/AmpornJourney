@@ -44,9 +44,6 @@ struct LoginView: View {
                                     await authViewModel.loginWithGoogle(context: modelContext)
                                 }
                             }
-                            SocialLoginButton(provider: .apple) {
-                                authViewModel.loginWithApple(context: modelContext)
-                            }
                         }
                         // MARK: - Divider
                         DividerWithText(text: "or")
@@ -100,32 +97,6 @@ struct LoginView: View {
                     }
                     .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
                     .padding(.bottom, 32)
-                    .background(
-                        GeometryReader { contentGeo in
-                            Color.clear
-                                .onAppear {
-                                    // #region agent log
-                                    agentDebugLog(
-                                        hypothesisId: "H1-H3",
-                                        location: "LoginView.swift:layout",
-                                        message: "Login layout metrics",
-                                        data: [
-                                            "viewportHeight": geo.size.height,
-                                            "viewportWidth": geo.size.width,
-                                            "safeTop": geo.safeAreaInsets.top,
-                                            "safeBottom": geo.safeAreaInsets.bottom,
-                                            "contentHeight": contentGeo.size.height,
-                                            "topPadding": 40,
-                                            "usesScrollView": true,
-                                            "hasVerticalSpacer": false,
-                                            "contentShorterThanViewport": contentGeo.size.height < geo.size.height,
-                                            "slack": geo.size.height - contentGeo.size.height
-                                        ]
-                                    )
-                                    // #endregion
-                                }
-                        }
-                    )
                 }
             }
             .background(AppTheme.Colors.background.ignoresSafeArea())
@@ -133,7 +104,7 @@ struct LoginView: View {
             .navigationBarHidden(true)
             // Sheet: Forgot Password popup ตาม docs/design/01-auth-login.png
             .sheet(isPresented: $showForgotPassword) {
-                ForgotPasswordView()
+                ForgotPasswordView(authViewModel: authViewModel)
                     .presentationDetents([.height(420)])
                     .presentationDragIndicator(.hidden)
                     .presentationCornerRadius(20)
@@ -146,30 +117,30 @@ struct LoginView: View {
     }
     
     // #region agent log
-    private func agentDebugLog(
-        hypothesisId: String,
-        location: String,
-        message: String,
-        data: [String: Any]
-    ) {
-        let payload: [String: Any] = [
-            "sessionId": "4eb246",
-            "runId": "pre-fix",
-            "hypothesisId": hypothesisId,
-            "location": location,
-            "message": message,
-            "timestamp": Int(Date().timeIntervalSince1970 * 1000),
-            "data": data
-        ]
-        guard let json = try? JSONSerialization.data(withJSONObject: payload) else { return }
-        var request = URLRequest(url: URL(string: "http://127.0.0.1:7436/ingest/233c1c88-35ed-48db-b2c9-49ded78fb8aa")!)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue("4eb246", forHTTPHeaderField: "X-Debug-Session-Id")
-        request.httpBody = json
-        URLSession.shared.dataTask(with: request).resume()
-    }
-    // #endregion
+//    private func agentDebugLog(
+//        hypothesisId: String,
+//        location: String,
+//        message: String,
+//        data: [String: Any]
+//    ) {
+//        let payload: [String: Any] = [
+//            "sessionId": "4eb246",
+//            "runId": "pre-fix",
+//            "hypothesisId": hypothesisId,
+//            "location": location,
+//            "message": message,
+//            "timestamp": Int(Date().timeIntervalSince1970 * 1000),
+//            "data": data
+//        ]
+//        guard let json = try? JSONSerialization.data(withJSONObject: payload) else { return }
+//        var request = URLRequest(url: URL(string: "http://127.0.0.1:7436/ingest/233c1c88-35ed-48db-b2c9-49ded78fb8aa")!)
+//        request.httpMethod = "POST"
+//        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+//        request.setValue("4eb246", forHTTPHeaderField: "X-Debug-Session-Id")
+//        request.httpBody = json
+//        URLSession.shared.dataTask(with: request).resume()
+//    }
+//    // #endregion
 }
 
 #Preview {

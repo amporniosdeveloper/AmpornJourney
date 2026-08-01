@@ -8,19 +8,16 @@ import SwiftUI
 
 enum SocialProvider {
     case google
-    case apple
     
     var title: String {
         switch self {
         case .google: return "Continue with Google"
-        case .apple:  return "Continue with Apple"
         }
     }
     
     var iconName: String {
         switch self {
-        case .google: return "g.circle.fill"   // SF Symbol ชั่วคราว (ทีหลังใส่ asset จริง)
-        case .apple:  return "apple.logo"
+        case .google: return "g.circle.fill"
         }
     }
 }

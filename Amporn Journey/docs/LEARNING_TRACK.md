@@ -142,70 +142,53 @@ Checklist - Trello:
 [X] Task 8.3: Fix TermsCheckbox layout (leading alignment + vertical center with checkbox)
 
 ******************************************************************************
-
 [Epic 9]: Firebase Auth + SwiftData User Session & Profile Gate
 
 Goal:
-Replace mock auth with a real two-layer system — Firebase Authentication for identity
-(Email/Password, Google, Apple), and SwiftData for per-user profile + trips — so each
-login maps to one current user session and never shows another user’s data.
+Replace mock auth logic with a two-layer system:
+- Firebase Authentication = identity (who signed in)
+- SwiftData = profile + trips per user (linked by authUID)
+So each login maps to one session and never shows another user’s data.
 
-Acceptance Criteria:
-- Auth layer (Firebase) answers “is this person signed in?” via Email/Password, Google, Apple
-- App data layer (SwiftData) stores User profile + trips linked by authUID (not password)
-- After any successful auth: find-or-create SwiftData User by authUID → bind session
-  (isAuthenticated + currentUserID)
-- Profile / Trips / Diary load data for the current user only
-- Incomplete profile opens the same Edit Profile screen in Complete mode before MainTab;
-  returning users with a complete profile go straight to MainTab
-- Email Login fails when credentials are invalid (no more “any password works”)
-- Sign Up creates Firebase user + SwiftData User, then Complete Profile
-- Passwords are not stored in SwiftData when Firebase owns Email/Password auth
-- Logout clears session and returns to Login without leaking the previous user’s trips
+What shipped in code (current):
+- Email/Password: Login (signIn) + Sign Up (createUser + Terms)
+- Google Sign-In via Firebase → shared post-auth pipeline
+- Forgot Password via Firebase sendPasswordReset (no session bind)
+- Shared pipeline: AuthIdentity → findOrCreate(authUID) → bind session
+  → Complete Profile (if needed) or MainTab
+- Profile: one EditProfile UI, modes Complete + Edit
+- Trips / Diary / Profile scoped to currentUserID
+- Logout clears session; passwords owned by Firebase (not used for login from SwiftData)
+
+Acceptance Criteria (interview version):
+- Firebase answers “is this person signed in?” for Email + Google
+- SwiftData User linked primarily by authUID
+- Invalid Email/Password shows error (no mock always-success)
+- Incomplete profile gated before MainTab
+- Switching accounts does not leak previous user’s trips
+- Forgot Password sends reset email; password change happens on Firebase web page
 
 Checklist - Trello:
-
-[X] Task 9.1: Extend SwiftData User for auth session
-      - Add authUID (primary link to Firebase uid)
-      - Stop relying on SwiftData as the source of truth for password (Firebase owns it)
-      - Define “profile complete” rules (e.g. name + dateOfBirth required; bio/avatar optional)
-
-[X] Task 9.2: Session model in AuthViewModel / app entry
-      - Keep isAuthenticated
-      - Add currentUserID (or equivalent) after find-or-create User
-      - Root routing: Login → (Complete Profile?) → MainTab
-      - Logout clears session + stops showing previous user’s data
-
-[X] Task 9.3: Shared post-auth pipeline (one flow for all providers)
-      ① Firebase auth success → ② uid + email (+ name if any)
-      → ③ find User by authUID / else create
-      → ④ bind session → ⑤ profile complete? → Complete Profile or MainTab
-      - Reuse this pipeline for Email, Google, and Apple
-
-[X] Task 9.4: Profile screen — one UI, two modes
-      - Reuse Edit Profile UI (docs/design/10-edit-profile.png)
-      - Mode Complete: required after signup / first social login if incomplete; then MainTab
-      - Mode Edit: opened from Profile tab later (Cancel / Save as today)
-      - Persist profile fields to SwiftData for the current user only
-
+[X] Task 9.1: User model for session (authUID, isProfileComplete rules; Firebase owns password)
+[X] Task 9.2: Session in AuthViewModel + Root routing (Login → Complete? → MainTab)
+[X] Task 9.3: Shared completeAuthPipeline (AuthIdentity → findOrCreate → bind)
+[X] Task 9.4: Edit Profile — Complete + Edit modes
 [X] Task 9.5: Scope Trips / Diary / Profile to current user
-      - Fetch/filter by current User / authUID
-      - Verify switching accounts does not show the previous user’s trips
+[X] Task 9.6: Firebase Email/Password (Login + Sign Up)
+[X] Task 9.7: Google Sign-In via Firebase
+[] Task 9.9: Forgot Password via Firebase sendPasswordReset
+ 
+ ******************************************************************************
+     
+[Epic 10]: App Localization (Thai / English)
 
-[X] Task 9.6: Firebase project setup + Email/Password Auth
-      - Add Firebase to the iOS app
-      - Login → signIn; Sign Up (+ Terms) → createUser
-      - Wire both into Task 9.3 pipeline
-      - Invalid email/password must show error (fix mock “always succeeds”)
+Goal:
+Make Settings → Language actually switch the UI between Thai and English,
+using the existing AppLanguage preference (not just a label toggle).
 
-[X] Task 9.7: Google Sign-In via Firebase Auth provider
-      - Enable Google provider
-      - Continue with Google → Firebase success → Task 9.3 pipeline
-      - Prefill name from Google when available
+[X] Task 10.1: Localization foundation (String Catalog or shared strings + AppLanguage)
+[X] Task 10.2: Wire Settings language toggle → refresh UI copy
+[ ] Task 10.3: Localize Auth screens (Login / Sign Up / Forgot Password)
+[ ] Task 10.4: Localize main tabs (Trips / Diary / Profile / Settings)
+[ ] Task 10.5: Localize common errors / empty states (MVP set)
 
-[ ] Task 9.8: Sign in with Apple via Firebase
-      - Enable Apple capability + Firebase Apple provider
-      - Continue with Apple → Firebase success → Task 9.3 pipeline
-      - Prefer authUID over email (hidden / private relay email cases)
-
-******************************************************************************

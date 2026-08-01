@@ -96,17 +96,7 @@ final class AuthViewModel {
             clearSession()
         }
     }
-    
-    func loginWithApple(context: ModelContext) {
-        errorMessage = nil
-        let identity = AuthIdentity(
-            uid: "apple-mock",
-            email: email.isEmpty ? "apple.user@example.com" : email,
-            displayName: "Apple User"
-        )
-        completeAuthPipeline(identity: identity, context: context)
-    }
-    
+  
     func loginWithEmail(context: ModelContext) async {
         errorMessage = nil
         guard !email.isEmpty, !password.isEmpty else {
@@ -186,5 +176,11 @@ final class AuthViewModel {
         name = ""
         agreedToTerms = false
         errorMessage = nil
+    }
+    
+    @MainActor
+    func requestPasswordReset(email: String) async throws {
+        let trimmed = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        try await authService.sendPasswordReset(email: trimmed)
     }
 }

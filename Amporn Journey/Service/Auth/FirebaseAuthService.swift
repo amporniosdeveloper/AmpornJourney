@@ -9,16 +9,10 @@ import GoogleSignIn
 import UIKit
 
 enum FirebaseAuthServiceError: LocalizedError {
-    case missingEmail
-    case notSignedIn
     case underlying(String)
 
     var errorDescription: String? {
         switch self {
-        case .missingEmail:
-            return "Email is required."
-        case .notSignedIn:
-            return "No signed-in user."
         case .underlying(let message):
             return message
         }
@@ -105,6 +99,14 @@ struct FirebaseAuthService {
             return "Network error. Please try again."
         default:
             return error.localizedDescription
+        }
+    }
+    
+    func sendPasswordReset(email: String) async throws {
+        do {
+            try await Auth.auth().sendPasswordReset(withEmail: email)
+        } catch {
+            throw FirebaseAuthServiceError.underlying(friendlyMessage(for: error))
         }
     }
 }
