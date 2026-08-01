@@ -15,10 +15,10 @@ struct SettingsView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: AppTheme.Spacing.section) {
-                    SettingsSectionCard(title: "ABOUT APP") {
+                    SettingsSectionCard(title: themeStore.text(.settingsSectionAbout)) {
                         SettingsRow(
                             systemImage: "globe",
-                            title: "Language",
+                            title: themeStore.text(.settingsLanguage),
                             value: viewModel.languageLabel
                         ) {
                             viewModel.cycleLanguage()
@@ -26,7 +26,7 @@ struct SettingsView: View {
                         Divider().padding(.leading, 50)
                         SettingsRow(
                             systemImage: "paintpalette",
-                            title: "Theme",
+                            title: themeStore.text(.settingsTheme),
                             value: viewModel.themeLabel
                         ) {
                             viewModel.showThemePicker = true
@@ -35,7 +35,7 @@ struct SettingsView: View {
                     SettingsSectionCard(title: "APP INFO") {
                         SettingsRow(
                             systemImage: "info.circle",
-                            title: "Version App",
+                            title: themeStore.text(.settingsVersion),
                             value: viewModel.appVersion,
                             showsChevron: false
                         ) {}
@@ -43,7 +43,7 @@ struct SettingsView: View {
                     SettingsSectionCard(title: "ACCOUNT") {
                         SettingsRow(
                             systemImage: "rectangle.portrait.and.arrow.right",
-                            title: "Logout",
+                            title: themeStore.text(.settingsLogout),
                             showsChevron: false,
                             isDestructive: true
                         ) {
@@ -55,9 +55,10 @@ struct SettingsView: View {
                 .padding(.vertical, 20)
             }
             .background(AppTheme.Colors.background.ignoresSafeArea())
-            .navigationTitle("Setting")
+            .navigationTitle(themeStore.text(.settingsTitle))
             .navigationBarTitleDisplayMode(.inline)
             
+            .id(themeStore.selectedLanguage) // ช่วยให้หน้า Settings รีเฟรชชัดเจน
             .sheet(isPresented: $viewModel.showThemePicker) {
                 ThemePickerView(viewModel: viewModel)
                     .presentationDetents([.medium, .large])

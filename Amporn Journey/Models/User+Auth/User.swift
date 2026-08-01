@@ -6,12 +6,10 @@
 //
 import Foundation
 import SwiftData
-import CryptoKit // เพิ่มเข้ามาเพราะเราจะ hash password ด้วย SHA256 ที่มากับ Apple framework นี้เลย ไม่ต้องพึ่ง library ข้างนอก
 
 @Model
 final class User {
     var name: String
-    var passwordHash: String?
     var dateOfBirth: Date
     var memberSince: Date
     var bio: String
@@ -28,7 +26,6 @@ final class User {
            authUID: String? = nil,
            name: String,
            email: String,
-           passwordHash: String? = nil,
            dateOfBirth: Date = User.incompleteDateOfBirth,
            memberSince: Date = .now,
            bio: String = "",
@@ -37,7 +34,6 @@ final class User {
            self.authUID = authUID
            self.name = name
            self.email = email.lowercased()
-           self.passwordHash = passwordHash.map(User.hash)
            self.dateOfBirth = dateOfBirth
            self.memberSince = memberSince
            self.bio = bio
@@ -52,10 +48,4 @@ final class User {
           let hasRealDOB = dateOfBirth > User.incompleteDateOfBirth
           return hasName && hasRealDOB
       }
-    
-    static func hash(_ password: String) -> String {
-        let inputData = Data(password.utf8)
-        let digest = SHA256.hash(data: inputData)
-        return digest.compactMap { String(format: "%02x", $0) }.joined()
-    }
 }

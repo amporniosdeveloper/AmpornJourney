@@ -9,7 +9,7 @@ import Foundation
 struct AuthIdentity: Equatable {
     let uid: String
     let email: String
-    let displayName: String?  // Optional display name from Sign Up / Google / Apple
+    let displayName: String?  // Optional display name from Sign Up / Google
 
     init(uid: String, email: String, displayName: String? = nil) {
         self.uid = uid

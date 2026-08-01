@@ -49,4 +49,8 @@ final class ThemeStore {
     func selectTheme(_ id: AppThemeID) {
         selectedThemeID = id
     }
+    
+    func text(_ key: AppStrings.Key) -> String {
+        AppStrings.string(key, language: selectedLanguage)
+    }
 }
