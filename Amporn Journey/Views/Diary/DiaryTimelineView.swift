@@ -16,6 +16,7 @@ struct DiaryTimelineView: View {
     @State private var tripsViewModel = TripsViewModel()
     @State private var selectedTrip: TripListItem?
     @Bindable var authViewModel: AuthViewModel
+    @State private var themeStore = ThemeStore.shared
     
     var body: some View {
         NavigationStack {
@@ -25,12 +26,12 @@ struct DiaryTimelineView: View {
                     .padding(.top, 8)
                 if diaryViewModel.isEmpty {
                     ContentUnavailableView(
-                        "No Diary Entries",
+                        themeStore.text(.emptyDiaryTitle),
                         systemImage: "book.closed",
                         description: Text(
                             diaryViewModel.filter == .favorites
-                            ? "No favorite trips yet."
-                            : "Save a trip to see it on your diary timeline."
+                                ? themeStore.text(.emptyDiaryFavorites)
+                                : themeStore.text(.emptyDiarySubtitle)
                         )
                     )
                     .frame(maxHeight: .infinity)

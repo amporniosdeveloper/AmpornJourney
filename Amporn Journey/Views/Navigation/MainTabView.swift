@@ -13,19 +13,22 @@ struct MainTabView: View {
     var body: some View {
         TabView(selection: $selectedTab) {
             TripsHomeView(authViewModel: authViewModel)
-                .tabItem { Label("Trips", systemImage: "suitcase.fill") }
+                .tabItem { Label(themeStore.text(.tabTrips), systemImage: "suitcase.fill") }
                 .tag(AppTab.trips)
+
             DiaryTimelineView(authViewModel: authViewModel)
-                .tabItem { Label("Diary", systemImage: "book.closed.fill") }
+                .tabItem { Label(themeStore.text(.tabDiary), systemImage: "book.closed.fill") }
                 .tag(AppTab.diary)
+
             ProfileView(authViewModel: authViewModel)
-                .tabItem { Label("Profile", systemImage: "person.fill") }
+                .tabItem { Label(themeStore.text(.tabProfile), systemImage: "person.fill") }
                 .tag(AppTab.profile)
+
             SettingsView(authViewModel: authViewModel)
-                .tabItem { Label("Setting", systemImage: "gearshape.fill") }
+                .tabItem { Label(themeStore.text(.tabSettings), systemImage: "gearshape.fill") }
                 .tag(AppTab.setting)
         }
-        .id(themeStore.selectedThemeID)
+        .id("\(themeStore.selectedThemeID.rawValue)-\(themeStore.selectedLanguage.rawValue)")
         .tint(themeStore.palette.accent)
         .onAppear {
             AppTabBarAppearance.apply(

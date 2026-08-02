@@ -12,30 +12,31 @@ enum NewTripStep: Int, CaseIterable, Identifiable {
     case info = 1
     case location = 2
     case review = 3
-
+    
     var id: Int { rawValue }
-
-    var title: String {
+    
+    func title(for language: AppLanguage) -> String {
         switch self {
-        case .photos: return "Select Photos"
-        case .info: return "Trip Info"
-        case .location: return "Select Location"
-        case .review: return "Review"
+        case .photos: return AppStrings.string(.newTripStepPhotos, language: language)
+        case .info: return AppStrings.string(.newTripStepInfo, language: language)
+        case .location: return AppStrings.string(.newTripStepLocation, language: language)
+        case .review: return AppStrings.string(.newTripStepReview, language: language)
         }
     }
-
-    /// ข้อความปุ่มล่างตาม design: Next / Save
-    var primaryButtonTitle: String {
-        self == .review ? "Save" : "Next"
+    
+    func primaryButtonTitle(for language: AppLanguage) -> String {
+        self == .review
+        ? AppStrings.string(.commonSave, language: language)
+        : AppStrings.string(.commonNext, language: language)
     }
-
+    
     var isFirst: Bool { self == .photos }
     var isLast: Bool { self == .review }
-
+    
     func next() -> NewTripStep? {
         NewTripStep(rawValue: rawValue + 1)
     }
-
+    
     func previous() -> NewTripStep? {
         NewTripStep(rawValue: rawValue - 1)
     }

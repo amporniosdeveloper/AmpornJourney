@@ -14,6 +14,7 @@ struct SignUpView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @State private var showTermsPrivacy = false
+    @State private var themeStore = ThemeStore.shared
     
     var body: some View {
         ScrollView {
@@ -21,10 +22,10 @@ struct SignUpView: View {
                 
                 // MARK: - Header (ตรง UI: Create Account + Join Amporn Journey)
                 VStack(spacing: 8) {
-                    Text("Create Account")
+                    Text(themeStore.text(.signUpTitle))
                         .font(AppTheme.Typography.title)
                         .foregroundStyle(AppTheme.Colors.textPrimary)
-                    Text("Join Amporn Journey")
+                    Text(themeStore.text(.signUpSubtitle))
                         .font(AppTheme.Typography.subtitle)
                         .foregroundStyle(AppTheme.Colors.textSecondary)
                 }
@@ -61,14 +62,14 @@ struct SignUpView: View {
                 // MARK: - Terms checkbox
                 TermsCheckbox(
                     isAgreed: $authViewModel.agreedToTerms,
-                    onTermsTapped: {
-                        showTermsPrivacy = true
-                    }
+                    agreePrefix: themeStore.text(.signUpAgreePrefix),
+                    termsLinkTitle: themeStore.text(.signUpTermsLink),
+                    onTermsTapped: { showTermsPrivacy = true }
                 )
                 .frame(maxWidth: .infinity, alignment: .leading)
                 // MARK: - Sign Up button
                 PrimaryButton(
-                    title: "Sign Up",
+                    title: themeStore.text(.authSignUp),
                     action: {
                         Task {
                             await authViewModel.signUp(context: modelContext)
@@ -80,10 +81,10 @@ struct SignUpView: View {
                 // MARK: - Footer → กลับ Login
                 HStack(spacing: 4) {
                     Spacer()
-                    Text("Already have an account?")
+                    Text(themeStore.text(.signUpHaveAccount))
                         .font(AppTheme.Typography.link)
                         .foregroundStyle(AppTheme.Colors.textSecondary)
-                    Button("Login") {
+                    Button(themeStore.text(.signUpLoginLink)) {
                         // เคลียร์ error ก่อนกลับ ไม่ให้ข้อความค้างบน Login
                         authViewModel.errorMessage = nil
                         dismiss()

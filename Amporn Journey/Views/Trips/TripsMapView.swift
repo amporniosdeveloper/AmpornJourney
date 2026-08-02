@@ -10,16 +10,20 @@ import MapKit
 struct TripsMapView: View {
     @Bindable var viewModel: TripsViewModel
     var onSelectTrip: (TripListItem) -> Void = { _ in }
-    // กล้องแผนที่ — เริ่มแบบอัตโนมัติรอบพินที่มี
-    @State private var position: MapCameraPosition = .automatic
-
+    @State private var position: MapCameraPosition = .automatic     // กล้องแผนที่ — เริ่มแบบอัตโนมัติรอบพินที่มี
+    @State private var themeStore = ThemeStore.shared
+    
     var body: some View {
         Group {
             if viewModel.filteredTrips.isEmpty {
                 ContentUnavailableView(
-                    "No Trips on Map",
-                    systemImage: "map",
-                    description: Text("Try clearing search or favorites filter.")
+                    themeStore.text(.emptyTripsTitle),
+                    systemImage: "suitcase",
+                    description: Text(
+                        viewModel.showFavoritesOnly
+                            ? themeStore.text(.emptyTripsFavorites)
+                            : themeStore.text(.emptyTripsSubtitle)
+                    )
                 )
             } else {
                 Map(position: $position) {

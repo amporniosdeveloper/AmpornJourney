@@ -7,12 +7,14 @@
 import SwiftUI
 
 struct ForgotPasswordView: View {
-    @Bindable var authViewModel: AuthViewModel  // หรือ let ถ้าไม่ bind property ของ VM
+    @Bindable var authViewModel: AuthViewModel
     @Environment(\.dismiss) private var dismiss
     @State private var email = ""
     @State private var errorMessage: String?
     @State private var didSendLink = false
     @State private var isLoading = false
+    @State private var themeStore = ThemeStore.shared
+    
     var body: some View {
         VStack(spacing: 20) {
             header
@@ -22,7 +24,7 @@ struct ForgotPasswordView: View {
                 .foregroundStyle(AppTheme.Colors.textPrimary)
                 .padding(.top, 4)
             
-            Text("Enter your email and we'll send you a link to reset your password.")
+            Text(themeStore.text(.forgotSubtitle))
                 .font(AppTheme.Typography.subtitle)
                 .foregroundStyle(AppTheme.Colors.textSecondary)
                 .multilineTextAlignment(.center)
@@ -36,22 +38,22 @@ struct ForgotPasswordView: View {
             }
             
             if didSendLink {
-                Text("Reset link sent! Check your email.")
+                Text(themeStore.text(.forgotSuccess))
                     .font(AppTheme.Typography.subtitle)
                     .foregroundStyle(AppTheme.Colors.accent)
                     .multilineTextAlignment(.center)
             } else {
                 AuthTextField(
-                    placeholder: "Email",
+                    placeholder: themeStore.text(.authEmail),
                     text: $email,
                     keyboardType: .emailAddress
                 )
-                PrimaryButton(title: "Send Reset Link") {
+                PrimaryButton(title: themeStore.text(.forgotSendLink)) {
                     sendResetLink()
                 }
             }
             
-            Button("Cancel") {
+            Button(themeStore.text(.authCancel)) {
                 dismiss()
             }
             .font(AppTheme.Typography.link)
@@ -67,7 +69,7 @@ struct ForgotPasswordView: View {
     
     private var header: some View {
         ZStack(alignment: .topTrailing) {
-            Text("Forgot Password")
+            Text(themeStore.text(.forgotTitle))
                 .font(.system(size: 22, weight: .bold, design: .rounded))
                 .foregroundStyle(AppTheme.Colors.textPrimary)
                 .frame(maxWidth: .infinity)
@@ -88,19 +90,19 @@ struct ForgotPasswordView: View {
     private func sendResetLink() {
         let emailRegex = "[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,64}"
         let predicate = NSPredicate(format: "SELF MATCHES %@", emailRegex)
-
+        
         guard !email.isEmpty else {
-            errorMessage = "Please enter your email."
+            errorMessage = themeStore.text(.forgotEnterEmail)
             return
         }
         guard predicate.evaluate(with: email) else {
-            errorMessage = "Please enter a valid email address."
+            errorMessage = themeStore.text(.forgotInvalidEmail)
             return
         }
-
+        
         errorMessage = nil
         isLoading = true
-
+        
         Task {
             defer { isLoading = false }
             do {

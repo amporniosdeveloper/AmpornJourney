@@ -5,6 +5,7 @@
 //  Created by Amporn Sonthi on 14/7/2569 BE.
 //
 import SwiftUI
+import SwiftData
 
 struct LoginView: View {
     // @Bindable รับ ViewModel จาก RootView (ไม่สร้างใหม่!)
@@ -12,6 +13,7 @@ struct LoginView: View {
     // @State สำหรับ UI-only state (ไม่ใช่ business logic)
     @State private var showForgotPassword = false
     @State private var showSignUp = false
+    @State private var themeStore = ThemeStore.shared
     @Environment(\.modelContext) private var modelContext
     
     var body: some View {
@@ -21,10 +23,10 @@ struct LoginView: View {
                     VStack(alignment: .center, spacing: AppTheme.Spacing.section) {
                         // MARK: - Header
                         VStack(alignment: .center, spacing: 8) {
-                            Text("🛫 Welcome to Travel 🌍")
+                            Text(themeStore.text(.loginWelcomeTitle))
                                 .font(AppTheme.Typography.title)
                                 .foregroundStyle(AppTheme.Colors.textPrimary)
-                            Text("Login to continue your journey.")
+                            Text(themeStore.text(.loginWelcomeSubtitle))
                                 .font(AppTheme.Typography.subtitle)
                                 .foregroundStyle(AppTheme.Colors.textSecondary)
                         }
@@ -39,23 +41,24 @@ struct LoginView: View {
                         }
                         // MARK: - Social Login
                         VStack(alignment: .center, spacing: AppTheme.Spacing.field) {
-                            SocialLoginButton(provider: .google) {
-                                Task {
-                                    await authViewModel.loginWithGoogle(context: modelContext)
-                                }
+                            SocialLoginButton(
+                                title: themeStore.text(.authContinueGoogle),
+                                iconName: "g.circle.fill"
+                            ) {
+                                Task { await authViewModel.loginWithGoogle(context: modelContext) }
                             }
                         }
                         // MARK: - Divider
-                        DividerWithText(text: "or")
+                        DividerWithText(text: themeStore.text(.authOr))
                         // MARK: - Email / Password
                         VStack(spacing: AppTheme.Spacing.field) {
                             AuthTextField(
-                                placeholder: "Email",
+                                placeholder: themeStore.text(.authEmail),
                                 text: $authViewModel.email,
                                 keyboardType: .emailAddress
                             )
                             AuthTextField(
-                                placeholder: "Password",
+                                placeholder: themeStore.text(.authPassword),
                                 text: $authViewModel.password,
                                 isSecure: true
                             )
@@ -63,7 +66,9 @@ struct LoginView: View {
                         // MARK: - Forgot Password (ชิดขวา)
                         HStack {
                             Spacer()
-                            Button("Forgot password?") {
+                            Button(
+                                themeStore.text(.loginForgotPassword)
+                            ) {
                                 showForgotPassword = true
                             }
                             .font(AppTheme.Typography.link)
@@ -71,7 +76,7 @@ struct LoginView: View {
                         }
                         // MARK: - Login Button
                         PrimaryButton(
-                            title: "Login",
+                            title: themeStore.text(.authLogin),
                             action: {
                                 Task {
                                     await authViewModel.loginWithEmail(context: modelContext)
@@ -79,16 +84,17 @@ struct LoginView: View {
                             },
                             isEnabled: authViewModel.canSubmitLogin
                         )
-                        .padding(.top, 8)
+            .padding(.top, 8)
                         // MARK: - Footer → Sign Up
                         HStack(spacing: 4) {
                             Spacer()
-                            Text("Don't have an account?")
+                            Text(themeStore.text(.loginNoAccount))
                                 .font(AppTheme.Typography.link)
                                 .foregroundStyle(AppTheme.Colors.textSecondary)
-                            Button("Sign up") {
-                                showSignUp = true
-                            }
+                            Button(
+                                themeStore.text(.loginSignUpLink)) {
+                                    showSignUp = true
+                                }
                             .font(AppTheme.Typography.link)
                             .foregroundStyle(AppTheme.Colors.accent)
                             Spacer()
@@ -115,32 +121,6 @@ struct LoginView: View {
             }
         }
     }
-    
-    // #region agent log
-//    private func agentDebugLog(
-//        hypothesisId: String,
-//        location: String,
-//        message: String,
-//        data: [String: Any]
-//    ) {
-//        let payload: [String: Any] = [
-//            "sessionId": "4eb246",
-//            "runId": "pre-fix",
-//            "hypothesisId": hypothesisId,
-//            "location": location,
-//            "message": message,
-//            "timestamp": Int(Date().timeIntervalSince1970 * 1000),
-//            "data": data
-//        ]
-//        guard let json = try? JSONSerialization.data(withJSONObject: payload) else { return }
-//        var request = URLRequest(url: URL(string: "http://127.0.0.1:7436/ingest/233c1c88-35ed-48db-b2c9-49ded78fb8aa")!)
-//        request.httpMethod = "POST"
-//        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-//        request.setValue("4eb246", forHTTPHeaderField: "X-Debug-Session-Id")
-//        request.httpBody = json
-//        URLSession.shared.dataTask(with: request).resume()
-//    }
-//    // #endregion
 }
 
 #Preview {

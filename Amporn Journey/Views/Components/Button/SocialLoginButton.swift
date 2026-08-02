@@ -6,34 +6,18 @@
 //
 import SwiftUI
 
-enum SocialProvider {
-    case google
-    
-    var title: String {
-        switch self {
-        case .google: return "Continue with Google"
-        }
-    }
-    
-    var iconName: String {
-        switch self {
-        case .google: return "g.circle.fill"
-        }
-    }
-}
-
 struct SocialLoginButton: View {
-    let provider: SocialProvider
+    let title: String
+    let iconName: String
     let action: () -> Void
-    
+
     var body: some View {
         Button(action: action) {
             HStack(spacing: 8) {
-                Image(systemName: provider.iconName)
+                Image(systemName: iconName)
                     .font(.system(size: 20))
                     .foregroundStyle(AppTheme.Colors.textPrimary)
-
-                Text(provider.title)
+                Text(title)
                     .font(AppTheme.Typography.body)
                     .foregroundStyle(AppTheme.Colors.textPrimary)
             }

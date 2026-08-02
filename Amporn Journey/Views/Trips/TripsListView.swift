@@ -9,17 +9,18 @@ import SwiftUI
 struct TripsListView: View {
     @Bindable var viewModel: TripsViewModel
     var onSelectTrip: (TripListItem) -> Void = { _ in }
+    @State private var themeStore = ThemeStore.shared
 
     var body: some View {
         VStack(spacing: 0) {
             if viewModel.filteredTrips.isEmpty {
                 ContentUnavailableView(
-                    "No Trips",
+                    themeStore.text(.emptyTripsTitle),
                     systemImage: "suitcase",
                     description: Text(
                         viewModel.showFavoritesOnly
-                            ? "No favorites yet."
-                            : "Add a trip with the + button."
+                            ? themeStore.text(.emptyTripsFavorites)
+                            : themeStore.text(.emptyTripsSubtitle)
                     )
                 )
                 .frame(maxHeight: .infinity)

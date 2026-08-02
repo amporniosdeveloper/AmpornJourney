@@ -10,6 +10,7 @@ import PhotosUI
 struct EditProfileForm: View {
     @Bindable var viewModel: ProfileViewModel
     @State private var pickerItem: PhotosPickerItem?
+    @State private var themeStore = ThemeStore.shared
 
     var body: some View {
         VStack(spacing: AppTheme.Spacing.field) {
@@ -24,16 +25,25 @@ struct EditProfileForm: View {
             .onChange(of: pickerItem) { _, item in
                 Task { await loadAvatar(from: item) }
             }
-            labeled("Name") {
-                FormTextField(placeholder: "Name", text: $viewModel.draftName)
+            labeled(themeStore.text(.authName)) {
+                FormTextField(
+                    placeholder: themeStore.text(.authName),
+                    text: $viewModel.draftName
+                )
             }
-            labeled("Email") {
-                FormTextField(placeholder: "Email", text: $viewModel.draftEmail)
+            labeled(themeStore.text(.authEmail)) {
+                FormTextField(
+                    placeholder: themeStore.text(.authEmail),
+                    text: $viewModel.draftEmail
+                )
             }
-            labeled("Bio") {
-                FormTextField(placeholder: "Bio", text: $viewModel.draftBio)
+            labeled(themeStore.text(.profileBio)) {
+                FormTextField(
+                    placeholder: themeStore.text(.profileBio),
+                    text: $viewModel.draftBio
+                )
             }
-            labeled("Member Since") {
+            labeled(themeStore.text(.profileMemberSince)) {
                 Text(AppDateFormat.monthYear(viewModel.memberSince))
                     .font(AppTheme.Typography.body)
                     .foregroundStyle(AppTheme.Colors.textSecondary)
@@ -47,7 +57,7 @@ struct EditProfileForm: View {
                             .stroke(AppTheme.Colors.fieldBorder, lineWidth: 1)
                     )
             }
-            labeled("Date of Birth") {
+            labeled(themeStore.text(.profileDateOfBirth)) {
                 DatePicker(
                     "",
                     selection: $viewModel.draftDateOfBirth,

@@ -8,6 +8,7 @@ import SwiftUI
 
 struct TermsPrivacyView: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var themeStore = ThemeStore.shared
 
     var body: some View {
         VStack(spacing: 0) {

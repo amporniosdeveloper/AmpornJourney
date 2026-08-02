@@ -143,13 +143,13 @@ final class NewTripWizardViewModel {
     private func validationMessage(for step: NewTripStep) -> String {
         switch step {
         case .photos:
-            return "Please add at least one photo."
+            return ThemeStore.shared.text(.errorAddPhoto)
         case .info:
-            return "Please enter title and country."
+            return ThemeStore.shared.text(.errorTitleCountry)
         case .location:
-            return "Please select a location on the map."
+            return ThemeStore.shared.text(.errorSelectLocation)
         case .review:
-            return "Cannot save incomplete trip."
+            return ThemeStore.shared.text(.errorDraftIncomplete)
         }
     }
 }

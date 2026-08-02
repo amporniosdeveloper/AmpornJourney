@@ -188,7 +188,7 @@ using the existing AppLanguage preference (not just a label toggle).
 
 [X] Task 10.1: Localization foundation (String Catalog or shared strings + AppLanguage)
 [X] Task 10.2: Wire Settings language toggle → refresh UI copy
-[ ] Task 10.3: Localize Auth screens (Login / Sign Up / Forgot Password)
-[ ] Task 10.4: Localize main tabs (Trips / Diary / Profile / Settings)
-[ ] Task 10.5: Localize common errors / empty states (MVP set)
+[X] Task 10.3: Localize Auth screens (Login / Sign Up / Forgot Password)
+[X] Task 10.4: Localize main tabs (Trips / Diary / Profile / Settings)
+[X] Task 10.5: Localize common errors / empty states (MVP set)
 

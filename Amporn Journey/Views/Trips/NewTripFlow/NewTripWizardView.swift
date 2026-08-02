@@ -13,19 +13,25 @@ struct NewTripWizardView: View {
     @State private var wizard = NewTripWizardViewModel()
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
-
+    @State private var themeStore = ThemeStore.shared
+    
     var body: some View {
         NavigationStack {
             VStack(spacing: AppTheme.Spacing.section) {
                 ProgressView(value: wizard.progress)
                     .tint(AppTheme.Colors.accent)
                     .padding(.horizontal)
-                Text(wizard.currentStep.title)
+                Text(wizard.currentStep.title(for: themeStore.selectedLanguage))
                     .font(AppTheme.Typography.title)
                     .foregroundStyle(AppTheme.Colors.textPrimary)
-                Text("Step \(wizard.currentStep.rawValue + 1) of 4")
-                    .font(AppTheme.Typography.subtitle)
-                    .foregroundStyle(AppTheme.Colors.textSecondary)
+                Text(
+                    String(
+                        format: themeStore.text(.newTripStepOf),
+                        wizard.currentStep.rawValue + 1, 4
+                    )
+                )
+                .font(AppTheme.Typography.subtitle)
+                .foregroundStyle(AppTheme.Colors.textSecondary)
                 if let error = wizard.stepErrorMessage {
                     Text(error)
                         .font(.footnote)
@@ -39,7 +45,7 @@ struct NewTripWizardView: View {
                 }
                 HStack(spacing: 12) {
                     if !wizard.currentStep.isFirst {
-                        Button("Back") { wizard.goBack() }
+                        Button(themeStore.text(.commonBack)) { wizard.goBack() }
                             .font(AppTheme.Typography.button)
                             .frame(maxWidth: .infinity)
                             .frame(height: AppTheme.Spacing.buttonHeight)
@@ -50,22 +56,22 @@ struct NewTripWizardView: View {
                             )
                     }
                     PrimaryButton(
-                        title: wizard.currentStep.primaryButtonTitle,
+                        title: wizard.currentStep.primaryButtonTitle(for: themeStore.selectedLanguage),
                         action: primaryAction,
                         isEnabled: wizard.currentStep == .review
-                            ? wizard.canSave
-                            : wizard.canGoNext
+                        ? wizard.canSave
+                        : wizard.canGoNext
                     )
                 }
                 .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
             }
             .padding(.top, 16)
             .background(AppTheme.Colors.background.ignoresSafeArea())
-            .navigationTitle("New Trip")
+            .navigationTitle(themeStore.text(.newTripTitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Cancel") {
+                    Button(themeStore.text(.commonCancel)) {
                         wizard.cancel()
                         dismiss()
                     }
@@ -74,7 +80,7 @@ struct NewTripWizardView: View {
             }
         }
     }
-
+    
     @ViewBuilder
     private var stepContent: some View {
         switch wizard.currentStep {
@@ -93,19 +99,11 @@ struct NewTripWizardView: View {
                 .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
         }
     }
-
+    
     private func primaryAction() {
         if wizard.currentStep == .review {
             guard let sessionUserID, !sessionUserID.isEmpty else {
-                wizard.presentCommitError(
-                    NSError(
-                        domain: "Auth",
-                        code: 1,
-                        userInfo: [
-                            NSLocalizedDescriptionKey: "No signed-in user."
-                        ]
-                    )
-                )
+                wizard.stepErrorMessage = ThemeStore.shared.text(.errorNoSignedInUser)
                 return
             }
             do {

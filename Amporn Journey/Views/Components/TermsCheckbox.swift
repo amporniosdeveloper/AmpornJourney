@@ -9,9 +9,11 @@ import SwiftUI
 struct TermsCheckbox: View {
     // Binding = ติ๊กแล้วค่าไปที่ ViewModel ทันที
     @Binding var isAgreed: Bool
+    var agreePrefix: String
+    var termsLinkTitle: String
     // แยก action ออกจาก UI — ทีหลังเปิด Safari / in-app WebView ได้
     var onTermsTapped: () -> Void = {}
-
+    
     var body: some View {
         HStack(alignment: .center, spacing: 6) {
             // ปุ่ม checkbox — ไม่ใช้ Toggle เพราะ design เป็นกล่องติ๊ก ไม่ใช่สวิตช์
@@ -22,8 +24,8 @@ struct TermsCheckbox: View {
                     .font(.system(size: 22))
                     .foregroundStyle(
                         isAgreed
-                            ? AppTheme.Colors.accent
-                            : AppTheme.Colors.fieldBorder
+                        ? AppTheme.Colors.accent
+                        : AppTheme.Colors.fieldBorder
                     )
             }
             .buttonStyle(.plain) // ไม่ให้มีเอฟเฟกต์ปุ่มระบบ
@@ -32,19 +34,14 @@ struct TermsCheckbox: View {
             termsText
         }
     }
-
+    
     private var termsText: some View {
         // ใช้ ViewThatFits / Wrap ด้วย Text + Button ในบรรทัดเดียว
         // วิธีที่อ่านง่ายและ production-friendly: Text + Button ติดกัน
         VStack(alignment: .leading, spacing: 0) {
-            // บรรทัดเดียว: I agree to the [Terms] and [Privacy]
             HStack(alignment: .center, spacing: 2) {
-                Text("I agree to the")
-                    .font(AppTheme.Typography.link)
-                    .foregroundStyle(AppTheme.Colors.textSecondary)
-                Button("Terms Conditions and Privacy Policy") {
-                    onTermsTapped()
-                }
+                Text(agreePrefix)
+                Button(termsLinkTitle) { onTermsTapped() }
                 .font(AppTheme.Typography.link)
                 .foregroundStyle(AppTheme.Colors.accent)
                 .buttonStyle(.plain)
@@ -55,7 +52,9 @@ struct TermsCheckbox: View {
 
 #Preview {
     @Previewable @State var agreed = false
-    TermsCheckbox(isAgreed: $agreed)
-        .padding()
-        .background(AppTheme.Colors.background)
+    TermsCheckbox(
+        isAgreed: $agreed,
+        agreePrefix: "I agree to the",
+        termsLinkTitle: "Terms Conditions and Privacy Policy"
+    )
 }

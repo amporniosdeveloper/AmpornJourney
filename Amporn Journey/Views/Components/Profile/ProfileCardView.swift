@@ -14,6 +14,7 @@ struct ProfileCardView: View {
     let dateOfBirth: Date
     let avatarData: Data?
     var onEditTap: () -> Void
+    @State private var themeStore = ThemeStore.shared
 
     var body: some View {
         VStack(spacing: 16) {
@@ -26,7 +27,7 @@ struct ProfileCardView: View {
                         .foregroundStyle(AppTheme.Colors.textSecondary)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel("Edit Profile")
+                .accessibilityLabel(themeStore.text(.profileEditA11y))
             }
             ProfileAvatarView(data: avatarData, size: 120)
             Text(name)
@@ -37,13 +38,13 @@ struct ProfileCardView: View {
                 .foregroundStyle(AppTheme.Colors.textSecondary)
                 .multilineTextAlignment(.center)
             VStack(spacing: 0) {
-                ProfileInfoRow(title: "Email", value: email)
+                ProfileInfoRow(title: themeStore.text(.profileEmail), value: email)
                 ProfileInfoRow(
-                    title: "Member Since",
+                    title: themeStore.text(.profileMemberSince),
                     value: AppDateFormat.monthYear(memberSince)
                 )
                 ProfileInfoRow(
-                    title: "Date of Birth",
+                    title: themeStore.text(.profileDateOfBirth),
                     value: AppDateFormat.dayMonthYear(dateOfBirth),
                     showsDivider: false
                 )

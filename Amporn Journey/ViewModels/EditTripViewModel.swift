@@ -39,7 +39,7 @@ final class EditTripViewModel {
     func save(using tripRepository: TripRepository) {
         errorMessage = nil
         guard canSave else {
-            errorMessage = "Please enter a title and country."
+            errorMessage = ThemeStore.shared.text(.errorTitleCountry)
             return
         }
         do {

@@ -7,8 +7,14 @@
 import Foundation
 
 enum DiaryFilter: String, CaseIterable, Identifiable {
-    case all = "All"
-    case favorites = "Favorites"
-
+    case all
+    case favorites
     var id: String { rawValue }
+
+    func title(for language: AppLanguage) -> String {
+        switch self {
+        case .all: return AppStrings.string(.diaryFilterAll, language: language)
+        case .favorites: return AppStrings.string(.diaryFilterFavorites, language: language)
+        }
+    }
 }

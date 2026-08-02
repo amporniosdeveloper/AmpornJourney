@@ -20,12 +20,14 @@ enum FirebaseAuthServiceError: LocalizedError {
 }
 
 struct FirebaseAuthService {
+    private var language: AppLanguage { ThemeStore.shared.selectedLanguage }
+
     func signIn(email: String, password: String) async throws -> AuthIdentity {
         do {
             let result = try await Auth.auth().signIn(withEmail: email, password: password)
             return makeIdentity(from: result.user, displayName: result.user.displayName)
         } catch {
-            throw FirebaseAuthServiceError.underlying(friendlyMessage(for: error))
+            throw FirebaseAuthServiceError.underlying(localizedMessage(for: error))
         }
     }
     
@@ -52,7 +54,7 @@ struct FirebaseAuthService {
                 displayName: profileName ?? authResult.user.displayName
             )
         } catch {
-            throw FirebaseAuthServiceError.underlying(friendlyMessage(for: error))
+            throw FirebaseAuthServiceError.underlying(localizedMessage(for: error))
         }
     }
 
@@ -64,7 +66,7 @@ struct FirebaseAuthService {
             try await change.commitChanges()
             return makeIdentity(from: result.user, displayName: displayName)
         } catch {
-            throw FirebaseAuthServiceError.underlying(friendlyMessage(for: error))
+            throw FirebaseAuthServiceError.underlying(localizedMessage(for: error))
         }
     }
 
@@ -80,23 +82,23 @@ struct FirebaseAuthService {
             displayName: displayName
         )
     }
-
-    private func friendlyMessage(for error: Error) -> String {
-        let nsError = error as NSError
-        guard let code = AuthErrorCode(rawValue: nsError.code) else {
+    
+    private func localizedMessage(for error: Error) -> String {
+        let firebaseError = error as NSError
+        guard let code = AuthErrorCode(rawValue: firebaseError.code) else {
             return error.localizedDescription
         }
         switch code {
         case .wrongPassword, .invalidCredential, .userNotFound:
-            return "Invalid email or password."
+            return AppStrings.string(.errorInvalidEmailOrPassword, language: language)
         case .emailAlreadyInUse:
-            return "This email is already registered."
+            return AppStrings.string(.errorEmailAlreadyInUse, language: language)
         case .weakPassword:
-            return "Password must be at least 6 characters."
+            return AppStrings.string(.errorPasswordTooShort, language: language)
         case .invalidEmail:
-            return "Please enter a valid email address."
+            return AppStrings.string(.errorInvalidEmail, language: language)
         case .networkError:
-            return "Network error. Please try again."
+            return AppStrings.string(.errorNetwork, language: language)
         default:
             return error.localizedDescription
         }
@@ -106,7 +108,7 @@ struct FirebaseAuthService {
         do {
             try await Auth.auth().sendPasswordReset(withEmail: email)
         } catch {
-            throw FirebaseAuthServiceError.underlying(friendlyMessage(for: error))
+            throw FirebaseAuthServiceError.underlying(localizedMessage(for: error))
         }
     }
 }

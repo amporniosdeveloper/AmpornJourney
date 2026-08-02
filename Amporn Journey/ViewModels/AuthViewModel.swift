@@ -62,7 +62,7 @@ final class AuthViewModel {
             let sessionID = user.authUID ?? user.email
             bindSession(userID: sessionID, profileComplete: user.isProfileComplete)
         } catch {
-            errorMessage = "Could not start session."
+            errorMessage = ThemeStore.shared.text(.errorCouldNotStartSession)
             clearSession()
         }
     }
@@ -78,7 +78,7 @@ final class AuthViewModel {
             .flatMap(\.windows)
             .first(where: \.isKeyWindow)?
             .rootViewController else {
-            errorMessage = "Unable to present Google Sign-In."
+            errorMessage = ThemeStore.shared.text(.errorGooglePresent)
             return
         }
 
@@ -100,11 +100,11 @@ final class AuthViewModel {
     func loginWithEmail(context: ModelContext) async {
         errorMessage = nil
         guard !email.isEmpty, !password.isEmpty else {
-            errorMessage = "Please fill in all fields."
+            errorMessage = ThemeStore.shared.text(.errorFillAllFields)
             return
         }
         guard isEmailValid else {
-            errorMessage = "Please enter a valid email address."
+            errorMessage = ThemeStore.shared.text(.errorInvalidEmail)
             return
         }
         
@@ -127,23 +127,23 @@ final class AuthViewModel {
               !email.isEmpty,
               !password.isEmpty,
               !confirmPassword.isEmpty else {
-            errorMessage = "Please fill in all fields."
+            errorMessage = ThemeStore.shared.text(.errorFillAllFields)
             return
         }
         guard isEmailValid else {
-            errorMessage = "Please enter a valid email address."
+            errorMessage = ThemeStore.shared.text(.errorInvalidEmail)
             return
         }
         guard password.count >= 6 else {
-            errorMessage = "Password must be at least 6 characters."
+            errorMessage = ThemeStore.shared.text(.errorPasswordTooShort)
             return
         }
         guard password == confirmPassword else {
-            errorMessage = "Passwords do not match."
+            errorMessage = ThemeStore.shared.text(.errorPasswordsDoNotMatch)
             return
         }
         guard agreedToTerms else {
-            errorMessage = "Please agree to the Terms and Privacy Policy."
+            errorMessage = ThemeStore.shared.text(.errorAgreeTerms)
             return
         }
         

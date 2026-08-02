@@ -14,6 +14,7 @@ struct EditProfileView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
     @Bindable var viewModel: ProfileViewModel
+    @State private var themeStore = ThemeStore.shared
     
     var body: some View {
         ScrollView {
@@ -25,7 +26,9 @@ struct EditProfileView: View {
                 }
                 EditProfileForm(viewModel: viewModel)
                 PrimaryButton(
-                    title: mode == .complete ? "Save & Continue" : "Save",
+                    title: mode == .complete
+                    ? themeStore.text(.profileSaveContinue)
+                    : themeStore.text(.profileSave),
                     action: save,
                     isEnabled: viewModel.canSave(mode: mode)
                 )
@@ -34,23 +37,36 @@ struct EditProfileView: View {
             .padding(.vertical, 20)
         }
         .background(AppTheme.Colors.background.ignoresSafeArea())
-        .navigationTitle(mode.navigationTitle)
+        .navigationTitle(mode.navigationTitle(for: themeStore.selectedLanguage))
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 if mode == .edit {
-                    Button("Cancel") { dismiss() }
-                        .foregroundStyle(AppTheme.Colors.textPrimary)
+                    Button(
+                        themeStore.text(.commonCancel)
+                    ) {
+                        dismiss()
+                    }
+                    .foregroundStyle(AppTheme.Colors.textPrimary)
                 } else {
-                    Button("Log out") { authViewModel?.logout() }
-                        .foregroundStyle(AppTheme.Colors.accent)
+                    Button(
+                        themeStore.text(.profileLogOut)
+                    ) {
+                        authViewModel?.logout()
+                    }
+                    .foregroundStyle(AppTheme.Colors.accent)
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {
-                Button(mode == .complete ? "Done" : "Save", action: save)
-                    .foregroundStyle(AppTheme.Colors.accent)
-                    .disabled(!viewModel.canSave(mode: mode))
+                Button(
+                    mode == .complete
+                    ? themeStore.text(.profileDone)
+                    : themeStore.text(.profileSave),
+                    action: save
+                )
+                .foregroundStyle(AppTheme.Colors.accent)
+                .disabled(!viewModel.canSave(mode: mode))
             }
         }
     }

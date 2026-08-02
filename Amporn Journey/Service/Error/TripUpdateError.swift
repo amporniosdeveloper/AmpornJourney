@@ -12,13 +12,14 @@ enum TripUpdateError: LocalizedError {
     case notFound
     
     var errorDescription: String? {
+        let language = ThemeStore.shared.selectedLanguage
         switch self {
         case .incomplete:
-            return "Draft is incomplete."
+            return AppStrings.string(.errorDraftIncomplete, language: language)
         case .wrongStep:
-            return "Please finish all steps before saving."
+            return AppStrings.string(.errorWrongStep, language: language)
         case .notFound:
-            return "Trip not found."
+            return AppStrings.string(.errorTripNotFound, language: language)
         }
     }
 }

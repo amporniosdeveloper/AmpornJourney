@@ -12,6 +12,7 @@ struct ProfileView: View {
     @Bindable var authViewModel: AuthViewModel
     @State private var viewModel = ProfileViewModel()
     @State private var showEdit = false
+    @State private var themeStore = ThemeStore.shared
     
     var body: some View {
         NavigationStack {
@@ -38,7 +39,7 @@ struct ProfileView: View {
                 .padding(.vertical, 20)
             }
             .background(AppTheme.Colors.background.ignoresSafeArea())
-            .navigationTitle("Profile")
+            .navigationTitle(themeStore.text(.profileTitle))
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(isPresented: $showEdit) {
                 EditProfileView(

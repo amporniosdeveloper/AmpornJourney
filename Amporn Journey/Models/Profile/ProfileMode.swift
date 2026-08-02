@@ -10,10 +10,10 @@ enum ProfileMode {
     case complete
     case edit
 
-    var navigationTitle: String {
+    func navigationTitle(for language: AppLanguage) -> String {
         switch self {
-        case .complete: return "Complete Profile"
-        case .edit: return "Edit Profile"
+        case .complete: return AppStrings.string(.profileCompleteTitle, language: language)
+        case .edit: return AppStrings.string(.profileEditTitle, language: language)
         }
     }
 }

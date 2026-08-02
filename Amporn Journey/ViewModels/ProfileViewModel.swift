@@ -40,12 +40,12 @@ final class ProfileViewModel {
     func load(sessionUserID: String?, using repository: UserRepository) {
         errorMessage = nil
         guard let sessionUserID, !sessionUserID.isEmpty else {
-            errorMessage = "No signed-in user."
+            errorMessage = ThemeStore.shared.text(.errorNoSignedInUser)
             return
         }
         do {
             guard let user = try repository.fetchBySessionID(sessionUserID) else {
-                errorMessage = "User profile not found."
+                errorMessage = ThemeStore.shared.text(.errorUserNotFound)
                 return
             }
             apply(from: user)
@@ -67,17 +67,17 @@ final class ProfileViewModel {
         errorMessage = nil
         guard canSave(mode: mode) else {
             errorMessage = mode == .complete
-            ? "Please enter name, email, and date of birth."
-            : "Please enter a valid name and email."
+                ? ThemeStore.shared.text(.errorCompleteProfileFields)
+                : ThemeStore.shared.text(.errorEditProfileFields)
             return
         }
         guard let sessionUserID, !sessionUserID.isEmpty else {
-            errorMessage = "No signed-in user."
+            errorMessage = ThemeStore.shared.text(.errorNoSignedInUser)
             return
         }
         do {
             guard let user = try repository.fetchBySessionID(sessionUserID) else {
-                errorMessage = "User profile not found."
+                errorMessage = ThemeStore.shared.text(.errorUserNotFound)
                 return
             }
             user.name = draftName.trimmingCharacters(in: .whitespacesAndNewlines)

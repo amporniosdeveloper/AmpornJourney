@@ -14,26 +14,26 @@ struct TripsHomeView: View {
     @State private var selectedTrip: TripListItem?
     @Environment(\.modelContext) private var modelContext
     @Bindable var authViewModel: AuthViewModel
-
-    private enum TripsCanvasMode: String, CaseIterable {
-        case list = "List"
-        case map = "Map"
+    @State private var themeStore = ThemeStore.shared
+    
+    private enum TripsCanvasMode: CaseIterable {
+        case list, map
     }
-
+    
     var body: some View {
         NavigationStack {
             ZStack(alignment: .bottomTrailing) {
                 VStack(spacing: AppTheme.Spacing.section) {
                     Picker("Canvas", selection: $canvasMode) {
                         ForEach(TripsCanvasMode.allCases, id: \.self) { mode in
-                            Text(mode.rawValue).tag(mode)
+                            Text(mode == .list ? themeStore.text(.tripsList) : themeStore.text(.tripsMap))
                         }
                     }
                     .pickerStyle(.segmented)
                     .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
-
+                    
                     if tripsViewModel.isSearchVisible {
-                        TextField("Search trips", text: $tripsViewModel.searchText)
+                        TextField(themeStore.text(.tripsSearchPlaceholder), text: $tripsViewModel.searchText)
                             .textFieldStyle(.plain)
                             .padding(12)
                             .background(AppTheme.Colors.fieldBackground)
@@ -77,7 +77,11 @@ struct TripsHomeView: View {
                 }
             }
             .background(AppTheme.Colors.background.ignoresSafeArea())
-            .navigationTitle(canvasMode == .map ? "Map" : "Trips")
+            .navigationTitle(
+                canvasMode == .map
+                ? themeStore.text(.tripsMapTitle)
+                : themeStore.text(.tripsTitle)
+            )
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -111,13 +115,13 @@ struct TripsHomeView: View {
             }
             .navigationDestination(item: $selectedTrip) { trip in
                 TripDetailView(
-                      item: trip,
-                      viewModel: tripsViewModel,
-                      onDeleted: {
-                          selectedTrip = nil
-                      },
-                      sessionUserID: authViewModel.currentUserID
-                  )
+                    item: trip,
+                    viewModel: tripsViewModel,
+                    onDeleted: {
+                        selectedTrip = nil
+                    },
+                    sessionUserID: authViewModel.currentUserID
+                )
             }
         }
     }
