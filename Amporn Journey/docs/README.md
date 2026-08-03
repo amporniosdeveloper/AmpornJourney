@@ -84,31 +84,45 @@ AmpornJourney follows the **MVVM (Model–View–ViewModel)** architecture to se
 ```
 
 # 📁 Project Structure
-
-AmpornJourney/
-├── .swiftlint.yml
+Amporn Journey/
 ├── LICENSE
 ├── Amporn Journey.xcodeproj/
 ├── Amporn JourneyTests/
 │   └── DataLayerTests.swift
 │
-└── Amporn Journey/
+└── Amporn Journey/                          ← app target
+    ├── Amporn-Journey-Info.plist
     ├── Assets.xcassets/
+    │   ├── AccentColor.colorset/
+    │   └── AppIcon.appiconset/
+    │
+    ├── docs/
+    │   ├── README.md
+    │   ├── LEARNING_TRACK.md
+    │   ├── NAVIGATION.md
+    │   ├── PROJECT_BRIEF.md
+    │   └── design/                          ← UI reference images
     │
     ├── Models/
-    │   ├── User.swift
-    │   ├── Trip.swift
-    │   ├── Trip+ListItem.swift
-    │   ├── DiaryEntry.swift
-    │   ├── DiaryFilter.swift
-    │   ├── DiaryMonthSection.swift
-    │   ├── DiaryViewModel..swift
-    │   ├── EditTripDraft.swift
-    │   ├── NewTripDraft.swift
-    │   ├── NewTripStep.swift
-    │   └── Preferences/
-    │       ├── AppLanguage.swift
-    │       └── AppThemeID.swift
+    │   ├── Diary/
+    │   │   ├── DiaryEntry.swift
+    │   │   ├── DiaryFilter.swift
+    │   │   ├── DiaryMonthSection.swift
+    │   │   └── DiaryViewModel.swift    
+    │   ├── Preferences/
+    │   │   ├── AppLanguage.swift
+    │   │   └── AppThemeID.swift
+    │   ├── Profile/
+    │   │   └── ProfileMode.swift
+    │   ├── Trip/
+    │   │   ├── Trip.swift
+    │   │   ├── Trip+ListItem.swift
+    │   │   ├── NewTripDraft.swift
+    │   │   ├── NewTripStep.swift
+    │   │   └── EditTripDraft.swift
+    │   └── User+Auth/
+    │       ├── User.swift
+    │       └── AuthIdentity.swift
     │
     ├── ViewModels/
     │   ├── AuthViewModel.swift
@@ -119,32 +133,14 @@ AmpornJourney/
     │   └── SettingsViewModel.swift
     │
     ├── Views/
+    │   ├── Navigation/
+    │   │   ├── RootView.swift
+    │   │   └── MainTabView.swift
     │   ├── Auth/
     │   │   ├── LoginView.swift
     │   │   ├── SignUpView.swift
-    │   │   └── ForgotPasswordView.swift
-    │   ├── Components/
-    │   │   ├── TermsCheckbox.swift
-    │   │   ├── Button/
-    │   │   │   ├── PrimaryButton.swift
-    │   │   │   └── SocialLoginButton.swift
-    │   │   ├── TextField/
-    │   │   │   ├── AuthTextField.swift
-    │   │   │   ├── FormTextField.swift
-    │   │   │   ├── FormTextEditor.swift
-    │   │   │   └── DividerWithText.swift
-    │   │   ├── Trip/
-    │   │   │   ├── TripCard.swift
-    │   │   │   ├── TripMapPin.swift
-    │   │   │   └── TripThumbnailView.swift
-    │   │   ├── Profile/
-    │   │   │   ├── ProfileAvatarView.swift
-    │   │   │   ├── ProfileCardView.swift
-    │   │   │   ├── ProfileInfoRow.swift
-    │   │   │   └── EditProfileForm.swift
-    │   │   └── Setting/
-    │   │       ├── SettingsRow.swift
-    │   │       └── SettingsSectionCard.swift
+    │   │   ├── ForgotPasswordView.swift
+    │   │   └── TermsPrivacyView.swift
     │   ├── Trips/
     │   │   ├── TripHomeView.swift
     │   │   ├── TripsListView.swift
@@ -168,50 +164,61 @@ AmpornJourney/
     │   │   └── EditProfileView.swift
     │   ├── Settings/
     │   │   └── SettingsView.swift
-    │   └── Navigation/
-    │       ├── RootView.swift
-    │       └── MainTabView.swift
+    │   └── Components/
+    │       ├── TermsCheckbox.swift
+    │       ├── Button/
+    │       │   ├── PrimaryButton.swift
+    │       │   └── SocialLoginButton.swift
+    │       ├── TextField/
+    │       │   ├── AuthTextField.swift
+    │       │   ├── FormTextField.swift
+    │       │   ├── FormTextEditor.swift
+    │       │   └── DividerWithText.swift
+    │       ├── Trip/
+    │       │   ├── TripCard.swift
+    │       │   ├── TripMapPin.swift
+    │       │   └── TripThumbnailView.swift
+    │       ├── Profile/
+    │       │   ├── ProfileCardView.swift
+    │       │   ├── ProfileAvatarView.swift
+    │       │   ├── ProfileInfoRow.swift
+    │       │   └── EditProfileForm.swift
+    │       └── Setting/
+    │           ├── SettingsRow.swift
+    │           └── SettingsSectionCard.swift
     │
-    ├── Repository/
-    │   ├── TripRepository.swift
-    │   ├── UserRepository.swift
-    │   ├── ThemeStore.swift
-    │   └── Error/
-    │       └── TripUpdateError.swift
+    ├── Service/
+    │   ├── Auth/
+    │   │   └── FirebaseAuthService.swift
+    │   ├── Error/
+    │   │   └── TripUpdateError.swift
+    │   └── Repository/
+    │       ├── UserRepository.swift
+    │       ├── TripRepository.swift
+    │       └── ThemeStore.swift
     │
-    ├── Resources/
-    │   ├── Amporn_JourneyApp.swift
-    │   ├── Formatting/
-    │   │   └── AppDateFormat.swift
-    │   ├── Utilities/
-    │   │   └── TransferableImageData.swift
-    │   └── Theme/
-    │       ├── AppTheme.swift
-    │       ├── AppTabBarAppearance.swift
-    │       ├── ThemeCatalog.swift
-    │       ├── ThemeOptionCard.swift
-    │       ├── ThemePalette.swift
-    │       ├── ThemePaletteSwatches.swift
-    │       └── ThemePickerView.swift
-    │
-    └── docs/
-        ├── README.md
-        ├── PROJECT_BRIEF.md
-        ├── LEARNING_TRACK.md
-        ├── NAVIGATION.md
-        └── design/
-            ├── 00-full-board.png
-            ├── 01-auth-login.png
-            ├── 02-auth-signup.png
-            ├── 03-trips-list.png
-            ├── 04-trip-map.png
-            ├── 05-new-trip-wizard.png
-            ├── 06-trip-detail.png
-            ├── 07-edit-trip.png
-            ├── 08-diary.png
-            ├── 09-profile.png
-            ├── 10-edit-profile.png
-            └── 11-setting.png
+    └── Resources/
+        ├── Amporn_JourneyApp.swift          ← @main
+        ├── GoogleService-Info.plist
+        ├── Formatting/
+        │   └── AppDateFormat.swift
+        ├── Localization/                   
+        │   ├── AppString.swift             
+        │   ├── AppStrings+Settings.swift
+        │   ├── AppStrings+Auth.swift
+        │   ├── AppStrings+TabsTrips.swift
+        │   ├── AppStrings+Empty.swift
+        │   └── AppStrings+Errors.swift
+        ├── Theme/
+        │   ├── AppTheme.swift
+        │   ├── AppTabBarAppearance.swift
+        │   ├── ThemeCatalog.swift
+        │   ├── ThemePalette.swift
+        │   ├── ThemePaletteSwatches.swift
+        │   ├── ThemeOptionCard.swift
+        │   └── ThemePickerView.swift
+        └── Utilities/
+            └── TransferableImageData.swift
 
 # 💡 Why this project?
 

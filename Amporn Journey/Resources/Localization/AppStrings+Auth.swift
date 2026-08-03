@@ -31,7 +31,7 @@ private enum AuthLanguage {
         .signUpAgreePrefix: ("ฉันยอมรับ", "I agree to the"),
         .signUpTermsLink: (
             "ข้อกำหนดและนโยบายความเป็นส่วนตัว",
-            "Terms Conditions and Privacy Policy"
+            "Terms Conditions,Privacy Policy"
         ),
 
         .forgotTitle: ("ลืมรหัสผ่าน", "Forgot Password"),

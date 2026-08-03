@@ -36,7 +36,7 @@ struct AmpornJourneyApp: App {
     
     var body: some Scene {
         WindowGroup {
-            RootView()
+            AppLaunchView()
                 .modelContainer(sharedModelContainer)
         }
     }

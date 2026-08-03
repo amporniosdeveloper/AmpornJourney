@@ -148,17 +148,6 @@ Goal:
 Replace mock auth logic with a two-layer system:
 - Firebase Authentication = identity (who signed in)
 - SwiftData = profile + trips per user (linked by authUID)
-So each login maps to one session and never shows another user’s data.
-
-What shipped in code (current):
-- Email/Password: Login (signIn) + Sign Up (createUser + Terms)
-- Google Sign-In via Firebase → shared post-auth pipeline
-- Forgot Password via Firebase sendPasswordReset (no session bind)
-- Shared pipeline: AuthIdentity → findOrCreate(authUID) → bind session
-  → Complete Profile (if needed) or MainTab
-- Profile: one EditProfile UI, modes Complete + Edit
-- Trips / Diary / Profile scoped to currentUserID
-- Logout clears session; passwords owned by Firebase (not used for login from SwiftData)
 
 Acceptance Criteria (interview version):
 - Firebase answers “is this person signed in?” for Email + Google
@@ -176,7 +165,7 @@ Checklist - Trello:
 [X] Task 9.5: Scope Trips / Diary / Profile to current user
 [X] Task 9.6: Firebase Email/Password (Login + Sign Up)
 [X] Task 9.7: Google Sign-In via Firebase
-[] Task 9.9: Forgot Password via Firebase sendPasswordReset
+[X] Task 9.9: Forgot Password via Firebase sendPasswordReset
  
  ******************************************************************************
      
