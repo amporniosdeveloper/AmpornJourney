@@ -3,7 +3,8 @@
 //  Amporn Journey
 //
 //  Created by Amporn Sonthi on 2/8/2569 BE.
-//import Foundation
+//
+import Foundation
 
 private enum MainUILanguage {
     static let pairs: [AppStrings.Key: (thai: String, english: String)] = [
@@ -43,6 +44,13 @@ private enum MainUILanguage {
         .newTripStepOf: ("ขั้นตอน %d จาก %d", "Step %d of %d"),
         .newTripAddPhotos: ("เพิ่มรูปภาพ", "Add Photos"),
         .newTripAddMore: ("เพิ่มอีก", "Add more"),
+        .newTripLocationSearchPlaceholder: (
+            "ค้นหาประเทศหรือสถานที่",
+            "Search country or place"
+        ),
+        .newTripLocationTapHint: ("แตะแผนที่เพื่อปักหมุด", "Tap the map to drop a pin"),
+        .newTripLocationFinding: ("กำลังค้นหาชื่อสถานที่...", "Finding place name..."),
+        .newTripLocationNoResults: ("ไม่พบผลลัพธ์", "No results found"),
 
         .editTripTitle: ("แก้ไขทริป", "Edit Trip"),
         .editTripSave: ("บันทึกการแก้ไข", "Save Changes"),

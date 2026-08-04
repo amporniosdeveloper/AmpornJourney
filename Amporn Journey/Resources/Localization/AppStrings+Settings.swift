@@ -3,7 +3,8 @@
 //  Amporn Journey
 //
 //  Created by Amporn Sonthi on 2/8/2569 BE.
-//import Foundation
+//
+import Foundation
 
 private enum SettingsLanguage {
     static let byKey: [AppStrings.Key: (thai: String, english: String)] = [

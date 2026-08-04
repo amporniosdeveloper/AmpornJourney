@@ -3,7 +3,8 @@
 //  Amporn Journey
 //
 //  Created by Amporn Sonthi on 2/8/2569 BE.
-//import Foundation
+//
+import Foundation
 
 private enum ErrorLanguage {
     static let pairs: [AppStrings.Key: (thai: String, english: String)] = [
@@ -59,6 +60,14 @@ private enum ErrorLanguage {
         .errorSelectLocation: (
             "กรุณาเลือกตำแหน่งบนแผนที่",
             "Please select a location on the map."
+        ),
+        .errorLocationGeocodeFailed: (
+            "ดึงชื่อสถานที่ไม่ได้ ใช้พิกัดแทน",
+            "Could not fetch place name. Using coordinates."
+        ),
+        .errorLocationSearchFailed: (
+            "ค้นหาสถานที่ไม่สำเร็จ กรุณาลองใหม่",
+            "Location search failed. Please try again."
         ),
         .errorDraftIncomplete: ("ข้อมูลยังไม่ครบ", "Draft is incomplete."),
         .errorWrongStep: (

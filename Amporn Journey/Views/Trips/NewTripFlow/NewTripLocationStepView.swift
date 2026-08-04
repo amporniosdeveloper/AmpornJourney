@@ -7,42 +7,164 @@
 import SwiftUI
 import MapKit
 
+private struct PlaceSearchResult: Identifiable {
+    let id = UUID()
+    let mapItem: MKMapItem
+
+    var title: String {
+        mapItem.name
+            ?? mapItem.placemark.locality
+            ?? mapItem.placemark.country
+            ?? "Place"
+    }
+
+    var subtitle: String {
+        let parts = [
+            mapItem.placemark.locality,
+            mapItem.placemark.administrativeArea,
+            mapItem.placemark.country
+        ]
+            .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+        var unique: [String] = []
+        for part in parts where unique.last != part {
+            unique.append(part)
+        }
+        return unique.joined(separator: ", ")
+    }
+}
+
 struct NewTripLocationStepView: View {
     @Bindable var wizard: NewTripWizardViewModel
+    @State private var themeStore = ThemeStore.shared
+    @State private var searchText = ""
+    @State private var searchResults: [PlaceSearchResult] = []
+    @State private var isSearching = false
     @State private var isGeocoding = false
-    @State private var geocodeError: String?
-    
+    @State private var locationError: String?
+    @FocusState private var isSearchFocused: Bool
+
     @State private var position: MapCameraPosition = .region(
         MKCoordinateRegion(
             center: CLLocationCoordinate2D(latitude: 35.3606, longitude: 138.7274),
             span: MKCoordinateSpan(latitudeDelta: 8, longitudeDelta: 8)
         )
     )
-    
+
     var body: some View {
-        ZStack(alignment: .bottom) {
-            mapLayer
-            VStack(spacing: 8) {
-                if isGeocoding {
-                    ProgressView("Finding place name...")
-                        .padding(10)
-                        .background(.ultraThinMaterial)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
-                }
-                if let geocodeError {
-                    Text(geocodeError)
-                        .font(.footnote)
-                        .foregroundStyle(.red)
-                        .padding(.horizontal)
-                }
-                locationCard
+        VStack(spacing: 10) {
+            searchBar
+
+            if !searchResults.isEmpty {
+                searchResultsList
             }
-            .padding(.horizontal, AppTheme.Spacing.screenHorizontal)
-            .padding(.bottom, 12)
+
+            ZStack(alignment: .bottom) {
+                mapLayer
+                VStack(spacing: 8) {
+                    if isGeocoding || isSearching {
+                        ProgressView(themeStore.text(.newTripLocationFinding))
+                            .padding(10)
+                            .background(.ultraThinMaterial)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                    }
+                    if let locationError {
+                        Text(locationError)
+                            .font(.footnote)
+                            .foregroundStyle(.red)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal)
+                    }
+                    locationCard
+                }
+                .padding(.horizontal, 12)
+                .padding(.bottom, 12)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
-    
+
+    // MARK: - Search
+
+    private var searchBar: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .foregroundStyle(AppTheme.Colors.textSecondary)
+
+            TextField(
+                themeStore.text(.newTripLocationSearchPlaceholder),
+                text: $searchText
+            )
+            .textInputAutocapitalization(.words)
+            .disableAutocorrection(true)
+            .focused($isSearchFocused)
+            .submitLabel(.search)
+            .onSubmit {
+                Task { await searchPlaces() }
+            }
+
+            if !searchText.isEmpty {
+                Button {
+                    searchText = ""
+                    searchResults = []
+                    locationError = nil
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(AppTheme.Colors.textSecondary)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .background(AppTheme.Colors.fieldBackground)
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.field))
+        .overlay(
+            RoundedRectangle(cornerRadius: AppTheme.Radius.field)
+                .stroke(AppTheme.Colors.fieldBorder, lineWidth: 1)
+        )
+        .padding(.horizontal, 4)
+    }
+
+    private var searchResultsList: some View {
+        ScrollView {
+            LazyVStack(alignment: .leading, spacing: 0) {
+                ForEach(searchResults) { result in
+                    Button {
+                        Task { await selectSearchResult(result) }
+                    } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(result.title)
+                                .font(AppTheme.Typography.body)
+                                .foregroundStyle(AppTheme.Colors.textPrimary)
+                            if !result.subtitle.isEmpty {
+                                Text(result.subtitle)
+                                    .font(AppTheme.Typography.subtitle)
+                                    .foregroundStyle(AppTheme.Colors.textSecondary)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 10)
+                    }
+                    .buttonStyle(.plain)
+
+                    Divider().padding(.leading, 12)
+                }
+            }
+        }
+        .frame(maxHeight: 160)
+        .background(AppTheme.Colors.fieldBackground)
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.field))
+        .overlay(
+            RoundedRectangle(cornerRadius: AppTheme.Radius.field)
+                .stroke(AppTheme.Colors.fieldBorder, lineWidth: 1)
+        )
+        .padding(.horizontal, 4)
+    }
+
     // MARK: - Map
+
     private var mapLayer: some View {
         MapReader { proxy in
             Map(position: $position, interactionModes: [.pan, .zoom]) {
@@ -62,25 +184,30 @@ struct NewTripLocationStepView: View {
             .mapStyle(.standard)
             .onTapGesture { screenPoint in
                 guard let coordinate = proxy.convert(screenPoint, from: .local) else { return }
-                Task {
-                    await selectCoordinate(coordinate)
-                }
+                searchResults = []
+                Task { await selectCoordinate(coordinate) }
             }
         }
     }
-    
+
     // MARK: - Bottom card
+
     private var locationCard: some View {
         HStack(alignment: .center, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(wizard.draft.title.isEmpty ? "New Trip" : wizard.draft.title)
-                    .font(AppTheme.Typography.button)
-                    .foregroundStyle(AppTheme.Colors.textPrimary)
-                    .lineLimit(1)
+                Text(
+                    wizard.draft.title.isEmpty
+                        ? themeStore.text(.newTripTitle)
+                        : wizard.draft.title
+                )
+                .font(AppTheme.Typography.button)
+                .foregroundStyle(AppTheme.Colors.textPrimary)
+                .lineLimit(1)
+
                 Text(
                     wizard.draft.locationName.isEmpty
-                    ? "Tap the map to drop a pin"
-                    : wizard.draft.locationName
+                        ? themeStore.text(.newTripLocationTapHint)
+                        : wizard.draft.locationName
                 )
                 .font(AppTheme.Typography.subtitle)
                 .foregroundStyle(AppTheme.Colors.textSecondary)
@@ -97,53 +224,130 @@ struct NewTripLocationStepView: View {
         .clipShape(RoundedRectangle(cornerRadius: AppTheme.Radius.button))
         .shadow(color: .black.opacity(0.12), radius: 6, y: 2)
     }
-    
+
+    // MARK: - Search action
+
+    @MainActor
+    private func searchPlaces() async {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else {
+            searchResults = []
+            return
+        }
+
+        locationError = nil
+        isSearching = true
+        defer { isSearching = false }
+
+        let request = MKLocalSearch.Request()
+        request.naturalLanguageQuery = query
+        request.resultTypes = [.address, .pointOfInterest]
+
+        do {
+            let response = try await MKLocalSearch(request: request).start()
+            let results = response.mapItems.prefix(5).map(PlaceSearchResult.init)
+            searchResults = Array(results)
+            if searchResults.isEmpty {
+                locationError = themeStore.text(.newTripLocationNoResults)
+            }
+        } catch {
+            searchResults = []
+            locationError = themeStore.text(.errorLocationSearchFailed)
+        }
+    }
+
+    @MainActor
+    private func selectSearchResult(_ result: PlaceSearchResult) async {
+        let coordinate = result.mapItem.placemark.coordinate
+        let name = [result.title, result.subtitle]
+            .filter { !$0.isEmpty }
+            .joined(separator: ", ")
+
+        applyLocation(
+            coordinate: coordinate,
+            name: name.isEmpty ? result.title : name,
+            country: result.mapItem.placemark.country,
+            spanDelta: 4
+        )
+        searchResults = []
+        searchText = result.title
+        isSearchFocused = false
+    }
+
     // MARK: - Select + reverse geocode
+
     @MainActor
     private func selectCoordinate(_ coordinate: CLLocationCoordinate2D) async {
-        geocodeError = nil
+        locationError = nil
         isGeocoding = true
         defer { isGeocoding = false }
-        
+
         let location = CLLocation(
             latitude: coordinate.latitude,
             longitude: coordinate.longitude
         )
         do {
             let placemarks = try await CLGeocoder().reverseGeocodeLocation(location)
-            let name = Self.placeName(from: placemarks.first) ?? String(
+            let placemark = placemarks.first
+            let name = Self.placeName(from: placemark) ?? String(
                 format: "%.4f, %.4f",
                 coordinate.latitude,
                 coordinate.longitude
             )
-            wizard.setLocation(
-                latitude: coordinate.latitude,
-                longitude: coordinate.longitude,
-                name: name
-            )
-            // เลื่อนกล้องไปที่พิน
-            position = .region(
-                MKCoordinateRegion(
-                    center: coordinate,
-                    span: MKCoordinateSpan(latitudeDelta: 0.35, longitudeDelta: 0.35)
-                )
+            applyLocation(
+                coordinate: coordinate,
+                name: name,
+                country: placemark?.country,
+                spanDelta: 0.35
             )
         } catch {
-            // ยังเซ็ตพิกัดได้ — ใช้พิกัดเป็นชื่อสำรอง
             let fallback = String(
                 format: "%.4f, %.4f",
                 coordinate.latitude,
                 coordinate.longitude
             )
-            wizard.setLocation(
-                latitude: coordinate.latitude,
-                longitude: coordinate.longitude,
-                name: fallback
+            applyLocation(
+                coordinate: coordinate,
+                name: fallback,
+                country: nil,
+                spanDelta: 0.35
             )
-            geocodeError = "Could not fetch place name. Using coordinates."
+            locationError = themeStore.text(.errorLocationGeocodeFailed)
         }
     }
-    
+
+    private func applyLocation(
+        coordinate: CLLocationCoordinate2D,
+        name: String,
+        country: String?,
+        spanDelta: CLLocationDegrees
+    ) {
+        wizard.setLocation(
+            latitude: coordinate.latitude,
+            longitude: coordinate.longitude,
+            name: name
+        )
+
+        if let country,
+           !country.isEmpty,
+           wizard.draft.country.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            var updated = wizard.draft
+            updated.country = country
+            wizard.draft = updated
+        }
+
+        position = .region(
+            MKCoordinateRegion(
+                center: coordinate,
+                span: MKCoordinateSpan(
+                    latitudeDelta: spanDelta,
+                    longitudeDelta: spanDelta
+                )
+            )
+        )
+        locationError = nil
+    }
+
     private static func placeName(from placemark: CLPlacemark?) -> String? {
         guard let placemark else { return nil }
         let parts = [
@@ -154,8 +358,7 @@ struct NewTripLocationStepView: View {
         ]
             .compactMap { $0?.trimmingCharacters(in: .whitespacesAndNewlines) }
             .filter { !$0.isEmpty }
-        
-        // ลบชื่อซ้ำติดกัน
+
         var unique: [String] = []
         for part in parts where unique.last != part {
             unique.append(part)

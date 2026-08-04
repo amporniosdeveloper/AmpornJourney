@@ -47,6 +47,10 @@ enum AppStrings {
         case newTripStepPhotos, newTripStepInfo, newTripStepLocation, newTripStepReview
         case newTripStepOf
         case newTripAddPhotos, newTripAddMore
+        case newTripLocationSearchPlaceholder
+        case newTripLocationTapHint
+        case newTripLocationFinding
+        case newTripLocationNoResults
 
         // Edit Trip
         case editTripTitle, editTripSave
@@ -90,6 +94,8 @@ enum AppStrings {
         case errorAddPhoto
         case errorTitleCountry
         case errorSelectLocation
+        case errorLocationGeocodeFailed
+        case errorLocationSearchFailed
         case errorDraftIncomplete
         case errorWrongStep
         case errorTripNotFound
